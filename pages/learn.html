@@ -1,0 +1,1232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn About CKD | Life With Hope</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        [hidden] { display: none !important; }
+
+        .lab-category {
+            border: 1px solid #e2e8e4;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .lab-category summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 17px 20px;
+            background: #f0f8f2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lab-category summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .lab-category summary:hover {
+            background: #e4f2e8;
+        }
+
+        .lab-category[open] summary {
+            border-bottom: 1px solid #e2e8e4;
+        }
+
+        .lab-category-title {
+            font-weight: 700;
+            color: #198754;
+            margin: 0;
+        }
+
+        .lab-category-count {
+            font-size: .8rem;
+            color: #6c757d;
+        }
+
+        .lab-category-content {
+            padding: 16px;
+        }
+
+        .lab-test-card {
+            height: 100%;
+            border: 1px solid #e8ece9;
+            border-radius: 10px;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .lab-test-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(0,0,0,.07);
+        }
+
+        .lab-range {
+            background: #e8f5ed;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .lab-range-value {
+            color: #198754;
+            font-weight: 700;
+        }
+
+        .lab-subcategory {
+            color: #198754;
+            font-weight: 700;
+            border-bottom: 1px solid #e5eee7;
+            padding-bottom: 8px;
+            margin: 18px 0 12px;
+        }
+
+        .lab-empty {
+            padding: 25px;
+            text-align: center;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .lab-search-wrapper {
+            position: sticky;
+            top: 75px;
+            z-index: 10;
+            background: white;
+            padding: 12px 0;
+        }
+
+        @media (max-width: 576px) {
+            .lab-category summary {
+                padding: 14px;
+            }
+
+            .lab-category-content {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold text-success" href="../index.html">
+            💚 Life With Hope
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+            aria-controls="navbarMenu" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="learn.html">Learn</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="food-guide.html">Food Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="recipes.html">Recipes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="portion-guide.html">Portion Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="meal-planner.html">Meal Planner</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="tools.html">Health Tools</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="caregivers.html">Caregiver Center</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="support.html">Hope &amp; Support</a>
+                </li>
+
+                <!-- MY ACCOUNT DROPDOWN -->
+                <li class="nav-item dropdown" id="accountNavItem">
+
+                    <a class="nav-link dropdown-toggle fw-semibold"
+                        href="#"
+                        id="accountDropdown"
+                        role="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        My Account
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end"
+                        aria-labelledby="accountDropdown">
+
+                        <!-- GUEST OPTIONS -->
+                        <li id="registerNavItem">
+                            <a class="dropdown-item" href="register.html">
+                                Create Account
+                            </a>
+                        </li>
+
+                        <li id="loginNavItem">
+                            <a class="dropdown-item" href="login.html">
+                                Login
+                            </a>
+                        </li>
+
+                        <!-- LOGGED-IN OPTIONS -->
+                        <li id="dashboardNavItem" hidden>
+                            <a class="dropdown-item" href="dashboard.html">
+                                My Health Dashboard
+                            </a>
+                        </li>
+
+                        <li id="logoutDivider" hidden>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li id="logoutNavItem" hidden>
+                            <button type="button"
+                                class="dropdown-item text-danger"
+                                id="logoutButton">
+                                Log out
+                            </button>
+                        </li>
+
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="container py-5 text-center">
+    <h1 class="fw-bold">Learn About Kidney Disease</h1>
+    <p class="lead">Understanding CKD is the first step toward better care.</p>
+    <p>
+        Learn about your kidneys, the stages of CKD, symptoms,
+        treatments, and ways to protect your health.
+    </p>
+</section>
+
+<!-- 1. WHAT IS CKD -->
+<section class="container mb-5">
+    <div class="card p-4 shadow-sm">
+        <h2>1. What is Chronic Kidney Disease (CKD)?</h2>
+        <p>
+            Chronic Kidney Disease is a condition in which the kidneys
+            gradually lose their ability to function properly over time.
+        </p>
+        <p>
+            Healthy kidneys filter waste and extra fluid from the blood.
+            They also help control blood pressure, maintain mineral
+            balance, and support red blood cell production.
+        </p>
+        <p class="mb-0">
+            When the kidneys become damaged, waste and fluid may build
+            up in the body.
+        </p>
+    </div>
+</section>
+
+<!-- 2. KIDNEY FUNCTIONS -->
+<section class="container mb-5">
+    <h2 class="mb-3">2. What Do Your Kidneys Do?</h2>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card p-3 h-100">
+                <h5>🩸 Filter the Blood</h5>
+                <p>Remove waste products and extra fluid from the blood.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3 h-100">
+                <h5>💧 Balance Body Fluids</h5>
+                <p>Help maintain the right amount of water in the body.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3 h-100">
+                <h5>🧂 Balance Minerals</h5>
+                <p>Help regulate minerals such as sodium, potassium, and phosphorus.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3 h-100">
+                <h5>❤️ Help Control Blood Pressure</h5>
+                <p>Support blood pressure regulation.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. CKD STAGES -->
+<section class="container mb-5">
+    <h2 class="mb-3">3. The Five Stages of CKD</h2>
+
+    <p>
+        CKD is commonly classified into five stages based on estimated
+        glomerular filtration rate (eGFR), together with other clinical
+        findings.
+    </p>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-success">
+                <tr>
+                    <th>Stage</th>
+                    <th>eGFR (mL/min/1.73m²)</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr><td>Stage 1</td><td>90 or higher</td><td>Normal or high eGFR, with evidence of kidney damage.</td></tr>
+                <tr><td>Stage 2</td><td>60–89</td><td>Mildly decreased eGFR, with evidence of kidney damage.</td></tr>
+                <tr><td>Stage 3a</td><td>45–59</td><td>Mild to moderate decrease.</td></tr>
+                <tr><td>Stage 3b</td><td>30–44</td><td>Moderate to severe decrease.</td></tr>
+                <tr><td>Stage 4</td><td>15–29</td><td>Severely decreased kidney function.</td></tr>
+                <tr><td>Stage 5</td><td>Below 15</td><td>Kidney failure.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="alert alert-warning">
+        <strong>Important:</strong> An eGFR result alone does not tell
+        the whole story. CKD staging also considers kidney damage and
+        whether abnormalities have persisted for at least three months.
+        A healthcare professional should interpret the results.
+    </div>
+</section>
+
+<!-- 4. COMMON CAUSES -->
+<section class="container mb-5">
+    <h2 class="mb-3">4. Common Causes of CKD</h2>
+
+    <div class="card p-4 shadow-sm">
+        <ul class="mb-0">
+            <li>Diabetes</li>
+            <li>High blood pressure</li>
+            <li>Heart and blood vessel diseases</li>
+            <li>Some inherited kidney conditions</li>
+            <li>Repeated kidney infections or other kidney damage</li>
+            <li>Long-term use of certain medicines that can harm the kidneys</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 5. DIABETES AND KIDNEYS -->
+<section class="container mb-5">
+    <div class="card p-4 shadow-sm">
+        <h2>5. Diabetes and Kidneys</h2>
+
+        <p>
+            High blood sugar over time can damage the small blood vessels
+            in the kidneys. This can affect the kidneys' ability to filter
+            waste and extra fluid from the blood.
+        </p>
+
+        <p>
+            This condition is called <strong>Diabetic Kidney Disease</strong>.
+            It is one of the common complications of diabetes.
+        </p>
+
+        <h5 class="mt-4">How Does Diabetes Affect the Kidneys?</h5>
+
+        <ul>
+            <li>Persistently high blood sugar can damage kidney blood vessels.</li>
+            <li>Kidney filters may become damaged and allow albumin to leak into the urine.</li>
+            <li>Kidney function may gradually decrease over time.</li>
+            <li>Some people may develop kidney disease without noticeable symptoms in the early stages.</li>
+        </ul>
+
+        <h5 class="mt-4">How Can You Protect Your Kidneys?</h5>
+
+        <ul>
+            <li>Keep blood sugar within your healthcare provider's recommended target.</li>
+            <li>Monitor blood pressure regularly.</li>
+            <li>Have regular kidney function and urine albumin tests.</li>
+            <li>Take prescribed medicines as directed.</li>
+            <li>Follow a personalized nutrition and treatment plan.</li>
+            <li>Attend regular medical appointments.</li>
+        </ul>
+
+        <div class="alert alert-info mt-3 mb-0">
+            <strong>Remember:</strong> Kidney damage can occur even when
+            there are no noticeable symptoms. Regular monitoring is important
+            for people living with diabetes.
+        </div>
+    </div>
+</section>
+
+<!-- 6. SYMPTOMS -->
+<section class="container mb-5">
+    <h2 class="mb-3">6. Possible Signs and Symptoms</h2>
+
+    <div class="card p-4 shadow-sm">
+        <ul>
+            <li>Swelling in the feet, ankles, or legs</li>
+            <li>Changes in urination</li>
+            <li>Feeling tired or weak</li>
+            <li>Loss of appetite</li>
+            <li>Nausea or vomiting</li>
+            <li>Itchy skin</li>
+            <li>Shortness of breath</li>
+        </ul>
+
+        <p class="mb-0">
+            <strong>Remember:</strong> Early CKD may have no noticeable
+            symptoms. Regular checkups and laboratory tests are important.
+        </p>
+    </div>
+</section>
+
+<!-- 7. IMPORTANT KIDNEY TESTS -->
+<section class="container mb-5">
+    <h2 class="mb-3">7. Important Kidney Tests</h2>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card p-3 h-100">
+                <h5>Creatinine</h5>
+                <p>A blood test that measures the amount of creatinine in the blood. It helps assess kidney function.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3 h-100">
+                <h5>eGFR</h5>
+                <p>An estimate of how well the kidneys filter blood. It is calculated using blood creatinine and other patient information.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3 h-100">
+                <h5>Urinalysis</h5>
+                <p>Checks urine for findings such as blood, protein, glucose, and signs of infection.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3 h-100">
+                <h5>Urine Albumin-to-Creatinine Ratio (uACR)</h5>
+                <p>Measures the amount of albumin in urine relative to creatinine. Increased albumin may indicate kidney damage.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 8. CREATININE AND BUN -->
+<section class="container mb-5">
+    <div class="card p-4 shadow-sm">
+        <h2>8. Understanding Creatinine and BUN</h2>
+
+        <p>
+            Creatinine and Blood Urea Nitrogen (BUN) are blood tests
+            that help healthcare professionals assess kidney function
+            and the amount of certain waste products in the blood.
+        </p>
+
+        <h5 class="mt-4">What is Creatinine?</h5>
+
+        <p>
+            Creatinine is a waste product produced by normal muscle
+            activity. Healthy kidneys filter creatinine from the blood
+            and remove it through urine.
+        </p>
+
+        <ul>
+            <li>Increased blood creatinine may indicate reduced kidney function.</li>
+            <li>Creatinine is commonly used to calculate eGFR.</li>
+            <li>Muscle mass, diet, and certain medications can affect creatinine levels.</li>
+        </ul>
+
+        <h5 class="mt-4">What is BUN (Blood Urea Nitrogen)?</h5>
+
+        <p>
+            BUN measures the amount of nitrogen in the blood that comes
+            from urea. Urea is a waste product formed when the body
+            breaks down protein.
+        </p>
+
+        <ul>
+            <li>Increased BUN may occur when kidney function decreases.</li>
+            <li>Dehydration can cause BUN levels to increase.</li>
+            <li>Protein intake, certain medications, and other medical conditions can also affect BUN.</li>
+            <li>BUN alone cannot determine the stage of kidney disease.</li>
+        </ul>
+
+        <h5 class="mt-4">Creatinine vs. BUN</h5>
+
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-success">
+                    <tr>
+                        <th>Test</th>
+                        <th>What It Measures</th>
+                        <th>Important Factors</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Creatinine</td>
+                        <td>Waste product from muscle activity</td>
+                        <td>Muscle mass, diet, and kidney function</td>
+                    </tr>
+                    <tr>
+                        <td>BUN</td>
+                        <td>Nitrogen from urea in the blood</td>
+                        <td>Hydration, protein intake, and kidney function</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="alert alert-warning mt-3 mb-0">
+            <strong>Important:</strong> A high creatinine or BUN result
+            does not automatically determine the stage of CKD.
+            Doctors consider eGFR, urine albumin, medical history,
+            other laboratory findings, and clinical assessment.
+        </div>
+    </div>
+</section>
+
+<!-- LABORATORY REFERENCE GUIDE -->
+<section class="container mb-5" id="laboratoryReferenceGuide">
+    <div class="card p-3 p-md-4 shadow-sm">
+
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-success">🧪 Laboratory Reference Guide</h2>
+            <p class="lead mb-1">Understand your laboratory tests and reference values.</p>
+            <p class="text-muted mb-0">
+                Explore laboratory categories and learn what each test measures.
+            </p>
+        </div>
+
+        <div class="alert alert-warning">
+            <strong>Important medical reminder:</strong>
+            The ranges below are general examples and may vary by laboratory,
+            testing method, age, sex, and clinical circumstances. Always check
+            the reference interval printed on your own laboratory report.
+            CKD treatment targets may differ from general adult reference ranges.
+            A healthcare professional should interpret results.
+        </div>
+
+        <div class="lab-search-wrapper">
+            <div class="row g-3">
+                <div class="col-md-9">
+                    <label for="labSearch" class="form-label fw-semibold">
+                        🔎 Search laboratory test
+                    </label>
+
+                    <input type="search" id="labSearch" class="form-control"
+                        placeholder="Example: Creatinine, Potassium, Hemoglobin...">
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="button" class="btn btn-outline-success w-100"
+                        id="clearLabSearch">
+                        Clear Search
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 mb-3">
+            <p class="small text-muted mb-0" id="labResultCount" aria-live="polite">
+                Loading laboratory tests...
+            </p>
+
+            <button type="button" class="btn btn-sm btn-outline-secondary"
+                id="toggleAllCategories">
+                Expand All Categories
+            </button>
+        </div>
+
+        <div id="labCategories" class="d-grid gap-3"></div>
+
+    </div>
+</section>
+
+<!-- 9. PROTECT KIDNEYS -->
+<section class="container mb-5">
+    <h2 class="mb-3">9. How Can You Protect Your Kidneys?</h2>
+
+    <div class="card p-4 shadow-sm">
+        <ul class="mb-0">
+            <li>Follow your doctor's treatment plan.</li>
+            <li>Monitor blood pressure and blood sugar.</li>
+            <li>Take prescribed medicines correctly.</li>
+            <li>Follow your personalized kidney-friendly diet.</li>
+            <li>Avoid self-medicating, especially with medicines that may harm the kidneys.</li>
+            <li>Attend regular medical appointments.</li>
+            <li>Ask your doctor how much fluid you should drink.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 10. DIALYSIS -->
+<section class="container mb-5">
+    <div class="card p-4 shadow-sm">
+        <h2>10. What is Dialysis?</h2>
+
+        <p>
+            Dialysis is a treatment that helps remove waste and extra
+            fluid from the blood when the kidneys can no longer do
+            enough of this work.
+        </p>
+
+        <p>The two main types are:</p>
+
+        <ul>
+            <li><strong>Hemodialysis:</strong> Blood is filtered through a machine.</li>
+            <li><strong>Peritoneal Dialysis:</strong> The lining of the abdomen helps filter waste using dialysis fluid.</li>
+        </ul>
+
+        <p class="mb-0">
+            Not everyone with advanced CKD starts dialysis immediately.
+            The decision depends on symptoms, laboratory results,
+            overall health, and the nephrologist's assessment.
+        </p>
+    </div>
+</section>
+
+<!-- 11. HOPE MESSAGE -->
+<section class="container mb-5">
+    <div class="card p-4 text-center shadow-sm">
+        <h2>💚 There Is Life With CKD</h2>
+
+        <p>
+            A CKD diagnosis can be difficult, but it does not mean
+            that life has stopped.
+        </p>
+
+        <p class="mb-0">
+            With proper medical care, support, and healthy habits,
+            patients can continue to find purpose, joy, and hope.
+        </p>
+    </div>
+</section>
+
+<!-- DISCLAIMER -->
+<section class="container mb-5">
+    <div class="alert alert-info">
+        <strong>Medical Disclaimer:</strong>
+        This page is for educational purposes only. It does not replace
+        professional medical advice, diagnosis, or treatment. Always
+        consult your nephrologist or renal dietitian for personal
+        recommendations.
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center p-4 bg-light">
+    <p class="mb-0">
+        © 2026 Life With Hope | Learn. Care. Live with Hope. 💚
+    </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- LABORATORY GUIDE JAVASCRIPT -->
+<script>
+(function () {
+
+    const categories = [
+        {
+            name: "1. Kidney Function Tests (Renal Profile)",
+            description: "Important tests used to assess and monitor kidney function.",
+            tests: [
+                ["Creatinine – Female", "0.5–1.1 mg/dL", "Measures creatinine, a waste product from normal muscle activity.", "Used to assess kidney function and calculate eGFR. Muscle mass and other factors can affect the result."],
+                ["Creatinine – Male", "0.7–1.3 mg/dL", "Measures creatinine, a waste product from normal muscle activity.", "Used to assess kidney function and calculate eGFR. Muscle mass and other factors can affect the result."],
+                ["Blood Urea Nitrogen (BUN)", "7–20 mg/dL", "Measures nitrogen in the blood that comes from urea, a waste product formed when the body processes protein.", "Helps assess kidney function and hydration. BUN alone cannot determine CKD stage."],
+                ["Uric Acid – Female", "2.4–6.0 mg/dL", "Measures uric acid, produced when the body breaks down purines.", "May help assess gout and certain kidney-stone risks. Kidney function, diet, and medicines can affect the result."],
+                ["Uric Acid – Male", "3.4–7.0 mg/dL", "Measures uric acid, produced when the body breaks down purines.", "May help assess gout and certain kidney-stone risks. Kidney function, diet, and medicines can affect the result."],
+                ["Estimated GFR (eGFR)", "90 or higher mL/min/1.73m²", "Estimates how much blood the kidneys filter each minute.", "A key measurement used to classify and monitor CKD together with urine albumin and other evidence of kidney damage."],
+                ["Cystatin C", "0.6–1.0 mg/L", "Measures a protein produced by cells and filtered by the kidneys.", "Can help estimate kidney filtration, especially when a creatinine-based estimate may be less reliable."],
+                ["Creatinine Clearance – Female", "88–128 mL/min", "Estimates how much creatinine the kidneys clear from the blood over time.", "May help assess kidney filtration. Results depend on collection accuracy, age, and body size."],
+                ["Creatinine Clearance – Male", "97–137 mL/min", "Estimates how much creatinine the kidneys clear from the blood over time.", "May help assess kidney filtration. Results depend on collection accuracy, age, and body size."],
+                ["BUN/Creatinine Ratio", "10–20", "Compares blood urea nitrogen with blood creatinine.", "May provide additional context about hydration, protein breakdown, and possible causes of abnormal results."]
+            ]
+        },
+        {
+            name: "2. Electrolytes and Minerals",
+            description: "Minerals that help regulate fluid balance, nerves, muscles, bones, and heart rhythm.",
+            tests: [
+                ["Sodium (Na)", "135–145 mmol/L", "Measures the main electrolyte outside the body's cells.", "Helps assess fluid balance and nerve and muscle function."],
+                ["Potassium (K)", "3.5–5.0 mmol/L", "Measures potassium, an electrolyte needed for normal muscle and nerve activity.", "Important for normal heart rhythm. High or low levels can be dangerous, especially in CKD."],
+                ["Chloride (Cl)", "98–106 mmol/L", "Measures chloride, an electrolyte that works with sodium and other ions.", "Helps evaluate fluid balance and acid-base status."],
+                ["Calcium – Total", "8.5–10.5 mg/dL", "Measures the total calcium in the blood, including protein-bound and free calcium.", "Calcium supports bones, muscles, nerves, and blood clotting. Albumin can affect interpretation."],
+                ["Ionized Calcium", "1.12–1.32 mmol/L", "Measures the free, biologically active form of calcium in the blood.", "Helps assess calcium balance, nerve signaling, and muscle function."],
+                ["Magnesium (Mg)", "1.7–2.2 mg/dL", "Measures magnesium, a mineral involved in nerve and muscle function and heart rhythm.", "The kidneys help regulate magnesium. Abnormal levels may affect muscles and heart rhythm."],
+                ["Phosphorus (P)", "2.5–4.5 mg/dL", "Measures phosphorus, a mineral involved in bone structure and energy production.", "Excess phosphorus may build up in CKD and affect bone and cardiovascular health."],
+                ["Bicarbonate (HCO3)", "22–29 mmol/L", "Measures bicarbonate, an important part of the body's acid-base buffering system.", "Helps assess metabolic acidosis or alkalosis, which may occur in kidney disease."]
+            ]
+        },
+        {
+            name: "3. Liver Function Tests (LFT)",
+            description: "Tests that help evaluate liver cells, bile flow, and protein production.",
+            tests: [
+                ["ALT / SGPT", "7–56 U/L", "Measures an enzyme found mainly in liver cells.", "Elevated levels may indicate liver cell injury."],
+                ["AST / SGOT", "10–40 U/L", "Measures an enzyme found in the liver, heart, muscles, and other tissues.", "May increase with liver or muscle injury. It is interpreted with other tests."],
+                ["Alkaline Phosphatase (ALP)", "44–147 U/L", "Measures an enzyme found in the liver, bile ducts, and bones.", "May help assess bile duct or bone conditions."],
+                ["GGT – Female", "5–36 U/L", "Measures an enzyme found mainly in the liver and bile ducts.", "May help evaluate liver or bile duct problems."],
+                ["GGT – Male", "8–61 U/L", "Measures an enzyme found mainly in the liver and bile ducts.", "May help evaluate liver or bile duct problems."],
+                ["Total Bilirubin", "0.1–1.2 mg/dL", "Measures the total amount of bilirubin in the blood.", "May help evaluate jaundice, liver conditions, or increased breakdown of red blood cells."],
+                ["Direct Bilirubin", "0–0.3 mg/dL", "Measures conjugated bilirubin processed by the liver.", "May help assess bile flow and liver function."],
+                ["Indirect Bilirubin", "0.1–0.9 mg/dL", "Represents bilirubin before it is processed by the liver.", "May help investigate increased red blood cell breakdown or other causes of elevated bilirubin."],
+                ["Total Protein", "6.0–8.3 g/dL", "Measures the total amount of major proteins in the blood.", "May provide information about liver function, nutrition, and protein loss."],
+                ["Albumin", "3.5–5.0 g/dL", "Measures albumin, a protein made by the liver.", "Helps maintain fluid balance and may be affected by liver disease, inflammation, or protein loss."],
+                ["Globulin", "2.0–3.5 g/dL", "Measures a group of proteins involved in immunity and other body functions.", "May help assess immune system activity and certain liver or blood conditions."],
+                ["A/G Ratio", "1.0–2.2", "Compares albumin with globulin in the blood.", "May help evaluate changes in blood protein levels."]
+            ]
+        },
+        {
+            name: "4. Lipid Profile",
+            description: "Measures blood fats and helps assess cardiovascular risk.",
+            tests: [
+                ["Total Cholesterol", "Less than 200 mg/dL", "Measures the total amount of cholesterol in the blood.", "Helps assess cardiovascular risk."],
+                ["HDL – Female", "50 mg/dL or higher", "Measures high-density lipoprotein, commonly called good cholesterol.", "Higher HDL is generally associated with lower cardiovascular risk, but the overall lipid profile matters."],
+                ["HDL – Male", "40 mg/dL or higher", "Measures high-density lipoprotein, commonly called good cholesterol.", "Higher HDL is generally associated with lower cardiovascular risk, but the overall lipid profile matters."],
+                ["LDL Cholesterol", "Less than 100 mg/dL (general optimal)", "Measures low-density lipoprotein, often called bad cholesterol.", "High LDL can contribute to plaque buildup in arteries."],
+                ["Triglycerides", "Less than 150 mg/dL", "Measures a type of fat circulating in the blood.", "High levels may increase cardiovascular risk and may be associated with metabolic conditions."],
+                ["VLDL", "5–40 mg/dL", "Measures or estimates very-low-density lipoprotein.", "VLDL carries triglycerides in the bloodstream."],
+                ["Non-HDL Cholesterol", "Less than 130 mg/dL", "Represents total cholesterol minus HDL cholesterol.", "Includes several cholesterol particles associated with artery plaque formation."],
+                ["Total Cholesterol/HDL Ratio", "Lower is generally better", "Compares total cholesterol with HDL cholesterol.", "May provide additional cardiovascular risk information."]
+            ]
+        },
+        {
+            name: "5. Blood Sugar Tests",
+            description: "Tests used to assess blood glucose levels and screen for or monitor diabetes.",
+            tests: [
+                ["Fasting Blood Sugar (FBS)", "70–99 mg/dL", "Measures blood glucose after fasting, usually for at least eight hours.", "Used to screen for diabetes and assess blood sugar control."],
+                ["Random Blood Sugar (RBS)", "No single normal range for all times", "Measures blood glucose at any time of the day.", "Can help assess blood sugar, especially when symptoms are present."],
+                ["2-Hour Postprandial Blood Sugar", "Usually less than 140 mg/dL", "Measures blood glucose two hours after a meal.", "Shows how the body responds to food."],
+                ["HbA1c", "Below 5.7%", "Measures the percentage of hemoglobin with glucose attached.", "Reflects average blood sugar over approximately two to three months."],
+                ["Oral Glucose Tolerance Test (OGTT) – 2 Hours", "Below 140 mg/dL", "Measures blood glucose two hours after drinking a glucose solution.", "Used to assess how the body processes glucose."],
+                ["Estimated Average Glucose (eAG)", "Calculated from HbA1c", "Converts HbA1c into an estimated average blood glucose value.", "Makes HbA1c easier to understand in familiar glucose units."]
+            ],
+            extra: `
+                <h6 class="lab-subcategory">Blood Sugar Interpretation – Common Diagnostic Criteria</h6>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm">
+                        <thead class="table-success">
+                            <tr><th>Test</th><th>Prediabetes</th><th>Diabetes</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>FBS</td><td>100–125 mg/dL</td><td>126 mg/dL or higher</td></tr>
+                            <tr><td>HbA1c</td><td>5.7–6.4%</td><td>6.5% or higher</td></tr>
+                            <tr><td>2-hour OGTT</td><td>140–199 mg/dL</td><td>200 mg/dL or higher</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="small text-muted">Diagnostic thresholds generally require confirmation unless there are clear symptoms or other qualifying circumstances. A clinician should interpret results.</p>
+            `
+        },
+        {
+            name: "6. Cardiac and Heart-Related Tests",
+            description: "Tests that may help assess heart muscle injury and heart failure.",
+            tests: [
+                ["Troponin I", "Assay-specific 99th percentile", "Measures a protein released when heart muscle cells are injured.", "Important in evaluating possible heart muscle injury. Interpretation depends on the assay and clinical situation."],
+                ["Troponin T", "Assay-specific 99th percentile", "Measures a protein associated with heart muscle cells.", "Used in evaluating possible heart muscle injury. Results must be interpreted with symptoms and ECG findings."],
+                ["CK-MB", "Approximately 0–5 ng/mL", "Measures an enzyme found in heart muscle and other tissues.", "May help assess heart muscle injury, although troponin is generally preferred."],
+                ["Total CK / CPK – Female", "Approximately 26–192 U/L", "Measures an enzyme found in skeletal muscle, heart muscle, and other tissues.", "May help investigate muscle injury or muscle-related conditions."],
+                ["Total CK / CPK – Male", "Approximately 39–308 U/L", "Measures an enzyme found in skeletal muscle, heart muscle, and other tissues.", "May help investigate muscle injury or muscle-related conditions."],
+                ["BNP", "Less than 100 pg/mL", "Measures a hormone released when the heart is under increased pressure or stretch.", "May help assess heart failure. Kidney disease and other factors can affect levels."],
+                ["NT-proBNP", "Less than 125 pg/mL (under 75 years, non-acute setting)", "Measures a fragment of a hormone released in response to heart strain.", "May help evaluate heart failure. Age and kidney function affect interpretation."]
+            ]
+        },
+        {
+            name: "7. Pancreatic Enzymes",
+            description: "Enzymes that help assess pancreatic conditions.",
+            tests: [
+                ["Amylase", "30–110 U/L", "Measures an enzyme that helps break down carbohydrates.", "May increase with pancreatic inflammation and other conditions."],
+                ["Lipase", "13–60 U/L", "Measures an enzyme that helps digest fats.", "Often used to help evaluate acute pancreatitis."]
+            ]
+        },
+        {
+            name: "8. Other Blood Chemistry Tests",
+            description: "Includes iron studies, vitamins, minerals, and other enzymes.",
+            subcategories: [
+                {
+                    name: "A. Iron Studies",
+                    tests: [
+                        ["Serum Iron – Female", "50–170 µg/dL", "Measures iron circulating in the blood.", "Helps investigate iron deficiency or iron overload."],
+                        ["Serum Iron – Male", "65–175 µg/dL", "Measures iron circulating in the blood.", "Helps investigate iron deficiency or iron overload."],
+                        ["Ferritin – Female", "15–150 ng/mL", "Measures stored iron in the body.", "Helps assess iron stores. Ferritin can also rise with inflammation."],
+                        ["Ferritin – Male", "30–400 ng/mL", "Measures stored iron in the body.", "Helps assess iron stores. Ferritin can also rise with inflammation."],
+                        ["TIBC", "250–450 µg/dL", "Measures the blood's capacity to bind iron.", "Helps assess iron availability and possible iron deficiency."],
+                        ["Transferrin", "200–360 mg/dL", "Measures a protein that transports iron in the blood.", "Helps assess iron transport and iron status."],
+                        ["Transferrin Saturation (TSAT)", "20–50%", "Shows the percentage of transferrin carrying iron.", "Helps assess how much iron is available for red blood cell production."]
+                    ]
+                },
+                {
+                    name: "B. Vitamins and Minerals",
+                    tests: [
+                        ["Vitamin B12", "200–900 pg/mL", "Measures vitamin B12 in the blood.", "B12 is important for nerve function and red blood cell production."],
+                        ["Folate", "Above 4 ng/mL", "Measures folate, a B vitamin needed for cell growth.", "Helps assess causes of certain types of anemia."],
+                        ["Vitamin D (25-OH)", "20–50 ng/mL", "Measures the main circulating form of vitamin D.", "Important for calcium absorption and bone health. CKD may require individualized interpretation."],
+                        ["Zinc", "60–120 µg/dL", "Measures zinc, a mineral involved in immunity and wound healing.", "May help assess zinc deficiency or excess."],
+                        ["Copper", "70–175 µg/dL", "Measures copper, a mineral needed for several body functions.", "May help investigate copper deficiency or excess."]
+                    ]
+                },
+                {
+                    name: "C. Other Enzymes",
+                    tests: [
+                        ["Lactate Dehydrogenase (LDH)", "120–250 U/L", "Measures an enzyme found in many body tissues.", "May increase with tissue damage, but it is not specific to one disease."]
+                    ]
+                }
+            ]
+        },
+        {
+            name: "9. Hematology – Complete Blood Count (CBC)",
+            description: "Tests that examine red blood cells, white blood cells, and platelets.",
+            tests: [
+                ["Red Blood Cell Count (RBC)", "Female: 4.0–5.2; Male: 4.5–5.9 million/µL", "Counts red blood cells that carry oxygen.", "Helps assess anemia and other blood conditions."],
+                ["Hemoglobin (Hgb)", "Female: 12–16; Male: 13.5–17.5 g/dL", "Measures the oxygen-carrying protein in red blood cells.", "Helps assess anemia. CKD can contribute to anemia."],
+                ["Hematocrit (Hct)", "Female: 36–46%; Male: 41–53%", "Measures the percentage of blood volume made up by red blood cells.", "Helps assess anemia and other blood conditions."],
+                ["White Blood Cell Count (WBC)", "4,000–11,000 /µL", "Counts white blood cells that help fight infection.", "May help assess infection, inflammation, and blood disorders."],
+                ["Platelet Count", "150,000–450,000 /µL", "Counts blood platelets that help with clotting.", "Helps assess bleeding and clotting concerns."],
+                ["Mean Corpuscular Volume (MCV)", "80–100 fL", "Measures the average size of red blood cells.", "Helps classify different types of anemia."],
+                ["Mean Corpuscular Hemoglobin (MCH)", "27–33 pg", "Measures the average amount of hemoglobin in a red blood cell.", "Helps evaluate red blood cell characteristics."],
+                ["Mean Corpuscular Hemoglobin Concentration (MCHC)", "32–36 g/dL", "Measures the average concentration of hemoglobin in red blood cells.", "Helps classify certain types of anemia."],
+                ["Red Cell Distribution Width (RDW)", "11.5–14.5%", "Measures variation in red blood cell size.", "May help investigate anemia and other blood conditions."]
+            ],
+            extra: `
+                <h6 class="lab-subcategory">WBC Differential Count</h6>
+                <p class="small text-muted">Shows the percentage of different types of white blood cells.</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm">
+                        <thead class="table-success"><tr><th>Test</th><th>Common adult reference range</th></tr></thead>
+                        <tbody>
+                            <tr><td>Neutrophils</td><td>40–70%</td></tr>
+                            <tr><td>Lymphocytes</td><td>20–40%</td></tr>
+                            <tr><td>Monocytes</td><td>2–8%</td></tr>
+                            <tr><td>Eosinophils</td><td>1–4%</td></tr>
+                            <tr><td>Basophils</td><td>0–1%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            `
+        },
+        {
+            name: "10. Urinalysis and Kidney Urine Tests",
+            description: "Urine examinations that help detect kidney problems, infection, and abnormal substances.",
+            tests: [
+                ["Urine Color", "Pale yellow to amber", "Describes the color of a urine sample.", "Changes may be related to hydration, food, medicines, blood, or other conditions."],
+                ["Urine Appearance", "Clear", "Describes whether urine looks clear or cloudy.", "Cloudiness may occur with cells, crystals, bacteria, or other substances."],
+                ["Specific Gravity", "1.005–1.030", "Estimates how concentrated or dilute urine is.", "May provide information about hydration and urine concentration."],
+                ["Urine pH", "4.5–8.0", "Measures how acidic or alkaline the urine is.", "May help assess urinary conditions and stone risk."],
+                ["Urine Protein", "Negative", "Checks whether protein is present in urine.", "Protein may indicate kidney damage. uACR can provide a more precise assessment."],
+                ["Urine Glucose", "Negative", "Checks whether glucose is present in urine.", "May be associated with high blood sugar or certain medicines."],
+                ["Urine Ketones", "Negative", "Checks for ketones, which are produced when the body breaks down fat.", "May be present with fasting, vomiting, or uncontrolled diabetes."],
+                ["Urine Blood", "Negative", "Checks for blood or blood-related substances in urine.", "May occur with infection, stones, kidney conditions, or other causes."],
+                ["Nitrite", "Negative", "Checks for nitrite produced by certain bacteria.", "A positive result may support the possibility of a urinary tract infection."],
+                ["Leukocyte Esterase", "Negative", "Detects an enzyme associated with white blood cells.", "May indicate white blood cells in urine and possible infection or inflammation."],
+                ["Urine RBC", "0–2 /HPF", "Counts red blood cells seen under a microscope.", "Increased levels may occur with stones, infection, or kidney and urinary tract conditions."],
+                ["Urine WBC", "0–5 /HPF", "Counts white blood cells seen under a microscope.", "Increased levels may suggest infection or inflammation."],
+                ["Epithelial Cells", "Few /HPF", "Looks for cells from the urinary tract or surrounding areas.", "Many cells may indicate sample contamination or other urinary findings."],
+                ["Bacteria", "None to few", "Checks for bacteria in the urine sample.", "Bacteria may suggest infection, but contamination is also possible."],
+                ["Urine Albumin-to-Creatinine Ratio (uACR)", "Less than 30 mg/g", "Compares urine albumin with urine creatinine.", "Detects albumin leakage and helps identify kidney damage."],
+                ["Urine Protein-to-Creatinine Ratio (uPCR)", "Usually less than 150 mg/g", "Compares total urine protein with urine creatinine.", "Helps estimate protein loss through urine."],
+                ["24-Hour Urine Protein", "Less than 150 mg/day", "Measures the amount of protein collected in urine over 24 hours.", "Helps quantify protein loss through the kidneys."]
+            ]
+        },
+        {
+            name: "11. Immunology and Serology",
+            description: "Tests that look for antibodies, infections, and immune system activity.",
+            tests: [
+                ["HBsAg", "Non-reactive", "Detects hepatitis B surface antigen.", "A reactive result may indicate current hepatitis B infection and needs further evaluation."],
+                ["Anti-HBs", "10 mIU/mL or higher is generally protective", "Detects antibodies against hepatitis B surface antigen.", "Helps assess immunity from vaccination or past infection."],
+                ["Anti-HBc", "Depends on test type; often non-reactive", "Detects antibodies against hepatitis B core antigen.", "May indicate previous or current hepatitis B exposure depending on the result and other markers."],
+                ["Anti-HCV", "Non-reactive", "Detects antibodies against hepatitis C virus.", "Helps screen for previous exposure. Additional testing may be needed to confirm current infection."],
+                ["HIV Ag/Ab", "Non-reactive", "Screens for HIV antigens and antibodies.", "Used to screen for HIV infection. Timing and confirmatory testing matter."],
+                ["CRP", "Less than 5 mg/L", "Measures C-reactive protein, a marker of inflammation.", "May increase with infection, inflammation, and other conditions."],
+                ["hs-CRP", "Less than 1 mg/L is considered low cardiovascular risk", "Measures small amounts of C-reactive protein.", "May help assess cardiovascular risk in selected people."],
+                ["ANA", "Negative", "Detects antinuclear antibodies.", "May help investigate autoimmune conditions, but a positive result does not confirm a diagnosis."],
+                ["Rheumatoid Factor (RF)", "Less than 14 IU/mL", "Measures an antibody sometimes associated with rheumatoid arthritis.", "May support evaluation of autoimmune conditions."],
+                ["ASO", "Commonly less than 200 IU/mL", "Measures antibodies produced after exposure to certain streptococcal bacteria.", "May help assess recent streptococcal infection."]
+            ]
+        },
+        {
+            name: "12. Coagulation Profile",
+            description: "Tests that evaluate how quickly blood clots.",
+            tests: [
+                ["Prothrombin Time (PT)", "11–13.5 seconds", "Measures how long blood takes to clot through one pathway.", "Helps assess clotting function and monitor certain blood-thinning medicines."],
+                ["International Normalized Ratio (INR)", "0.8–1.1 (without anticoagulant therapy)", "Standardizes the PT result.", "Used to assess clotting and monitor warfarin treatment. Targets vary by condition."],
+                ["Activated Partial Thromboplastin Time (aPTT)", "25–35 seconds", "Measures clotting time through another pathway.", "May help investigate bleeding disorders and monitor certain anticoagulants."],
+                ["D-dimer", "Less than 500 ng/mL FEU", "Measures a substance produced when blood clots are broken down.", "May help evaluate possible abnormal clot formation, but it is not diagnostic on its own."]
+            ]
+        },
+        {
+            name: "13. Thyroid Function Tests",
+            description: "Tests that help assess thyroid hormone production and regulation.",
+            tests: [
+                ["TSH", "0.4–4.0 mIU/L", "Measures thyroid-stimulating hormone from the pituitary gland.", "Often used as an initial test to assess thyroid function."],
+                ["Free T3", "2.3–4.2 pg/mL", "Measures the unbound form of triiodothyronine.", "Helps evaluate thyroid hormone activity in selected situations."],
+                ["Free T4", "0.8–1.8 ng/dL", "Measures the unbound form of thyroxine.", "Helps assess thyroid function together with TSH."],
+                ["Total T3", "80–200 ng/dL", "Measures the total amount of triiodothyronine in the blood.", "May help evaluate thyroid disorders."],
+                ["Total T4", "5–12 µg/dL", "Measures the total amount of thyroxine in the blood.", "Helps assess thyroid function, although binding proteins can affect results."]
+            ]
+        },
+        {
+            name: "14. Tumor Markers",
+            description: "Markers that may support cancer evaluation or monitoring. These tests are not diagnostic on their own.",
+            tests: [
+                ["AFP", "Less than 10 ng/mL", "Measures alpha-fetoprotein, a protein that may be elevated in certain conditions.", "May be used in selected liver and germ cell tumor evaluations."],
+                ["CEA", "Less than 3 ng/mL in non-smokers", "Measures carcinoembryonic antigen.", "May be used to monitor certain cancers, but is not suitable as a general screening test."],
+                ["CA-125", "Less than 35 U/mL", "Measures a protein that may increase in certain ovarian conditions.", "May be used in selected ovarian cancer evaluations and monitoring."],
+                ["CA 19-9", "Less than 37 U/mL", "Measures a marker that may increase in some pancreatic and gastrointestinal conditions.", "May help monitor selected cancers but cannot diagnose cancer alone."],
+                ["PSA – Total", "Commonly less than 4 ng/mL", "Measures prostate-specific antigen.", "May help evaluate prostate conditions. Interpretation depends on age and clinical context."],
+                ["CA 15-3", "Less than 30 U/mL", "Measures a marker sometimes associated with breast cancer.", "May be used to monitor selected cases, not as a stand-alone screening test."],
+                ["Beta-hCG", "Less than 5 mIU/mL in nonpregnant individuals", "Measures human chorionic gonadotropin.", "Used in pregnancy testing and selected tumor evaluations."]
+            ]
+        },
+        {
+            name: "15. Blood Gas Analysis (ABG)",
+            description: "Measures oxygen, carbon dioxide, and acid-base balance in arterial blood.",
+            tests: [
+                ["pH", "7.35–7.45", "Measures how acidic or alkaline the blood is.", "Helps identify acid-base imbalances."],
+                ["PaCO2", "35–45 mmHg", "Measures carbon dioxide pressure in arterial blood.", "Helps assess the respiratory component of acid-base balance."],
+                ["PaO2", "80–100 mmHg", "Measures oxygen pressure in arterial blood.", "Helps evaluate oxygenation."],
+                ["HCO3", "22–26 mmol/L", "Measures bicarbonate in arterial blood.", "Helps assess the metabolic component of acid-base balance."],
+                ["Base Excess", "-2 to +2 mmol/L", "Estimates the amount of excess or deficient base in blood.", "Helps assess metabolic acid-base disturbances."],
+                ["Oxygen Saturation", "95–100%", "Measures the percentage of hemoglobin carrying oxygen.", "Helps assess oxygen delivery in the blood."]
+            ]
+        },
+        {
+            name: "16. Special Kidney-Related Tests",
+            description: "Additional tests that may be especially relevant in chronic kidney disease monitoring.",
+            tests: [
+                ["Intact Parathyroid Hormone (PTH)", "15–65 pg/mL", "Measures parathyroid hormone, which regulates calcium and phosphorus.", "PTH may change in CKD and is considered with calcium, phosphorus, and vitamin D."],
+                ["25-OH Vitamin D", "20–50 ng/mL", "Measures the main circulating form of vitamin D.", "Helps assess vitamin D status and bone-mineral health."],
+                ["Calcium", "8.5–10.5 mg/dL", "Measures calcium in the blood.", "Important for bone health and mineral balance. CKD may require individualized targets."],
+                ["Phosphorus", "2.5–4.5 mg/dL", "Measures phosphorus in the blood.", "The kidneys remove excess phosphorus, so levels may rise as CKD progresses."],
+                ["Urine Albumin", "Laboratory-specific; often reported in mg/L", "Measures albumin in a urine sample.", "May help identify protein leakage through the kidneys."],
+                ["Urine Creatinine", "Laboratory-specific; often reported in mg/dL", "Measures creatinine concentration in urine.", "Used in calculations such as urine ACR and PCR."],
+                ["Urine ACR", "Less than 30 mg/g", "Compares urine albumin with urine creatinine.", "Helps identify and classify albuminuria in CKD."],
+                ["Urine PCR", "Usually less than 150 mg/g", "Compares total urine protein with urine creatinine.", "Helps estimate protein loss through urine."],
+                ["24-Hour Urine Protein", "Less than 150 mg/day", "Measures total protein excreted in urine over 24 hours.", "Helps quantify protein loss."],
+                ["24-Hour Creatinine Clearance", "Depends on sex, age, and body size", "Estimates kidney clearance using timed urine and a blood creatinine sample.", "May help assess kidney filtration. Accurate urine collection is important."]
+            ]
+        },
+        {
+            name: "17. Microbiology",
+            description: "Tests that look for bacteria and other microorganisms that may cause infection.",
+            tests: [
+                ["Urine Culture", "No significant bacterial growth", "Checks urine for bacteria that may cause urinary tract infection.", "Helps identify the organism and guide antibiotic selection."],
+                ["Blood Culture", "No growth", "Checks blood for bacteria or fungi.", "May help identify bloodstream infection."],
+                ["Sputum Culture", "No significant pathogen", "Examines mucus from the lungs for microorganisms.", "May help identify the cause of certain respiratory infections."],
+                ["Stool Culture", "No significant pathogen", "Checks stool for disease-causing bacteria.", "May help investigate certain intestinal infections."]
+            ]
+        },
+        {
+            name: "18. Inflammatory and Other Special Tests",
+            description: "Additional tests used to evaluate inflammation, infection, tissue perfusion, and blood cell production.",
+            tests: [
+                ["ESR – Female", "0–20 mm/hr", "Measures how quickly red blood cells settle in a tube.", "May indicate inflammation but is not specific to one disease."],
+                ["ESR – Male", "0–15 mm/hr", "Measures how quickly red blood cells settle in a tube.", "May indicate inflammation but is not specific to one disease."],
+                ["Procalcitonin", "Less than 0.1 ng/mL", "Measures a substance that may rise during bacterial infection.", "May support assessment of serious bacterial infection and sepsis."],
+                ["Lactate", "0.5–2.2 mmol/L", "Measures lactate, produced during normal metabolism and increased in certain conditions.", "May help assess tissue perfusion and serious illness."],
+                ["Reticulocyte Count", "0.5–2.5%", "Measures immature red blood cells released by the bone marrow.", "Helps assess how the body is producing red blood cells, including during anemia evaluation."]
+            ]
+        }
+    ];
+
+    const container = document.getElementById("labCategories");
+    const searchInput = document.getElementById("labSearch");
+    const resultCount = document.getElementById("labResultCount");
+    const clearButton = document.getElementById("clearLabSearch");
+    const toggleButton = document.getElementById("toggleAllCategories");
+
+    if (!container || !searchInput || !resultCount) return;
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (character) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[character];
+        });
+    }
+
+    function getAllTests(category) {
+        let tests = [];
+
+        if (category.tests) {
+            tests = tests.concat(category.tests);
+        }
+
+        if (category.subcategories) {
+            category.subcategories.forEach(sub => {
+                tests = tests.concat(sub.tests);
+            });
+        }
+
+        return tests;
+    }
+
+    function createTestCard(test) {
+        return `
+            <div class="col-12 col-lg-6">
+                <article class="card lab-test-card">
+                    <div class="card-body p-3">
+                        <h6 class="fw-bold mb-3">${escapeHTML(test[0])}</h6>
+
+                        <div class="lab-range mb-3">
+                            <div class="small text-muted">
+                                Common adult reference range / expected result
+                            </div>
+                            <div class="lab-range-value">
+                                ${escapeHTML(test[1])}
+                            </div>
+                        </div>
+
+                        <h6 class="fw-bold">What is this test for?</h6>
+                        <p class="small">${escapeHTML(test[2])}</p>
+
+                        <h6 class="fw-bold">Why is it important?</h6>
+                        <p class="small mb-0">${escapeHTML(test[3])}</p>
+                    </div>
+                </article>
+            </div>
+        `;
+    }
+
+    function renderTestGroup(tests, query) {
+        const filtered = tests.filter(test =>
+            test.join(" ").toLowerCase().includes(query)
+        );
+
+        if (!filtered.length) return "";
+
+        return `
+            <div class="row g-3">
+                ${filtered.map(createTestCard).join("")}
+            </div>
+        `;
+    }
+
+    function renderCategories() {
+        const query = searchInput.value.trim().toLowerCase();
+
+        let totalTests = 0;
+        let visibleTests = 0;
+        let html = "";
+
+        categories.forEach((category, index) => {
+            const allTests = getAllTests(category);
+            totalTests += allTests.length;
+
+            const matchingTests = allTests.filter(test =>
+                test.join(" ").toLowerCase().includes(query)
+            );
+
+            if (query && matchingTests.length === 0) return;
+
+            visibleTests += matchingTests.length;
+
+            let categoryContent = "";
+
+            if (category.subcategories) {
+                category.subcategories.forEach(sub => {
+                    const subTests = sub.tests.filter(test =>
+                        test.join(" ").toLowerCase().includes(query)
+                    );
+
+                    if (subTests.length === 0) return;
+
+                    categoryContent += `
+                        <h6 class="lab-subcategory">${escapeHTML(sub.name)}</h6>
+                        ${renderTestGroup(subTests, "")}
+                    `;
+                });
+            } else {
+                categoryContent += renderTestGroup(category.tests || [], query);
+            }
+
+            if (category.extra) {
+                categoryContent += category.extra;
+            }
+
+            html += `
+                <details class="lab-category" ${query ? "open" : ""}>
+                    <summary>
+                        <div>
+                            <div class="lab-category-title">
+                                ${escapeHTML(category.name)}
+                            </div>
+                            <div class="lab-category-count">
+                                ${matchingTests.length} matching test(s)
+                            </div>
+                        </div>
+                        <span class="text-success fw-bold">＋</span>
+                    </summary>
+
+                    <div class="lab-category-content">
+                        <p class="small text-muted">
+                            ${escapeHTML(category.description)}
+                        </p>
+                        ${categoryContent}
+                    </div>
+                </details>
+            `;
+        });
+
+        container.innerHTML = html || `
+            <div class="lab-empty">
+                <h5>No matching laboratory test found.</h5>
+                <p class="text-muted mb-0">
+                    Try another search term.
+                </p>
+            </div>
+        `;
+
+        resultCount.textContent = query
+            ? `Found ${visibleTests} matching tests out of ${totalTests} total laboratory tests.`
+            : `Showing ${totalTests} laboratory tests across ${categories.length} categories.`;
+
+        updateToggleButton();
+    }
+
+    function updateToggleButton() {
+        const details = container.querySelectorAll(".lab-category");
+
+        if (!details.length) {
+            toggleButton.disabled = true;
+            return;
+        }
+
+        toggleButton.disabled = false;
+
+        const allOpen = Array.from(details).every(item => item.open);
+
+        toggleButton.textContent = allOpen
+            ? "Collapse All Categories"
+            : "Expand All Categories";
+    }
+
+    searchInput.addEventListener("input", renderCategories);
+
+    clearButton.addEventListener("click", function () {
+        searchInput.value = "";
+        renderCategories();
+        searchInput.focus();
+    });
+
+    toggleButton.addEventListener("click", function () {
+        const details = container.querySelectorAll(".lab-category");
+        const allOpen = Array.from(details).every(item => item.open);
+
+        details.forEach(item => {
+            item.open = !allOpen;
+        });
+
+        updateToggleButton();
+    });
+
+    container.addEventListener("toggle", updateToggleButton, true);
+
+    renderCategories();
+
+})();
+</script>
+
+<!-- SUPABASE AUTHENTICATION / NAVIGATION -->
+<script type="module">
+import { supabase } from '../assets/js/supabase-client.js';
+
+const registerNavItem = document.getElementById('registerNavItem');
+const loginNavItem = document.getElementById('loginNavItem');
+const dashboardNavItem = document.getElementById('dashboardNavItem');
+const logoutDivider = document.getElementById('logoutDivider');
+const logoutNavItem = document.getElementById('logoutNavItem');
+const logoutButton = document.getElementById('logoutButton');
+
+function updateNavigation(user) {
+    const isLoggedIn = Boolean(user);
+
+    registerNavItem.hidden = isLoggedIn;
+    loginNavItem.hidden = isLoggedIn;
+
+    dashboardNavItem.hidden = !isLoggedIn;
+    logoutDivider.hidden = !isLoggedIn;
+    logoutNavItem.hidden = !isLoggedIn;
+}
+
+async function initializeNavigation() {
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) {
+        console.error('Session error:', error);
+        updateNavigation(null);
+        return;
+    }
+
+    updateNavigation(data.session?.user ?? null);
+}
+
+logoutButton.addEventListener('click', async () => {
+    logoutButton.disabled = true;
+    logoutButton.textContent = 'Logging out...';
+
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        console.error('Logout error:', error);
+        alert('Unable to log out. Please try again.');
+
+        logoutButton.disabled = false;
+        logoutButton.textContent = 'Log out';
+        return;
+    }
+
+    updateNavigation(null);
+    window.location.href = '../index.html';
+});
+
+supabase.auth.onAuthStateChange((event, session) => {
+    updateNavigation(session?.user ?? null);
+});
+
+initializeNavigation();
+</script>
+
+</body>
+</html>

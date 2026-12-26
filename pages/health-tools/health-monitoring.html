@@ -1,0 +1,1761 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Health Monitoring | Life With Hope</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+
+    <style>
+        :root {
+            --primary-color: #247a70;
+            --secondary-color: #e8f4f1;
+            --dark-color: #244b46;
+            --light-color: #f7fbfa;
+            --text-color: #444;
+            --border-color: #e2ece9;
+        }
+
+        body {
+            background: #f8fbfa;
+            color: var(--text-color);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+
+        .navbar .nav-link {
+            font-weight: 500;
+            color: #444;
+            margin: 0 3px;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #e5f4ef, #f5fbf9);
+            padding: 65px 0;
+        }
+
+        .hero-section h1 {
+            color: var(--dark-color);
+            font-weight: 800;
+        }
+
+        .hero-section p {
+            max-width: 760px;
+            margin: 15px auto 0;
+            color: #5d716d;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            color: var(--dark-color);
+            font-weight: 750;
+        }
+
+        .section-subtitle {
+            color: #71817d;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .tool-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            height: 100%;
+            transition: .25s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(25, 90, 75, .08);
+        }
+
+        .tool-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 13px;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin-bottom: 16px;
+        }
+
+        .tool-card h5 {
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+
+        .tool-card p {
+            color: #71817d;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .tool-section {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #405a55;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 9px;
+            padding: 11px 13px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 .2rem rgba(36, 122, 112, .12);
+        }
+
+        .btn-primary-custom {
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+
+        .btn-primary-custom:hover {
+            background: #1b625a;
+            color: #fff;
+        }
+
+        .result-box {
+            background: var(--secondary-color);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 9px;
+            padding: 18px;
+            margin-top: 20px;
+        }
+
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid #4b91c8;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .warning-box {
+            background: #fff8e8;
+            border-left: 4px solid #e5a12b;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .danger-box {
+            background: #fff0ef;
+            border-left: 4px solid #d9534f;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .monitor-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            height: 100%;
+        }
+
+        .monitor-card .monitor-value {
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--dark-color);
+        }
+
+        .monitor-card .monitor-label {
+            color: #71817d;
+            font-size: 13px;
+        }
+
+        .table th {
+            background: #eef6f3;
+            color: var(--dark-color);
+        }
+
+        .disclaimer {
+            background: #fff8e8;
+            border: 1px solid #f0dfb8;
+            border-radius: 13px;
+            padding: 22px;
+        }
+
+        .search-wrapper {
+            max-width: 600px;
+            margin: 30px auto 0;
+        }
+
+        .hidden-card {
+            display: none !important;
+        }
+
+        footer {
+            background: #244b46;
+            color: #fff;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: #d7eeea;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 45px 15px;
+            }
+
+            .tool-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-xl navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="../../index.html">
+            <i class="bi bi-heart-pulse-fill me-2"></i>
+            Life With Hope
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-xl-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../learn.html">Learn</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../food-guide.html">Food Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../recipes.html">Recipes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../portion-guide.html">Portion Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../meal-planner.html">Meal Planner</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="../tools.html">Health Tools</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../caregiver-center.html">Caregiver Center</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../hope-support.html">Hope & Support</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../my-account.html">My Account</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero-section text-center">
+    <div class="container">
+
+        <span class="badge bg-success-subtle text-success px-3 py-2 mb-3">
+            <i class="bi bi-clipboard2-pulse me-1"></i>
+            Personal Health Records
+        </span>
+
+        <h1>Health Monitoring</h1>
+
+        <p>
+            Track important health measurements, record symptoms,
+            and organize your health history. Monitoring can help
+            you prepare for medical consultations and discuss changes
+            with your healthcare team.
+        </p>
+
+        <div class="search-wrapper">
+            <div class="input-group">
+                <span class="input-group-text bg-white">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <input type="text" id="toolSearch"
+                       class="form-control"
+                       placeholder="Search monitoring tools...">
+
+                <button class="btn btn-primary-custom"
+                        type="button" id="clearSearch">
+                    Clear
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- MONITORING CATEGORIES -->
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <h2 class="section-title">Health Monitoring Categories</h2>
+        <p class="section-subtitle">
+            Choose the health measurement or record you want to monitor.
+        </p>
+    </div>
+
+    <div class="row g-4" id="toolContainer">
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="blood pressure systolic diastolic">
+            <div class="tool-card">
+                <div class="tool-icon"><i class="bi bi-heart-pulse"></i></div>
+                <h5>Blood Pressure Monitoring</h5>
+                <p>Record systolic and diastolic blood pressure readings.</p>
+                <a href="#blood-pressure-monitor" class="btn btn-outline-success btn-sm">Open Tool</a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="blood sugar glucose diabetes">
+            <div class="tool-card">
+                <div class="tool-icon"><i class="bi bi-droplet"></i></div>
+                <h5>Blood Sugar Monitoring</h5>
+                <p>Record blood glucose readings and measurement timing.</p>
+                <a href="#blood-sugar-monitor" class="btn btn-outline-success btn-sm">Open Tool</a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="body weight weight tracking">
+            <div class="tool-card">
+                <div class="tool-icon"><i class="bi bi-speedometer2"></i></div>
+                <h5>Body Weight Monitoring</h5>
+                <p>Track weight measurements over time.</p>
+                <a href="#weight-monitor" class="btn btn-outline-success btn-sm">Open Tool</a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="fluid water intake monitoring">
+            <div class="tool-card">
+                <div class="tool-icon"><i class="bi bi-cup-straw"></i></div>
+                <h5>Fluid Intake Monitoring</h5>
+                <p>Record daily drinks and fluid intake.</p>
+                <a href="#fluid-monitor" class="btn btn-outline-success btn-sm">Open Tool</a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="urine output volume urine">
+            <div class="tool-card">
+                <div class="tool-icon"><i class="bi bi-moisture"></i></div>
+                <h5>Urine Output Monitoring</h5>
+                <p>Record measured urine output over time.</p>
+                <a href="#urine-monitor" class="btn btn-outline-success btn-sm">Open Tool</a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="heart rate pulse">
+            <div class="tool-card">
+                <div class="tool-icon"><i class="bi bi-activity"></i></div>
+                <h5>Heart Rate Monitoring</h5>
+                <p>Record pulse or heart rate readings.</p>
+                <a href="#heart-rate-monitor" class="btn btn-outline-success btn-sm">Open Tool</a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="body temperature fever">
+            <div class="tool-card">
+                <div class="tool-icon"><i class="bi bi-thermometer-half"></i></div>
+                <h5>Temperature Monitoring</h5>
+                <p>Record body temperature readings.</p>
+                <a href="#temperature-monitor" class="btn btn-outline-success btn-sm">Open Tool</a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="oxygen saturation spo2">
+            <div class="tool-card">
+                <div class="tool-icon"><i class="bi bi-lungs"></i></div>
+                <h5>Oxygen Saturation Monitoring</h5>
+                <p>Record SpO₂ measurements from a pulse oximeter.</p>
+                <a href="#spo2-monitor" class="btn btn-outline-success btn-sm">Open Tool</a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="symptoms daily health symptoms">
+            <div class="tool-card">
+                <div class="tool-icon"><i class="bi bi-clipboard2-check"></i></div>
+                <h5>Daily Symptoms Monitoring</h5>
+                <p>Record symptoms and changes in how you feel.</p>
+                <a href="#symptom-monitor" class="btn btn-outline-success btn-sm">Open Tool</a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="health history records history">
+            <div class="tool-card">
+                <div class="tool-icon"><i class="bi bi-journal-medical"></i></div>
+                <h5>Health Records History</h5>
+                <p>Review and manage your recorded measurements.</p>
+                <a href="#health-history" class="btn btn-outline-success btn-sm">Open Tool</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="noResults" class="text-center py-5" style="display:none;">
+        <i class="bi bi-search fs-1 text-muted"></i>
+        <h5 class="mt-3">No monitoring tools found</h5>
+        <p class="text-muted">Try searching with another keyword.</p>
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+<section class="container pb-4">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-grid-1x2-fill me-2"></i>
+            Health Monitoring Dashboard
+        </h3>
+
+        <p class="text-muted">
+            Summary of the measurements recorded during this browser session.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-6 col-lg-3">
+                <div class="monitor-card">
+                    <div class="monitor-label">Blood Pressure Records</div>
+                    <div class="monitor-value" id="bpCount">0</div>
+                    <small class="text-muted">Entries</small>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="monitor-card">
+                    <div class="monitor-label">Blood Sugar Records</div>
+                    <div class="monitor-value" id="sugarCount">0</div>
+                    <small class="text-muted">Entries</small>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="monitor-card">
+                    <div class="monitor-label">Weight Records</div>
+                    <div class="monitor-value" id="weightCount">0</div>
+                    <small class="text-muted">Entries</small>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="monitor-card">
+                    <div class="monitor-label">Total Records</div>
+                    <div class="monitor-value" id="totalCount">0</div>
+                    <small class="text-muted">All measurements</small>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BLOOD PRESSURE -->
+<section class="container pb-4" id="blood-pressure-monitor">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-heart-pulse me-2"></i>
+            Blood Pressure Monitoring
+        </h3>
+
+        <p class="text-muted">
+            Record your systolic and diastolic blood pressure.
+            Use a properly validated blood pressure monitor and
+            follow the correct measurement technique.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Systolic (mmHg)</label>
+                <input type="number" id="bpSystolic"
+                       class="form-control" min="1" max="300"
+                       placeholder="Example: 120">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Diastolic (mmHg)</label>
+                <input type="number" id="bpDiastolic"
+                       class="form-control" min="1" max="200"
+                       placeholder="Example: 80">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Pulse (bpm), optional</label>
+                <input type="number" id="bpPulse"
+                       class="form-control" min="1" max="250"
+                       placeholder="Example: 75">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Measurement Time</label>
+                <select id="bpTime" class="form-select">
+                    <option>Morning</option>
+                    <option>Afternoon</option>
+                    <option>Evening</option>
+                    <option>Before Bed</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="col-md-12">
+                <label class="form-label">Notes (optional)</label>
+                <input type="text" id="bpNotes"
+                       class="form-control"
+                       placeholder="Example: Before medication">
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary-custom mt-3" onclick="addBP()">
+            Save Blood Pressure
+        </button>
+
+        <div class="result-box" id="bpResult" style="display:none;"></div>
+
+    </div>
+
+</section>
+
+
+<!-- BLOOD SUGAR -->
+<section class="container pb-4" id="blood-sugar-monitor">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-droplet me-2"></i>
+            Blood Sugar Monitoring
+        </h3>
+
+        <p class="text-muted">
+            Record blood glucose measurements and indicate when
+            the measurement was taken.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Blood Glucose</label>
+                <input type="number" id="sugarValue"
+                       class="form-control" min="0" step="any"
+                       placeholder="Enter glucose reading">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Unit</label>
+                <select id="sugarUnit" class="form-select">
+                    <option value="mg/dL">mg/dL</option>
+                    <option value="mmol/L">mmol/L</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Measurement Timing</label>
+                <select id="sugarTiming" class="form-select">
+                    <option>Fasting</option>
+                    <option>Before Meal</option>
+                    <option>1 Hour After Meal</option>
+                    <option>2 Hours After Meal</option>
+                    <option>Bedtime</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Notes (optional)</label>
+                <input type="text" id="sugarNotes"
+                       class="form-control"
+                       placeholder="Example: After breakfast">
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary-custom mt-3" onclick="addSugar()">
+            Save Blood Sugar
+        </button>
+
+        <div class="result-box" id="sugarResult" style="display:none;"></div>
+
+        <div class="warning-box mt-3">
+            Blood glucose targets vary by individual and treatment plan.
+            Follow your doctor's prescribed targets. If you have symptoms
+            of severe hypoglycemia or cannot safely swallow, seek emergency
+            help and follow your prescribed emergency plan.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WEIGHT -->
+<section class="container pb-4" id="weight-monitor">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-speedometer2 me-2"></i>
+            Body Weight Monitoring
+        </h3>
+
+        <p class="text-muted">
+            Record body weight using the same scale when possible.
+            For patients advised to monitor daily weight, use the
+            timing and method recommended by their healthcare team.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Weight (kg)</label>
+                <input type="number" id="weightValue"
+                       class="form-control" min="1" step="0.1"
+                       placeholder="Example: 60.5">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Measurement Time</label>
+                <select id="weightTime" class="form-select">
+                    <option>Morning</option>
+                    <option>Afternoon</option>
+                    <option>Evening</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="col-md-12">
+                <label class="form-label">Notes (optional)</label>
+                <input type="text" id="weightNotes"
+                       class="form-control"
+                       placeholder="Example: After using the bathroom">
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary-custom mt-3" onclick="addWeight()">
+            Save Weight
+        </button>
+
+        <div class="result-box" id="weightResult" style="display:none;"></div>
+
+        <div class="warning-box mt-3">
+            Rapid or unexpected weight gain may indicate fluid retention,
+            but it can have other causes. Contact your healthcare team
+            if your weight changes beyond the threshold they gave you,
+            especially if you also have swelling or breathlessness.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FLUID INTAKE -->
+<section class="container pb-4" id="fluid-monitor">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-cup-straw me-2"></i>
+            Fluid Intake Monitoring
+        </h3>
+
+        <p class="text-muted">
+            Record fluids consumed throughout the day.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Fluid Amount (mL)</label>
+                <input type="number" id="fluidAmount"
+                       class="form-control" min="1"
+                       placeholder="Example: 250">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Fluid Type</label>
+                <select id="fluidType" class="form-select">
+                    <option>Water</option>
+                    <option>Milk</option>
+                    <option>Coffee</option>
+                    <option>Tea</option>
+                    <option>Juice</option>
+                    <option>Soup</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary-custom mt-3" onclick="addFluid()">
+            Save Fluid Intake
+        </button>
+
+        <div class="result-box">
+            <strong>Total recorded fluid:</strong>
+            <span class="monitor-value" id="fluidTotal">0 mL</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- URINE OUTPUT -->
+<section class="container pb-4" id="urine-monitor">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-moisture me-2"></i>
+            Urine Output Monitoring
+        </h3>
+
+        <p class="text-muted">
+            Record measured urine output. Use a suitable measuring
+            container and record the actual volume.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Urine Volume (mL)</label>
+                <input type="number" id="urineAmount"
+                       class="form-control" min="0" step="any"
+                       placeholder="Example: 300">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Time Period</label>
+                <select id="urinePeriod" class="form-select">
+                    <option>Morning</option>
+                    <option>Afternoon</option>
+                    <option>Evening</option>
+                    <option>Night</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary-custom mt-3" onclick="addUrine()">
+            Save Urine Output
+        </button>
+
+        <div class="result-box">
+            <strong>Total recorded urine output:</strong>
+            <span class="monitor-value" id="urineTotal">0 mL</span>
+        </div>
+
+        <div class="warning-box mt-3">
+            Urine output varies among individuals and may be affected by
+            fluid intake, medications, kidney function, and other conditions.
+            Do not change fluid intake or medication based only on this total.
+            Report a marked reduction in urine output to your healthcare team.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HEART RATE -->
+<section class="container pb-4" id="heart-rate-monitor">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-activity me-2"></i>
+            Heart Rate Monitoring
+        </h3>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Heart Rate (bpm)</label>
+                <input type="number" id="heartRateValue"
+                       class="form-control" min="1" max="300"
+                       placeholder="Example: 75">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Measurement Condition</label>
+                <select id="heartRateCondition" class="form-select">
+                    <option>Resting</option>
+                    <option>After Walking</option>
+                    <option>After Exercise</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary-custom mt-3" onclick="addHeartRate()">
+            Save Heart Rate
+        </button>
+
+        <div class="result-box" id="heartRateResult" style="display:none;"></div>
+
+        <div class="info-box mt-3">
+            A resting adult heart rate is often around 60–100 bpm,
+            but individual values may differ due to fitness, medications,
+            and medical conditions. Symptoms and personal baseline matter.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TEMPERATURE -->
+<section class="container pb-4" id="temperature-monitor">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-thermometer-half me-2"></i>
+            Body Temperature Monitoring
+        </h3>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Temperature</label>
+                <input type="number" id="temperatureValue"
+                       class="form-control" step="0.1"
+                       placeholder="Example: 37.0">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Unit</label>
+                <select id="temperatureUnit" class="form-select">
+                    <option value="C">Celsius (°C)</option>
+                    <option value="F">Fahrenheit (°F)</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary-custom mt-3" onclick="addTemperature()">
+            Save Temperature
+        </button>
+
+        <div class="result-box" id="temperatureResult" style="display:none;"></div>
+
+        <div class="warning-box mt-3">
+            A temperature of 38°C or higher is commonly considered a fever
+            in adults, but thresholds and clinical significance vary.
+            Seek medical advice for fever with chills, flank pain,
+            vomiting, or feeling very unwell, especially with CKD.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SPO2 -->
+<section class="container pb-4" id="spo2-monitor">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-lungs me-2"></i>
+            Oxygen Saturation Monitoring (SpO₂)
+        </h3>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">SpO₂ (%)</label>
+                <input type="number" id="spo2Value"
+                       class="form-control" min="1" max="100"
+                       placeholder="Example: 98">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Measurement Condition</label>
+                <select id="spo2Condition" class="form-select">
+                    <option>At Rest</option>
+                    <option>After Walking</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary-custom mt-3" onclick="addSpO2()">
+            Save SpO₂
+        </button>
+
+        <div class="result-box" id="spo2Result" style="display:none;"></div>
+
+        <div class="warning-box mt-3">
+            Pulse oximeters can give inaccurate readings due to cold fingers,
+            movement, poor circulation, nail polish, and other factors.
+            Some people also have individualized oxygen targets.
+            Do not rely on a number alone if you feel unwell.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SYMPTOMS -->
+<section class="container pb-4" id="symptom-monitor">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-clipboard2-check me-2"></i>
+            Daily Symptoms Monitoring
+        </h3>
+
+        <p class="text-muted">
+            Record symptoms, severity, and observations for discussion
+            with your healthcare provider.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Symptom</label>
+                <select id="symptomName" class="form-select">
+                    <option>Fatigue</option>
+                    <option>Swelling</option>
+                    <option>Nausea</option>
+                    <option>Vomiting</option>
+                    <option>Loss of Appetite</option>
+                    <option>Itching</option>
+                    <option>Shortness of Breath</option>
+                    <option>Chest Pain</option>
+                    <option>Back or Flank Pain</option>
+                    <option>Urinary Changes</option>
+                    <option>Headache</option>
+                    <option>Dizziness</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Severity (0–10)</label>
+                <input type="number" id="symptomSeverity"
+                       class="form-control" min="0" max="10"
+                       placeholder="Example: 5">
+            </div>
+
+            <div class="col-md-12">
+                <label class="form-label">Description / Notes</label>
+                <textarea id="symptomNotes" class="form-control"
+                          rows="3"
+                          placeholder="When did it start? What makes it better or worse?"></textarea>
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary-custom mt-3" onclick="addSymptom()">
+            Save Symptom
+        </button>
+
+        <div class="result-box" id="symptomResult" style="display:none;"></div>
+
+        <div class="danger-box mt-3">
+            Severe chest pain, serious difficulty breathing, fainting,
+            confusion, or stroke-like symptoms require emergency care.
+            Do not wait to record these symptoms.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HEALTH HISTORY -->
+<section class="container pb-4" id="health-history">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-journal-medical me-2"></i>
+            Health Records History
+        </h3>
+
+        <p class="text-muted">
+            All measurements recorded in this page appear in the table below.
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Record Type</th>
+                        <th>Measurement</th>
+                        <th>Notes</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyTable">
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">
+                            No health records yet.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <button class="btn btn-outline-success btn-sm"
+                onclick="exportRecords()">
+            <i class="bi bi-download me-1"></i>
+            Export Records (CSV)
+        </button>
+
+        <button class="btn btn-outline-danger btn-sm"
+                onclick="clearRecords()">
+            <i class="bi bi-trash me-1"></i>
+            Clear All Records
+        </button>
+
+        <div class="info-box mt-3">
+            Records are stored only in the current browser session.
+            They are not saved to an account, database, or cloud service.
+            Export important records before closing or refreshing the page.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DISCLAIMER -->
+<section class="container pb-5">
+
+    <div class="disclaimer">
+
+        <h5 class="fw-bold">
+            <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>
+            Medical Disclaimer
+        </h5>
+
+        <p class="mb-0">
+            The Health Monitoring Tools on Life With Hope are intended
+            for educational and record-keeping purposes only. They do not
+            diagnose diseases, provide treatment recommendations, or
+            replace professional medical care. Recorded values must be
+            interpreted in the context of each person's health condition,
+            medications, laboratory results, and prescribed targets.
+            Seek medical attention when symptoms or measurements concern you.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <h5 class="fw-bold">
+                    <i class="bi bi-heart-pulse-fill me-2"></i>
+                    Life With Hope
+                </h5>
+
+                <p class="small mb-0">
+                    Knowledge, guidance, and support for people
+                    living with Chronic Kidney Disease and their caregivers.
+                </p>
+            </div>
+
+            <div class="col-md-3">
+                <h6 class="fw-bold">Quick Links</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="../learn.html">Learn About CKD</a></li>
+                    <li><a href="../food-guide.html">Food Guide</a></li>
+                    <li><a href="../recipes.html">Recipes</a></li>
+                    <li><a href="../tools.html">Health Tools</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3">
+                <h6 class="fw-bold">Support</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="../caregiver-center.html">Caregiver Center</a></li>
+                    <li><a href="../hope-support.html">Hope & Support</a></li>
+                    <li><a href="../my-account.html">My Account</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr class="border-light opacity-25">
+
+        <p class="text-center small mb-0">
+            &copy; <span id="currentYear"></span> Life With Hope.
+            All Rights Reserved.
+        </p>
+
+    </div>
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    // FOOTER YEAR
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+
+    // SEARCH
+    const toolSearch = document.getElementById("toolSearch");
+    const clearSearch = document.getElementById("clearSearch");
+    const searchableCards = document.querySelectorAll(".searchable-card");
+    const noResults = document.getElementById("noResults");
+
+    toolSearch.addEventListener("input", function () {
+
+        const searchValue = this.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        searchableCards.forEach(card => {
+
+            const text = (
+                card.innerText + " " +
+                (card.dataset.search || "")
+            ).toLowerCase();
+
+            const match = text.includes(searchValue);
+
+            card.classList.toggle("hidden-card", !match);
+
+            if (match) visibleCount++;
+
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    });
+
+    clearSearch.addEventListener("click", function () {
+
+        toolSearch.value = "";
+
+        searchableCards.forEach(card => {
+            card.classList.remove("hidden-card");
+        });
+
+        noResults.style.display = "none";
+
+    });
+
+
+    // CENTRAL HEALTH RECORD STORAGE
+    let healthRecords = [];
+
+    function addRecord(type, measurement, notes = "") {
+
+        healthRecords.push({
+            id: Date.now() + Math.random(),
+            date: new Date().toLocaleString(),
+            type: type,
+            measurement: measurement,
+            notes: notes
+        });
+
+        renderHistory();
+        updateDashboard();
+
+    }
+
+
+    // SAFE TABLE CELL CREATION
+    function createCell(text) {
+
+        const cell = document.createElement("td");
+        cell.textContent = text;
+
+        return cell;
+
+    }
+
+
+    // HISTORY TABLE
+    function renderHistory() {
+
+        const table = document.getElementById("historyTable");
+
+        table.innerHTML = "";
+
+        if (healthRecords.length === 0) {
+
+            const row = document.createElement("tr");
+            const cell = createCell("No health records yet.");
+
+            cell.colSpan = 5;
+            cell.className = "text-center text-muted";
+
+            row.appendChild(cell);
+            table.appendChild(row);
+
+            return;
+
+        }
+
+        [...healthRecords].reverse().forEach(record => {
+
+            const row = document.createElement("tr");
+
+            row.appendChild(createCell(record.date));
+            row.appendChild(createCell(record.type));
+            row.appendChild(createCell(record.measurement));
+            row.appendChild(createCell(record.notes || "-"));
+
+            const actionCell = document.createElement("td");
+
+            const button = document.createElement("button");
+            button.className = "btn btn-sm btn-outline-danger";
+            button.textContent = "Delete";
+
+            button.addEventListener("click", () => {
+
+                healthRecords = healthRecords.filter(
+                    item => item.id !== record.id
+                );
+
+                renderHistory();
+                updateDashboard();
+
+            });
+
+            actionCell.appendChild(button);
+            row.appendChild(actionCell);
+
+            table.appendChild(row);
+
+        });
+
+    }
+
+
+    // DASHBOARD COUNTS
+    function updateDashboard() {
+
+        const count = type =>
+            healthRecords.filter(record => record.type === type).length;
+
+        document.getElementById("bpCount").textContent =
+            count("Blood Pressure");
+
+        document.getElementById("sugarCount").textContent =
+            count("Blood Sugar");
+
+        document.getElementById("weightCount").textContent =
+            count("Weight");
+
+        document.getElementById("totalCount").textContent =
+            healthRecords.length;
+
+    }
+
+
+    // BLOOD PRESSURE
+    function addBP() {
+
+        const systolic = Number(
+            document.getElementById("bpSystolic").value
+        );
+
+        const diastolic = Number(
+            document.getElementById("bpDiastolic").value
+        );
+
+        const pulseRaw = document.getElementById("bpPulse").value;
+
+        const pulse = pulseRaw === "" ? null : Number(pulseRaw);
+
+        const time = document.getElementById("bpTime").value;
+        const notes = document.getElementById("bpNotes").value.trim();
+
+        if (
+            !Number.isFinite(systolic) ||
+            systolic < 1 || systolic > 300 ||
+            !Number.isFinite(diastolic) ||
+            diastolic < 1 || diastolic > 200 ||
+            (pulse !== null &&
+                (!Number.isFinite(pulse) || pulse < 1 || pulse > 250))
+        ) {
+            alert("Please enter valid blood pressure and pulse values.");
+            return;
+        }
+
+        if (systolic <= diastolic) {
+            alert("Systolic pressure should be higher than diastolic pressure. Please check your reading.");
+            return;
+        }
+
+        const measurement =
+            systolic + "/" + diastolic + " mmHg" +
+            (pulse === null ? "" : " | Pulse: " + pulse + " bpm") +
+            " | " + time;
+
+        addRecord("Blood Pressure", measurement, notes);
+
+        document.getElementById("bpResult").textContent =
+            "Blood pressure record saved: " + measurement;
+
+        document.getElementById("bpResult").style.display = "block";
+
+        document.getElementById("bpSystolic").value = "";
+        document.getElementById("bpDiastolic").value = "";
+        document.getElementById("bpPulse").value = "";
+        document.getElementById("bpNotes").value = "";
+
+    }
+
+
+    // BLOOD SUGAR
+    function addSugar() {
+
+        const value = Number(
+            document.getElementById("sugarValue").value
+        );
+
+        const unit = document.getElementById("sugarUnit").value;
+        const timing = document.getElementById("sugarTiming").value;
+        const notes = document.getElementById("sugarNotes").value.trim();
+
+        if (!Number.isFinite(value) || value <= 0) {
+            alert("Please enter a valid blood glucose reading.");
+            return;
+        }
+
+        if (
+            (unit === "mg/dL" && value > 2000) ||
+            (unit === "mmol/L" && value > 110)
+        ) {
+            alert("Please verify the glucose reading and unit.");
+            return;
+        }
+
+        const measurement =
+            value + " " + unit + " | " + timing;
+
+        addRecord("Blood Sugar", measurement, notes);
+
+        document.getElementById("sugarResult").textContent =
+            "Blood sugar record saved: " + measurement;
+
+        document.getElementById("sugarResult").style.display = "block";
+
+        document.getElementById("sugarValue").value = "";
+        document.getElementById("sugarNotes").value = "";
+
+    }
+
+
+    // WEIGHT
+    function addWeight() {
+
+        const value = Number(
+            document.getElementById("weightValue").value
+        );
+
+        const time = document.getElementById("weightTime").value;
+        const notes = document.getElementById("weightNotes").value.trim();
+
+        if (!Number.isFinite(value) || value <= 0 || value > 500) {
+            alert("Please enter a valid weight.");
+            return;
+        }
+
+        const measurement = value + " kg | " + time;
+
+        addRecord("Weight", measurement, notes);
+
+        document.getElementById("weightResult").textContent =
+            "Weight record saved: " + measurement;
+
+        document.getElementById("weightResult").style.display = "block";
+
+        document.getElementById("weightValue").value = "";
+        document.getElementById("weightNotes").value = "";
+
+    }
+
+
+    // FLUID
+    let fluidTotal = 0;
+
+    function addFluid() {
+
+        const amount = Number(
+            document.getElementById("fluidAmount").value
+        );
+
+        const type = document.getElementById("fluidType").value;
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+            alert("Please enter a valid fluid amount.");
+            return;
+        }
+
+        if (amount > 10000) {
+            alert("Please verify the fluid amount.");
+            return;
+        }
+
+        fluidTotal += amount;
+
+        const measurement = amount + " mL | " + type;
+
+        addRecord("Fluid Intake", measurement);
+
+        document.getElementById("fluidTotal").textContent =
+            fluidTotal.toLocaleString() + " mL";
+
+        document.getElementById("fluidAmount").value = "";
+
+    }
+
+
+    // URINE OUTPUT
+    let urineTotal = 0;
+
+    function addUrine() {
+
+        const amount = Number(
+            document.getElementById("urineAmount").value
+        );
+
+        const period = document.getElementById("urinePeriod").value;
+
+        if (!Number.isFinite(amount) || amount < 0) {
+            alert("Please enter a valid urine volume.");
+            return;
+        }
+
+        if (amount > 10000) {
+            alert("Please verify the urine volume.");
+            return;
+        }
+
+        urineTotal += amount;
+
+        const measurement = amount + " mL | " + period;
+
+        addRecord("Urine Output", measurement);
+
+        document.getElementById("urineTotal").textContent =
+            urineTotal.toLocaleString() + " mL";
+
+        document.getElementById("urineAmount").value = "";
+
+    }
+
+
+    // HEART RATE
+    function addHeartRate() {
+
+        const value = Number(
+            document.getElementById("heartRateValue").value
+        );
+
+        const condition =
+            document.getElementById("heartRateCondition").value;
+
+        if (!Number.isFinite(value) || value < 1 || value > 300) {
+            alert("Please enter a valid heart rate.");
+            return;
+        }
+
+        const measurement = value + " bpm | " + condition;
+
+        addRecord("Heart Rate", measurement);
+
+        document.getElementById("heartRateResult").textContent =
+            "Heart rate record saved: " + measurement;
+
+        document.getElementById("heartRateResult").style.display = "block";
+
+        document.getElementById("heartRateValue").value = "";
+
+    }
+
+
+    // TEMPERATURE
+    function addTemperature() {
+
+        const value = Number(
+            document.getElementById("temperatureValue").value
+        );
+
+        const unit =
+            document.getElementById("temperatureUnit").value;
+
+        if (!Number.isFinite(value)) {
+            alert("Please enter a valid temperature.");
+            return;
+        }
+
+        if (
+            (unit === "C" && (value < 25 || value > 45)) ||
+            (unit === "F" && (value < 77 || value > 113))
+        ) {
+            alert("Please verify the temperature and unit.");
+            return;
+        }
+
+        const measurement =
+            value + " °" + unit;
+
+        addRecord("Temperature", measurement);
+
+        document.getElementById("temperatureResult").textContent =
+            "Temperature record saved: " + measurement;
+
+        document.getElementById("temperatureResult").style.display = "block";
+
+        document.getElementById("temperatureValue").value = "";
+
+    }
+
+
+    // SPO2
+    function addSpO2() {
+
+        const value = Number(
+            document.getElementById("spo2Value").value
+        );
+
+        const condition =
+            document.getElementById("spo2Condition").value;
+
+        if (!Number.isFinite(value) || value < 1 || value > 100) {
+            alert("Please enter a valid SpO₂ value from 1 to 100.");
+            return;
+        }
+
+        const measurement = value + "% | " + condition;
+
+        addRecord("SpO2", measurement);
+
+        document.getElementById("spo2Result").textContent =
+            "SpO₂ record saved: " + measurement;
+
+        document.getElementById("spo2Result").style.display = "block";
+
+        document.getElementById("spo2Value").value = "";
+
+    }
+
+
+    // SYMPTOMS
+    function addSymptom() {
+
+        const name = document.getElementById("symptomName").value;
+
+        const severity = Number(
+            document.getElementById("symptomSeverity").value
+        );
+
+        const notes = document.getElementById("symptomNotes").value.trim();
+
+        if (
+            !Number.isFinite(severity) ||
+            severity < 0 || severity > 10
+        ) {
+            alert("Please enter a symptom severity from 0 to 10.");
+            return;
+        }
+
+        const measurement =
+            name + " | Severity: " + severity + "/10";
+
+        addRecord("Symptom", measurement, notes);
+
+        document.getElementById("symptomResult").textContent =
+            "Symptom record saved: " + measurement;
+
+        document.getElementById("symptomResult").style.display = "block";
+
+        document.getElementById("symptomSeverity").value = "";
+        document.getElementById("symptomNotes").value = "";
+
+    }
+
+
+    // EXPORT CSV
+    function exportRecords() {
+
+        if (healthRecords.length === 0) {
+            alert("There are no records to export.");
+            return;
+        }
+
+        const escapeCSV = value =>
+            '"' + String(value).replace(/"/g, '""') + '"';
+
+        const rows = [
+            ["Date & Time", "Record Type", "Measurement", "Notes"],
+            ...healthRecords.map(record => [
+                record.date,
+                record.type,
+                record.measurement,
+                record.notes
+            ])
+        ];
+
+        const csv = rows
+            .map(row => row.map(escapeCSV).join(","))
+            .join("\r\n");
+
+        const blob = new Blob(
+            ["\uFEFF" + csv],
+            { type: "text/csv;charset=utf-8;" }
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "life-with-hope-health-records.csv";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+    }
+
+
+    // CLEAR ALL RECORDS
+    function clearRecords() {
+
+        if (!confirm("Are you sure you want to delete all health records?")) {
+            return;
+        }
+
+        healthRecords = [];
+        fluidTotal = 0;
+        urineTotal = 0;
+
+        document.getElementById("fluidTotal").textContent = "0 mL";
+        document.getElementById("urineTotal").textContent = "0 mL";
+
+        renderHistory();
+        updateDashboard();
+
+    }
+
+</script>
+
+</body>
+</html>

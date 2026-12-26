@@ -1,0 +1,1618 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Health References | Life With Hope</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+
+    <style>
+        :root {
+            --primary: #197a72;
+            --primary-dark: #125c56;
+            --primary-light: #e8f5f2;
+            --text-dark: #263b3a;
+            --text-muted: #6c757d;
+            --border: #e3ecea;
+            --background: #f7faf9;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text-dark);
+        }
+
+        .navbar-brand {
+            color: var(--primary) !important;
+            font-weight: 700;
+        }
+
+        .navbar .nav-link {
+            font-weight: 500;
+            color: #455b59;
+        }
+
+        .navbar .nav-link.active,
+        .navbar .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #e5f5f1, #f4faf8);
+            padding: 65px 0;
+        }
+
+        .hero h1 {
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .hero p {
+            max-width: 760px;
+            color: #536966;
+        }
+
+        .section-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 14px rgba(0,0,0,.035);
+        }
+
+        .section-title {
+            color: var(--primary-dark);
+            font-weight: 750;
+            margin-bottom: 8px;
+        }
+
+        .section-icon {
+            width: 45px;
+            height: 45px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 12px;
+            font-size: 21px;
+            margin-right: 10px;
+        }
+
+        .reference-search {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 16px;
+        }
+
+        .reference-search input {
+            border: none;
+            box-shadow: none !important;
+        }
+
+        .table {
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background: #eaf5f2;
+            color: var(--primary-dark);
+            white-space: nowrap;
+        }
+
+        .table td,
+        .table th {
+            padding: 12px;
+        }
+
+        .info-note {
+            background: #eef7ff;
+            border-left: 4px solid #4389c8;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: .92rem;
+        }
+
+        .warning-note {
+            background: #fff7e8;
+            border-left: 4px solid #e6a23c;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: .92rem;
+        }
+
+        .danger-note {
+            background: #fff0f0;
+            border-left: 4px solid #dc6262;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: .92rem;
+        }
+
+        .reference-item {
+            border-bottom: 1px solid var(--border);
+            padding: 13px 0;
+        }
+
+        .reference-item:last-child {
+            border-bottom: none;
+        }
+
+        .reference-item h6 {
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .reference-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .reference-link:hover {
+            text-decoration: underline;
+        }
+
+        .glossary-term {
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .category-label {
+            font-size: .78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            color: var(--primary);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            font-size: 20px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+        }
+
+        footer {
+            background: #eaf4f1;
+            color: #526763;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 45px 0;
+            }
+
+            .section-card {
+                padding: 18px;
+            }
+
+            .table {
+                font-size: .88rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-xl navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="../../index.html">
+            <i class="bi bi-heart-pulse-fill me-2"></i>Life With Hope
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto align-items-xl-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../learn.html">Learn</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../food-guide.html">Food Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../recipes.html">Recipes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../portion-guide.html">Portion Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../meal-planner.html">Meal Planner</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="../tools.html">Health Tools</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../caregiver-center.html">Caregiver Center</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../hope-support.html">Hope &amp; Support</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../my-account.html">My Account</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+
+        <span class="badge bg-success-subtle text-success mb-3">
+            <i class="bi bi-journal-medical me-1"></i>
+            Medical Knowledge Library
+        </span>
+
+        <h1>Health References</h1>
+
+        <p class="mt-3 mb-0">
+            Explore medical reference tables, kidney disease classifications,
+            laboratory reference information, medical terminology, and trusted
+            health resources to help you better understand kidney health.
+        </p>
+
+    </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="container py-5">
+
+    <!-- SEARCH -->
+    <div class="reference-search mb-4">
+        <div class="input-group">
+            <span class="input-group-text bg-white border-0">
+                <i class="bi bi-search text-success"></i>
+            </span>
+
+            <input type="text" id="referenceSearch"
+                class="form-control"
+                placeholder="Search CKD stages, eGFR, creatinine, potassium, glossary...">
+
+            <button class="btn btn-outline-secondary" id="clearSearch" type="button">
+                Clear
+            </button>
+        </div>
+    </div>
+
+    <div class="no-results" id="noResults">
+        <i class="bi bi-search fs-2"></i>
+        <h5 class="mt-2">No references found</h5>
+        <p>Try another keyword.</p>
+    </div>
+
+    <div id="referenceContainer">
+
+        <!-- 1. CKD STAGES -->
+        <section class="section-card reference-section"
+            id="ckd-stages"
+            data-search="ckd chronic kidney disease stages egfr g1 g2 g3a g3b g4 g5 kidney function">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-activity"></i>
+                </span>
+                <div>
+                    <div class="category-label">Kidney Health</div>
+                    <h4 class="section-title mb-0">CKD Stages Classification</h4>
+                </div>
+            </div>
+
+            <p>
+                Chronic Kidney Disease (CKD) is classified using estimated
+                glomerular filtration rate (eGFR) and urine albumin levels.
+            </p>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Stage</th>
+                            <th>eGFR (mL/min/1.73 m²)</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td><strong>G1</strong></td>
+                            <td>90 or higher</td>
+                            <td>Normal or high eGFR</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>G2</strong></td>
+                            <td>60–89</td>
+                            <td>Mildly decreased eGFR</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>G3a</strong></td>
+                            <td>45–59</td>
+                            <td>Mildly to moderately decreased</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>G3b</strong></td>
+                            <td>30–44</td>
+                            <td>Moderately to severely decreased</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>G4</strong></td>
+                            <td>15–29</td>
+                            <td>Severely decreased</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>G5</strong></td>
+                            <td>Less than 15</td>
+                            <td>Kidney failure range</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="warning-note">
+                <strong>Important:</strong>
+                An eGFR result alone does not establish CKD in every case.
+                CKD generally requires abnormalities of kidney structure or
+                function lasting at least 3 months. G1 and G2 alone do not
+                establish CKD without other evidence of kidney damage.
+                G5 does not automatically mean dialysis must begin immediately.
+            </div>
+        </section>
+
+        <!-- 2. ALBUMINURIA -->
+        <section class="section-card reference-section"
+            id="albuminuria"
+            data-search="albuminuria uacr acr a1 a2 a3 urine albumin protein kidney damage">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-droplet-half"></i>
+                </span>
+                <div>
+                    <div class="category-label">Kidney Health</div>
+                    <h4 class="section-title mb-0">Albuminuria Categories</h4>
+                </div>
+            </div>
+
+            <p>
+                Albuminuria measures the amount of albumin, a type of protein,
+                found in urine. It helps assess kidney damage and CKD risk.
+            </p>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Urine ACR</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td><strong>A1</strong></td>
+                            <td>Less than 30 mg/g</td>
+                            <td>Normal to mildly increased</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>A2</strong></td>
+                            <td>30–300 mg/g</td>
+                            <td>Moderately increased</td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>A3</strong></td>
+                            <td>More than 300 mg/g</td>
+                            <td>Severely increased</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="small text-muted mb-0">
+                ACR = Albumin-to-Creatinine Ratio. These thresholds are for
+                urine ACR expressed in mg/g. Different units require different
+                cutoffs.
+            </p>
+        </section>
+
+        <!-- 3. CREATININE -->
+        <section class="section-card reference-section"
+            id="creatinine"
+            data-search="creatinine serum creatinine kidney function blood test">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-droplet"></i>
+                </span>
+                <div>
+                    <div class="category-label">Laboratory References</div>
+                    <h4 class="section-title mb-0">Serum Creatinine</h4>
+                </div>
+            </div>
+
+            <p>
+                Creatinine is a waste product produced by muscles. The kidneys
+                normally filter it from the blood. It is commonly used when
+                estimating kidney function.
+            </p>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Reference Group</th>
+                            <th>Illustrative Reference Range</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Adult female</td>
+                            <td>Approximately 0.5–1.1 mg/dL</td>
+                        </tr>
+
+                        <tr>
+                            <td>Adult male</td>
+                            <td>Approximately 0.7–1.3 mg/dL</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-note">
+                Reference ranges vary by laboratory, age, muscle mass,
+                pregnancy status, and testing method. A normal creatinine
+                result does not always mean normal kidney function.
+                eGFR provides additional information.
+            </div>
+        </section>
+
+        <!-- 4. BUN -->
+        <section class="section-card reference-section"
+            id="bun"
+            data-search="bun blood urea nitrogen urea kidney laboratory reference">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-eyedropper"></i>
+                </span>
+                <div>
+                    <div class="category-label">Laboratory References</div>
+                    <h4 class="section-title mb-0">Blood Urea Nitrogen (BUN)</h4>
+                </div>
+            </div>
+
+            <p>
+                BUN measures nitrogen in the blood that comes from urea,
+                a waste product formed when the body breaks down protein.
+            </p>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Test</th>
+                            <th>Illustrative Adult Reference Range</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>BUN</td>
+                            <td>Approximately 7–20 mg/dL</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="small text-muted">
+                BUN may be affected by hydration, protein intake,
+                gastrointestinal bleeding, medications, and kidney function.
+            </p>
+        </section>
+
+        <!-- 5. ELECTROLYTES -->
+        <section class="section-card reference-section"
+            id="electrolytes"
+            data-search="electrolytes sodium potassium chloride bicarbonate co2 calcium phosphorus phosphate magnesium blood chemistry">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-lightning-charge"></i>
+                </span>
+                <div>
+                    <div class="category-label">Laboratory References</div>
+                    <h4 class="section-title mb-0">Electrolyte Reference Ranges</h4>
+                </div>
+            </div>
+
+            <p>
+                Electrolytes help regulate fluid balance, nerve signals,
+                muscle function, and heart rhythm.
+            </p>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Laboratory Test</th>
+                            <th>Illustrative Adult Range</th>
+                            <th>Unit</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Sodium (Na)</td>
+                            <td>135–145</td>
+                            <td>mmol/L</td>
+                        </tr>
+
+                        <tr>
+                            <td>Potassium (K)</td>
+                            <td>3.5–5.0</td>
+                            <td>mmol/L</td>
+                        </tr>
+
+                        <tr>
+                            <td>Chloride (Cl)</td>
+                            <td>98–106</td>
+                            <td>mmol/L</td>
+                        </tr>
+
+                        <tr>
+                            <td>Bicarbonate (HCO₃)</td>
+                            <td>22–29</td>
+                            <td>mmol/L</td>
+                        </tr>
+
+                        <tr>
+                            <td>Total Calcium</td>
+                            <td>8.5–10.5</td>
+                            <td>mg/dL</td>
+                        </tr>
+
+                        <tr>
+                            <td>Phosphorus</td>
+                            <td>2.5–4.5</td>
+                            <td>mg/dL</td>
+                        </tr>
+
+                        <tr>
+                            <td>Magnesium</td>
+                            <td>1.7–2.2</td>
+                            <td>mg/dL</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="warning-note">
+                In CKD, potassium, phosphorus, calcium, and bicarbonate
+                require individualized interpretation. Do not change your
+                diet, supplements, or medications based only on these ranges.
+            </div>
+        </section>
+
+        <!-- 6. CBC -->
+        <section class="section-card reference-section"
+            id="cbc"
+            data-search="cbc complete blood count hemoglobin hematocrit rbc wbc platelets red blood cells white blood cells anemia">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-heart-pulse"></i>
+                </span>
+                <div>
+                    <div class="category-label">Laboratory References</div>
+                    <h4 class="section-title mb-0">Complete Blood Count (CBC)</h4>
+                </div>
+            </div>
+
+            <p>
+                CBC measures different components of blood. It is used
+                to evaluate anemia, infection, and blood-related conditions.
+            </p>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Test</th>
+                            <th>Illustrative Adult Range</th>
+                            <th>Unit</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Hemoglobin (Female)</td>
+                            <td>12.0–16.0</td>
+                            <td>g/dL</td>
+                        </tr>
+
+                        <tr>
+                            <td>Hemoglobin (Male)</td>
+                            <td>13.5–17.5</td>
+                            <td>g/dL</td>
+                        </tr>
+
+                        <tr>
+                            <td>Hematocrit (Female)</td>
+                            <td>36–46</td>
+                            <td>%</td>
+                        </tr>
+
+                        <tr>
+                            <td>Hematocrit (Male)</td>
+                            <td>41–53</td>
+                            <td>%</td>
+                        </tr>
+
+                        <tr>
+                            <td>RBC (Female)</td>
+                            <td>4.0–5.2</td>
+                            <td>million/µL</td>
+                        </tr>
+
+                        <tr>
+                            <td>RBC (Male)</td>
+                            <td>4.5–5.9</td>
+                            <td>million/µL</td>
+                        </tr>
+
+                        <tr>
+                            <td>WBC</td>
+                            <td>4,000–11,000</td>
+                            <td>/µL</td>
+                        </tr>
+
+                        <tr>
+                            <td>Platelets</td>
+                            <td>150,000–450,000</td>
+                            <td>/µL</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-note">
+                CKD can contribute to anemia because diseased kidneys may
+                produce less erythropoietin, a hormone involved in red blood
+                cell production.
+            </div>
+        </section>
+
+        <!-- 7. GLUCOSE -->
+        <section class="section-card reference-section"
+            id="glucose"
+            data-search="blood glucose fasting glucose random glucose diabetes hba1c sugar prediabetes">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-capsule"></i>
+                </span>
+                <div>
+                    <div class="category-label">Laboratory References</div>
+                    <h4 class="section-title mb-0">Blood Glucose and HbA1c</h4>
+                </div>
+            </div>
+
+            <p>
+                Blood glucose tests measure sugar levels in the blood.
+                HbA1c estimates average blood glucose over approximately
+                the previous 2–3 months.
+            </p>
+
+            <h6 class="fw-bold mt-4">Fasting Plasma Glucose</h6>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Classification</th>
+                            <th>Fasting Glucose</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Normal</td>
+                            <td>Less than 100 mg/dL</td>
+                        </tr>
+
+                        <tr>
+                            <td>Prediabetes</td>
+                            <td>100–125 mg/dL</td>
+                        </tr>
+
+                        <tr>
+                            <td>Diabetes range</td>
+                            <td>126 mg/dL or higher</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h6 class="fw-bold mt-4">HbA1c</h6>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Classification</th>
+                            <th>HbA1c</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Normal</td>
+                            <td>Below 5.7%</td>
+                        </tr>
+
+                        <tr>
+                            <td>Prediabetes</td>
+                            <td>5.7–6.4%</td>
+                        </tr>
+
+                        <tr>
+                            <td>Diabetes range</td>
+                            <td>6.5% or higher</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="small text-muted">
+                Diagnostic thresholds generally require confirmation unless
+                there are unequivocal symptoms or other qualifying findings.
+                HbA1c may be less reliable in some people with advanced CKD,
+                anemia, recent blood loss or transfusion, or erythropoietin
+                treatment.
+            </p>
+        </section>
+
+        <!-- 8. LIPID -->
+        <section class="section-card reference-section"
+            id="lipid"
+            data-search="lipid profile cholesterol total cholesterol ldl hdl triglycerides cardiovascular heart risk">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-heart"></i>
+                </span>
+                <div>
+                    <div class="category-label">Laboratory References</div>
+                    <h4 class="section-title mb-0">Lipid Profile</h4>
+                </div>
+            </div>
+
+            <p>
+                A lipid profile measures different types of fats in the blood.
+                These results help assess cardiovascular risk.
+            </p>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Test</th>
+                            <th>Common Reference / Desirable Level</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Total Cholesterol</td>
+                            <td>Less than 200 mg/dL</td>
+                        </tr>
+
+                        <tr>
+                            <td>LDL Cholesterol</td>
+                            <td>Less than 100 mg/dL is often considered optimal</td>
+                        </tr>
+
+                        <tr>
+                            <td>HDL Cholesterol (Male)</td>
+                            <td>40 mg/dL or higher</td>
+                        </tr>
+
+                        <tr>
+                            <td>HDL Cholesterol (Female)</td>
+                            <td>50 mg/dL or higher</td>
+                        </tr>
+
+                        <tr>
+                            <td>Triglycerides</td>
+                            <td>Less than 150 mg/dL</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-note">
+                Treatment targets depend on overall cardiovascular risk,
+                existing heart disease, diabetes, and CKD. A clinician may
+                recommend LDL targets lower than the levels shown here.
+            </div>
+        </section>
+
+        <!-- 9. URINALYSIS -->
+        <section class="section-card reference-section"
+            id="urinalysis"
+            data-search="urinalysis urine analysis pus cells wbc rbc bacteria protein glucose nitrite ph specific gravity">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-droplet-fill"></i>
+                </span>
+                <div>
+                    <div class="category-label">Laboratory References</div>
+                    <h4 class="section-title mb-0">Urinalysis Reference Guide</h4>
+                </div>
+            </div>
+
+            <p>
+                Urinalysis examines the physical, chemical, and microscopic
+                properties of urine. It can help identify signs of infection,
+                blood, protein, and other abnormalities.
+            </p>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>Common Reference / Expected Finding</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Color</td>
+                            <td>Yellow to pale yellow</td>
+                        </tr>
+
+                        <tr>
+                            <td>Appearance</td>
+                            <td>Clear</td>
+                        </tr>
+
+                        <tr>
+                            <td>Specific Gravity</td>
+                            <td>Approximately 1.005–1.030</td>
+                        </tr>
+
+                        <tr>
+                            <td>pH</td>
+                            <td>Approximately 4.5–8.0</td>
+                        </tr>
+
+                        <tr>
+                            <td>Protein</td>
+                            <td>Negative or trace</td>
+                        </tr>
+
+                        <tr>
+                            <td>Glucose</td>
+                            <td>Negative</td>
+                        </tr>
+
+                        <tr>
+                            <td>Ketones</td>
+                            <td>Negative</td>
+                        </tr>
+
+                        <tr>
+                            <td>Nitrite</td>
+                            <td>Negative</td>
+                        </tr>
+
+                        <tr>
+                            <td>Leukocyte Esterase</td>
+                            <td>Negative</td>
+                        </tr>
+
+                        <tr>
+                            <td>RBC</td>
+                            <td>Commonly 0–2 /HPF</td>
+                        </tr>
+
+                        <tr>
+                            <td>WBC</td>
+                            <td>Commonly 0–5 /HPF</td>
+                        </tr>
+
+                        <tr>
+                            <td>Bacteria</td>
+                            <td>None or rare</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="warning-note">
+                Urine microscopy ranges vary by laboratory and collection
+                method. Contamination can affect results. A positive nitrite
+                or leukocyte esterase result alone does not confirm a UTI;
+                symptoms and, when indicated, urine culture are important.
+            </div>
+        </section>
+
+        <!-- 10. VITAL SIGNS -->
+        <section class="section-card reference-section"
+            id="vital-signs"
+            data-search="vital signs blood pressure pulse heart rate respiratory rate temperature oxygen saturation spo2">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-clipboard2-pulse"></i>
+                </span>
+                <div>
+                    <div class="category-label">Health Measurements</div>
+                    <h4 class="section-title mb-0">Adult Vital Signs</h4>
+                </div>
+            </div>
+
+            <p>
+                Vital signs are measurements that provide information about
+                basic body functions.
+            </p>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Measurement</th>
+                            <th>Common Adult Reference</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Blood Pressure</td>
+                            <td>Less than 120/80 mmHg is generally considered normal</td>
+                        </tr>
+
+                        <tr>
+                            <td>Resting Heart Rate</td>
+                            <td>60–100 beats per minute</td>
+                        </tr>
+
+                        <tr>
+                            <td>Respiratory Rate</td>
+                            <td>12–20 breaths per minute</td>
+                        </tr>
+
+                        <tr>
+                            <td>Body Temperature</td>
+                            <td>Approximately 36.1–37.2 °C</td>
+                        </tr>
+
+                        <tr>
+                            <td>Oxygen Saturation (SpO₂)</td>
+                            <td>Usually 95–100% at sea level</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-note">
+                These are general adult references, not personalized treatment
+                targets. Blood pressure categories, oxygen targets, and
+                temperature interpretation depend on clinical context.
+            </div>
+        </section>
+
+        <!-- 11. BLOOD PRESSURE -->
+        <section class="section-card reference-section"
+            id="blood-pressure"
+            data-search="blood pressure categories hypertension elevated stage 1 stage 2 crisis systolic diastolic">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-heart-pulse-fill"></i>
+                </span>
+                <div>
+                    <div class="category-label">Health Measurements</div>
+                    <h4 class="section-title mb-0">Blood Pressure Categories</h4>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Systolic</th>
+                            <th>Diastolic</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Normal</td>
+                            <td>Less than 120</td>
+                            <td>And less than 80</td>
+                        </tr>
+
+                        <tr>
+                            <td>Elevated</td>
+                            <td>120–129</td>
+                            <td>And less than 80</td>
+                        </tr>
+
+                        <tr>
+                            <td>Stage 1 Hypertension</td>
+                            <td>130–139</td>
+                            <td>Or 80–89</td>
+                        </tr>
+
+                        <tr>
+                            <td>Stage 2 Hypertension</td>
+                            <td>140 or higher</td>
+                            <td>Or 90 or higher</td>
+                        </tr>
+
+                        <tr>
+                            <td>Severe Range</td>
+                            <td>Higher than 180</td>
+                            <td>And/or higher than 120</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="danger-note">
+                If blood pressure is above 180 systolic and/or 120 diastolic,
+                wait at least one minute and measure again. If it remains
+                that high, seek immediate medical advice. If accompanied by
+                chest pain, shortness of breath, weakness, numbness, vision
+                changes, or difficulty speaking, seek emergency care.
+            </div>
+
+            <p class="small text-muted mt-3 mb-0">
+                Categories shown follow the commonly used American Heart
+                Association classification. Local clinical guidelines may differ.
+            </p>
+        </section>
+
+        <!-- 12. KIDNEY TERMS -->
+        <section class="section-card reference-section"
+            id="kidney-terms"
+            data-search="kidney terms nephron glomerulus tubule filtration dialysis hemodialysis peritoneal dialysis fistula transplant">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-book-half"></i>
+                </span>
+                <div>
+                    <div class="category-label">Medical Glossary</div>
+                    <h4 class="section-title mb-0">Kidney-Related Medical Terms</h4>
+                </div>
+            </div>
+
+            <div class="reference-item">
+                <h6>Chronic Kidney Disease (CKD)</h6>
+                <p class="mb-0">
+                    A condition involving abnormalities of kidney structure
+                    or function that persist for at least three months.
+                </p>
+            </div>
+
+            <div class="reference-item">
+                <h6>Nephron</h6>
+                <p class="mb-0">
+                    The functional unit of the kidney responsible for filtering
+                    blood and forming urine.
+                </p>
+            </div>
+
+            <div class="reference-item">
+                <h6>Glomerulus</h6>
+                <p class="mb-0">
+                    A tiny network of blood vessels in the kidney that filters
+                    blood.
+                </p>
+            </div>
+
+            <div class="reference-item">
+                <h6>eGFR</h6>
+                <p class="mb-0">
+                    Estimated Glomerular Filtration Rate. An estimate of how
+                    well the kidneys filter blood.
+                </p>
+            </div>
+
+            <div class="reference-item">
+                <h6>Albuminuria</h6>
+                <p class="mb-0">
+                    An increased amount of albumin, a protein, in the urine.
+                </p>
+            </div>
+
+            <div class="reference-item">
+                <h6>Uremia</h6>
+                <p class="mb-0">
+                    A clinical condition caused by the accumulation of
+                    waste products and other disturbances associated with
+                    advanced kidney failure.
+                </p>
+            </div>
+
+            <div class="reference-item">
+                <h6>Hemodialysis</h6>
+                <p class="mb-0">
+                    A treatment that uses a machine and a filter to remove
+                    waste and excess fluid from the blood.
+                </p>
+            </div>
+
+            <div class="reference-item">
+                <h6>Peritoneal Dialysis</h6>
+                <p class="mb-0">
+                    A dialysis method that uses the lining of the abdomen
+                    (peritoneum) as a filtering surface.
+                </p>
+            </div>
+
+            <div class="reference-item">
+                <h6>AV Fistula</h6>
+                <p class="mb-0">
+                    An arteriovenous fistula is a surgically created connection
+                    between an artery and a vein, commonly used as vascular
+                    access for hemodialysis.
+                </p>
+            </div>
+
+            <div class="reference-item">
+                <h6>Kidney Transplant</h6>
+                <p class="mb-0">
+                    A surgical procedure in which a donated kidney is placed
+                    into a person with kidney failure.
+                </p>
+            </div>
+        </section>
+
+        <!-- 13. LAB ABBREVIATIONS -->
+        <section class="section-card reference-section"
+            id="abbreviations"
+            data-search="laboratory abbreviations abbreviations acr uacr bun creatinine egfr cbc rbc wbc ast alt hba1c">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-card-list"></i>
+                </span>
+                <div>
+                    <div class="category-label">Medical Glossary</div>
+                    <h4 class="section-title mb-0">Common Laboratory Abbreviations</h4>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Abbreviation</th>
+                            <th>Full Name</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr><td>CBC</td><td>Complete Blood Count</td></tr>
+                        <tr><td>RBC</td><td>Red Blood Cell</td></tr>
+                        <tr><td>WBC</td><td>White Blood Cell</td></tr>
+                        <tr><td>Hgb / Hb</td><td>Hemoglobin</td></tr>
+                        <tr><td>Hct</td><td>Hematocrit</td></tr>
+                        <tr><td>PLT</td><td>Platelet Count</td></tr>
+                        <tr><td>BUN</td><td>Blood Urea Nitrogen</td></tr>
+                        <tr><td>Cr</td><td>Creatinine</td></tr>
+                        <tr><td>eGFR</td><td>Estimated Glomerular Filtration Rate</td></tr>
+                        <tr><td>UACR / ACR</td><td>Urine Albumin-to-Creatinine Ratio</td></tr>
+                        <tr><td>UPCR / PCR</td><td>Urine Protein-to-Creatinine Ratio</td></tr>
+                        <tr><td>Na</td><td>Sodium</td></tr>
+                        <tr><td>K</td><td>Potassium</td></tr>
+                        <tr><td>Cl</td><td>Chloride</td></tr>
+                        <tr><td>Ca</td><td>Calcium</td></tr>
+                        <tr><td>P</td><td>Phosphorus</td></tr>
+                        <tr><td>Mg</td><td>Magnesium</td></tr>
+                        <tr><td>AST</td><td>Aspartate Aminotransferase</td></tr>
+                        <tr><td>ALT</td><td>Alanine Aminotransferase</td></tr>
+                        <tr><td>ALP</td><td>Alkaline Phosphatase</td></tr>
+                        <tr><td>HbA1c</td><td>Glycated Hemoglobin</td></tr>
+                        <tr><td>UA</td><td>Urinalysis</td></tr>
+                        <tr><td>CRP</td><td>C-Reactive Protein</td></tr>
+                        <tr><td>ESR</td><td>Erythrocyte Sedimentation Rate</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 14. UNITS -->
+        <section class="section-card reference-section"
+            id="units"
+            data-search="medical units conversion mg dl mmol l meq l ml minute liter milligram deciliter">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-rulers"></i>
+                </span>
+                <div>
+                    <div class="category-label">Medical References</div>
+                    <h4 class="section-title mb-0">Common Medical Units</h4>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Unit</th>
+                            <th>Meaning</th>
+                            <th>Common Use</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>mg/dL</td>
+                            <td>Milligrams per deciliter</td>
+                            <td>Creatinine, glucose, cholesterol</td>
+                        </tr>
+
+                        <tr>
+                            <td>mmol/L</td>
+                            <td>Millimoles per liter</td>
+                            <td>Electrolytes, glucose</td>
+                        </tr>
+
+                        <tr>
+                            <td>mEq/L</td>
+                            <td>Milliequivalents per liter</td>
+                            <td>Electrolytes</td>
+                        </tr>
+
+                        <tr>
+                            <td>g/dL</td>
+                            <td>Grams per deciliter</td>
+                            <td>Hemoglobin, albumin</td>
+                        </tr>
+
+                        <tr>
+                            <td>mL/min/1.73 m²</td>
+                            <td>Milliliters per minute per 1.73 square meters</td>
+                            <td>eGFR</td>
+                        </tr>
+
+                        <tr>
+                            <td>mL</td>
+                            <td>Milliliter</td>
+                            <td>Fluid volume, urine output</td>
+                        </tr>
+
+                        <tr>
+                            <td>mmHg</td>
+                            <td>Millimeters of mercury</td>
+                            <td>Blood pressure</td>
+                        </tr>
+
+                        <tr>
+                            <td>°C</td>
+                            <td>Degrees Celsius</td>
+                            <td>Body temperature</td>
+                        </tr>
+
+                        <tr>
+                            <td>/HPF</td>
+                            <td>Per high-power field</td>
+                            <td>Urine microscopy</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 15. TRUSTED SOURCES -->
+        <section class="section-card reference-section"
+            id="trusted-sources"
+            data-search="trusted sources medical websites kdigo nkf niddk who cdc kidney guidelines research">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-shield-check"></i>
+                </span>
+                <div>
+                    <div class="category-label">External Resources</div>
+                    <h4 class="section-title mb-0">Trusted Medical Organizations</h4>
+                </div>
+            </div>
+
+            <p>
+                Use reliable medical organizations and clinical guidelines
+                when researching kidney disease and other health conditions.
+            </p>
+
+            <div class="reference-item">
+                <h6>1. KDIGO</h6>
+                <p>
+                    Kidney Disease: Improving Global Outcomes.
+                    Publishes international clinical practice guidelines
+                    for kidney disease.
+                </p>
+                <a class="reference-link" href="https://kdigo.org/"
+                    target="_blank" rel="noopener noreferrer">
+                    Visit KDIGO <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+
+            <div class="reference-item">
+                <h6>2. National Kidney Foundation (NKF)</h6>
+                <p>
+                    Provides educational information about CKD, kidney
+                    function, dialysis, nutrition, and kidney health.
+                </p>
+                <a class="reference-link" href="https://www.kidney.org/"
+                    target="_blank" rel="noopener noreferrer">
+                    Visit National Kidney Foundation
+                    <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+
+            <div class="reference-item">
+                <h6>3. National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK)</h6>
+                <p>
+                    Provides research-based information about kidney disease,
+                    diabetes, and digestive conditions.
+                </p>
+                <a class="reference-link" href="https://www.niddk.nih.gov/"
+                    target="_blank" rel="noopener noreferrer">
+                    Visit NIDDK <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+
+            <div class="reference-item">
+                <h6>4. World Health Organization (WHO)</h6>
+                <p>
+                    Provides global health information, guidelines,
+                    and health statistics.
+                </p>
+                <a class="reference-link" href="https://www.who.int/"
+                    target="_blank" rel="noopener noreferrer">
+                    Visit WHO <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+
+            <div class="reference-item">
+                <h6>5. Centers for Disease Control and Prevention (CDC)</h6>
+                <p>
+                    Provides public health information about kidney disease,
+                    diabetes, hypertension, and disease prevention.
+                </p>
+                <a class="reference-link" href="https://www.cdc.gov/"
+                    target="_blank" rel="noopener noreferrer">
+                    Visit CDC <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+
+            <div class="reference-item">
+                <h6>6. MedlinePlus</h6>
+                <p>
+                    A health information resource from the U.S. National
+                    Library of Medicine.
+                </p>
+                <a class="reference-link" href="https://medlineplus.gov/"
+                    target="_blank" rel="noopener noreferrer">
+                    Visit MedlinePlus <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+
+            <div class="reference-item">
+                <h6>7. Philippine Department of Health (DOH)</h6>
+                <p>
+                    Provides official Philippine health information,
+                    programs, and public health advisories.
+                </p>
+                <a class="reference-link" href="https://doh.gov.ph/"
+                    target="_blank" rel="noopener noreferrer">
+                    Visit DOH Philippines <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- DISCLAIMER -->
+        <section class="section-card reference-section"
+            data-search="disclaimer medical advice educational information diagnosis treatment">
+
+            <div class="d-flex align-items-center mb-3">
+                <span class="section-icon">
+                    <i class="bi bi-exclamation-circle"></i>
+                </span>
+                <div>
+                    <div class="category-label">Important Information</div>
+                    <h4 class="section-title mb-0">Medical Disclaimer</h4>
+                </div>
+            </div>
+
+            <p>
+                The information provided on this page is intended for
+                educational and informational purposes only.
+            </p>
+
+            <ul>
+                <li>Reference ranges may vary between laboratories.</li>
+                <li>Age, sex, pregnancy, medications, and medical conditions may affect results.</li>
+                <li>CKD laboratory targets may differ from general population reference ranges.</li>
+                <li>One abnormal laboratory result does not automatically establish a diagnosis.</li>
+                <li>Do not start, stop, or change medication based on this page.</li>
+                <li>Always consult a qualified healthcare professional for interpretation and treatment decisions.</li>
+            </ul>
+
+            <div class="warning-note">
+                <strong>Remember:</strong>
+                Laboratory results should be interpreted together with
+                symptoms, medical history, physical examination, and other
+                relevant tests.
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="py-4 mt-4">
+    <div class="container text-center">
+        <h5 class="fw-bold text-success">Life With Hope</h5>
+
+        <p class="mb-2">
+            Helping individuals and families understand kidney health.
+        </p>
+
+        <small>
+            © <span id="currentYear"></span> Life With Hope. All rights reserved.
+        </small>
+    </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop"
+    aria-label="Back to top" title="Back to top">
+    <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Dynamic year
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+
+    // SEARCH REFERENCES
+    const referenceSearch = document.getElementById("referenceSearch");
+    const clearSearch = document.getElementById("clearSearch");
+    const referenceSections = document.querySelectorAll(".reference-section");
+    const noResults = document.getElementById("noResults");
+    const referenceContainer = document.getElementById("referenceContainer");
+
+    function searchReferences() {
+
+        const keyword = referenceSearch.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        referenceSections.forEach(section => {
+
+            const text = (
+                section.innerText + " " +
+                (section.getAttribute("data-search") || "")
+            ).toLowerCase();
+
+            const matched = text.includes(keyword);
+
+            section.style.display = matched ? "" : "none";
+
+            if (matched) {
+                visibleCount++;
+            }
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+
+        referenceContainer.style.display =
+            visibleCount === 0 ? "none" : "block";
+    }
+
+    referenceSearch.addEventListener("input", searchReferences);
+
+    clearSearch.addEventListener("click", function() {
+        referenceSearch.value = "";
+        searchReferences();
+        referenceSearch.focus();
+    });
+
+
+    // BACK TO TOP
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", function() {
+
+        if (window.scrollY > 400) {
+            backToTop.style.display = "block";
+        } else {
+            backToTop.style.display = "none";
+        }
+
+    });
+
+    backToTop.addEventListener("click", function() {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+</script>
+
+</body>
+</html>

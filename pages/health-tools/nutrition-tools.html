@@ -1,0 +1,1884 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nutrition Tools | Life With Hope</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+
+    <style>
+        :root {
+            --primary-color: #247a70;
+            --secondary-color: #e8f4f1;
+            --dark-color: #244b46;
+            --light-color: #f7fbfa;
+            --text-color: #444;
+            --border-color: #e2ece9;
+        }
+
+        body {
+            background: #f8fbfa;
+            color: var(--text-color);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+
+        .navbar .nav-link {
+            font-weight: 500;
+            color: #444;
+            margin: 0 3px;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #e5f4ef, #f5fbf9);
+            padding: 65px 0;
+        }
+
+        .hero-section h1 {
+            color: var(--dark-color);
+            font-weight: 800;
+        }
+
+        .hero-section p {
+            max-width: 750px;
+            margin: 15px auto 0;
+            color: #5d716d;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            color: var(--dark-color);
+            font-weight: 750;
+        }
+
+        .section-subtitle {
+            color: #71817d;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .tool-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            height: 100%;
+            transition: .25s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(25, 90, 75, .08);
+        }
+
+        .tool-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 13px;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin-bottom: 16px;
+        }
+
+        .tool-card h5 {
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+
+        .tool-card p {
+            color: #71817d;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .tool-section {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #405a55;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 9px;
+            padding: 11px 13px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 .2rem rgba(36, 122, 112, .12);
+        }
+
+        .btn-primary-custom {
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+
+        .btn-primary-custom:hover {
+            background: #1b625a;
+            color: #fff;
+        }
+
+        .result-box {
+            display: none;
+            background: var(--secondary-color);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 9px;
+            padding: 18px;
+            margin-top: 20px;
+        }
+
+        .result-value {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--dark-color);
+        }
+
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid #4b91c8;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .warning-box {
+            background: #fff8e8;
+            border-left: 4px solid #e5a12b;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .danger-box {
+            background: #fff0ef;
+            border-left: 4px solid #d9534f;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nutrient-card {
+            border: 1px solid var(--border-color);
+            padding: 18px;
+            border-radius: 12px;
+            height: 100%;
+        }
+
+        .nutrient-card i {
+            font-size: 25px;
+            color: var(--primary-color);
+        }
+
+        .table th {
+            background: #eef6f3;
+            color: var(--dark-color);
+        }
+
+        .disclaimer {
+            background: #fff8e8;
+            border: 1px solid #f0dfb8;
+            border-radius: 13px;
+            padding: 22px;
+        }
+
+        footer {
+            background: #244b46;
+            color: #fff;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: #d7eeea;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #fff;
+        }
+
+        .search-wrapper {
+            max-width: 600px;
+            margin: 30px auto 0;
+        }
+
+        .search-wrapper .form-control {
+            padding: 14px;
+        }
+
+        .hidden-card {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 45px 15px;
+            }
+
+            .tool-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-xl navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="../../index.html">
+            <i class="bi bi-heart-pulse-fill me-2"></i>
+            Life With Hope
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-xl-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../learn.html">Learn</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../food-guide.html">Food Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../recipes.html">Recipes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../portion-guide.html">Portion Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../meal-planner.html">Meal Planner</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="../tools.html">Health Tools</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../caregiver-center.html">Caregiver Center</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../hope-support.html">Hope & Support</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../my-account.html">My Account</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero-section text-center">
+    <div class="container">
+
+        <span class="badge bg-success-subtle text-success px-3 py-2 mb-3">
+            <i class="bi bi-apple me-1"></i>
+            Nutrition & Kidney Health
+        </span>
+
+        <h1>Nutrition Tools</h1>
+
+        <p>
+            Understand your nutritional needs, monitor important nutrients,
+            and learn how food choices can support kidney health.
+            These tools provide general educational estimates and references
+            for people living with Chronic Kidney Disease.
+        </p>
+
+        <div class="search-wrapper">
+            <div class="input-group">
+                <span class="input-group-text bg-white">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <input type="text" id="toolSearch"
+                       class="form-control"
+                       placeholder="Search nutrition tools...">
+
+                <button class="btn btn-primary-custom"
+                        type="button" id="clearSearch">
+                    Clear
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- NUTRITION TOOL CATEGORIES -->
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <h2 class="section-title">Nutrition Tool Categories</h2>
+        <p class="section-subtitle">
+            Explore tools designed to help you understand and organize
+            your daily nutrition information.
+        </p>
+    </div>
+
+    <div class="row g-4" id="toolContainer">
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="calorie energy daily calorie needs">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-fire"></i>
+                </div>
+                <h5>Daily Calorie Needs</h5>
+                <p>
+                    Estimate daily energy requirements based on age,
+                    sex, height, weight, and activity level.
+                </p>
+                <a href="#calorie-calculator"
+                   class="btn btn-outline-success btn-sm">
+                    Open Tool
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="protein intake protein guide">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-egg-fried"></i>
+                </div>
+                <h5>Protein Intake Guide</h5>
+                <p>
+                    Learn about protein requirements and why protein
+                    needs may differ depending on CKD stage and treatment.
+                </p>
+                <a href="#protein-guide"
+                   class="btn btn-outline-success btn-sm">
+                    Open Guide
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="sodium salt intake">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-droplet-half"></i>
+                </div>
+                <h5>Sodium Intake Guide</h5>
+                <p>
+                    Understand sodium, salt, food labels, and the
+                    importance of limiting excessive sodium.
+                </p>
+                <a href="#sodium-guide"
+                   class="btn btn-outline-success btn-sm">
+                    Open Guide
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="potassium food guide">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-banana"></i>
+                </div>
+                <h5>Potassium Food Guide</h5>
+                <p>
+                    Explore potassium information and understand
+                    why blood potassium results matter.
+                </p>
+                <a href="#potassium-guide"
+                   class="btn btn-outline-success btn-sm">
+                    Open Guide
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="phosphorus phosphate food guide">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-egg"></i>
+                </div>
+                <h5>Phosphorus Food Guide</h5>
+                <p>
+                    Learn about phosphorus sources, food additives,
+                    and kidney-related phosphorus management.
+                </p>
+                <a href="#phosphorus-guide"
+                   class="btn btn-outline-success btn-sm">
+                    Open Guide
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="fluid water intake tracker">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-cup-straw"></i>
+                </div>
+                <h5>Fluid Intake Tracker</h5>
+                <p>
+                    Record fluid intake throughout the day and
+                    compare it with a clinician-provided target.
+                </p>
+                <a href="#fluid-tracker"
+                   class="btn btn-outline-success btn-sm">
+                    Open Tool
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="nutrition facts analyzer food label">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-card-list"></i>
+                </div>
+                <h5>Nutrition Facts Analyzer</h5>
+                <p>
+                    Enter nutrition label values to review sodium,
+                    potassium, phosphorus, protein, and calories.
+                </p>
+                <a href="#nutrition-analyzer"
+                   class="btn btn-outline-success btn-sm">
+                    Open Tool
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="food nutrient reference database">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-journal-medical"></i>
+                </div>
+                <h5>Food Nutrient Reference</h5>
+                <p>
+                    Review general examples of foods and their
+                    nutritional characteristics.
+                </p>
+                <a href="#food-reference"
+                   class="btn btn-outline-success btn-sm">
+                    Open Reference
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="ckd food safety kidney food">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+                <h5>CKD Food Safety Guide</h5>
+                <p>
+                    Understand important food considerations for
+                    people with kidney disease.
+                </p>
+                <a href="#food-safety"
+                   class="btn btn-outline-success btn-sm">
+                    Open Guide
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="daily nutrition tracker food diary">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-clipboard2-pulse"></i>
+                </div>
+                <h5>Daily Nutrition Tracker</h5>
+                <p>
+                    Record meals and food intake to help prepare
+                    for nutrition consultations.
+                </p>
+                <a href="#daily-tracker"
+                   class="btn btn-outline-success btn-sm">
+                    Open Tool
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="noResults" class="text-center py-5" style="display:none;">
+        <i class="bi bi-search fs-1 text-muted"></i>
+        <h5 class="mt-3">No tools found</h5>
+        <p class="text-muted">
+            Try searching with another keyword.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- CALORIE CALCULATOR -->
+<section class="container pb-4" id="calorie-calculator">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-fire me-2"></i>
+            Daily Calorie Needs Estimator
+        </h3>
+
+        <p class="text-muted">
+            Estimate your daily energy needs using the Mifflin-St Jeor
+            equation. This is a general adult estimate, not an individualized
+            CKD nutrition prescription.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Age (years)</label>
+                <input type="number" id="calAge"
+                       class="form-control" min="18" max="120"
+                       placeholder="Example: 45">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Sex used by equation</label>
+                <select id="calSex" class="form-select">
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Weight (kg)</label>
+                <input type="number" id="calWeight"
+                       class="form-control" min="1"
+                       step="0.1" placeholder="Example: 65">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Height (cm)</label>
+                <input type="number" id="calHeight"
+                       class="form-control" min="50"
+                       step="0.1" placeholder="Example: 160">
+            </div>
+
+            <div class="col-md-12">
+                <label class="form-label">Activity Level</label>
+                <select id="calActivity" class="form-select">
+                    <option value="1.2">Sedentary – Little or no exercise</option>
+                    <option value="1.375">Light – Light activity</option>
+                    <option value="1.55">Moderate – Moderate activity</option>
+                    <option value="1.725">Very Active – High activity</option>
+                    <option value="1.9">Extra Active – Very high activity</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary-custom mt-3"
+                onclick="calculateCalories()">
+            Calculate Estimated Calories
+        </button>
+
+        <div class="result-box" id="calorieResult">
+            <h5>Estimated Daily Energy Requirement</h5>
+            <div class="result-value" id="calorieValue"></div>
+            <p class="mb-0" id="calorieExplanation"></p>
+        </div>
+
+        <div class="warning-box mt-3">
+            <strong>Important:</strong>
+            People with CKD, older adults, people with diabetes,
+            and people experiencing weight loss or malnutrition may
+            need individualized energy targets. Ask a renal dietitian
+            or healthcare professional for your appropriate target.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROTEIN GUIDE -->
+<section class="container pb-4" id="protein-guide">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-egg-fried me-2"></i>
+            Protein Intake Guide
+        </h3>
+
+        <p class="text-muted">
+            Protein helps build and repair muscles and body tissues.
+            However, protein needs vary depending on kidney function,
+            nutritional status, and dialysis treatment.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Body Weight (kg)</label>
+                <input type="number" id="proteinWeight"
+                       class="form-control" min="1"
+                       step="0.1" placeholder="Example: 60">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Selected Protein Factor (g/kg/day)</label>
+                <select id="proteinFactor" class="form-select">
+                    <option value="0.55">0.55 g/kg/day</option>
+                    <option value="0.60">0.60 g/kg/day</option>
+                    <option value="0.80">0.80 g/kg/day</option>
+                    <option value="1.00">1.00 g/kg/day</option>
+                    <option value="1.20">1.20 g/kg/day</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary-custom mt-3"
+                onclick="calculateProtein()">
+            Calculate Reference Amount
+        </button>
+
+        <div class="result-box" id="proteinResult">
+            <h5>Illustrative Protein Amount</h5>
+            <div class="result-value" id="proteinValue"></div>
+            <p id="proteinExplanation" class="mb-0"></p>
+        </div>
+
+        <div class="danger-box mt-3">
+            <strong>Medical warning:</strong>
+            The selected factor is only used to demonstrate the calculation.
+            It does not determine the correct protein intake for a patient.
+            Protein restriction may be inappropriate for some people,
+            especially those with malnutrition or on dialysis.
+            Follow the target prescribed by a nephrologist or renal dietitian.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SODIUM GUIDE -->
+<section class="container pb-4" id="sodium-guide">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-droplet-half me-2"></i>
+            Sodium Intake Guide
+        </h3>
+
+        <p>
+            Sodium is a mineral found in salt and many processed foods.
+            Excessive sodium intake may contribute to fluid retention
+            and increased blood pressure.
+        </p>
+
+        <div class="info-box mb-3">
+            <strong>General reference:</strong>
+            Many CKD nutrition recommendations use a sodium limit
+            of less than 2,000 mg per day, but the appropriate target
+            should be individualized by the healthcare team.
+        </div>
+
+        <h5 class="mt-4">Common sources of sodium</h5>
+
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Food / Ingredient</th>
+                        <th>Why to Check</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Salt</td>
+                        <td>Concentrated source of sodium.</td>
+                    </tr>
+                    <tr>
+                        <td>Instant noodles</td>
+                        <td>Seasoning packets may contain high sodium.</td>
+                    </tr>
+                    <tr>
+                        <td>Processed meat</td>
+                        <td>May contain added salt and preservatives.</td>
+                    </tr>
+                    <tr>
+                        <td>Canned food</td>
+                        <td>Check the sodium amount per serving.</td>
+                    </tr>
+                    <tr>
+                        <td>Soy sauce and fish sauce</td>
+                        <td>Condiments can contribute substantial sodium.</td>
+                    </tr>
+                    <tr>
+                        <td>Seasoning mixes</td>
+                        <td>Some contain salt or sodium-based additives.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="warning-box">
+            Some salt substitutes contain potassium chloride.
+            They may be unsafe for people with high blood potassium
+            or certain kidney conditions. Ask your healthcare provider
+            before using them.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- POTASSIUM GUIDE -->
+<section class="container pb-4" id="potassium-guide">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-banana me-2"></i>
+            Potassium Food Guide
+        </h3>
+
+        <p>
+            Potassium helps regulate muscle contractions, nerve signals,
+            and heart rhythm. Both high and low potassium levels can
+            be dangerous.
+        </p>
+
+        <div class="info-box mb-3">
+            <strong>Important:</strong>
+            Not everyone with CKD needs to restrict potassium.
+            Dietary advice should be based on blood potassium results,
+            medications, kidney function, and the clinician's assessment.
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <div class="nutrient-card">
+                    <i class="bi bi-apple"></i>
+                    <h5 class="mt-2">Foods often lower in potassium</h5>
+                    <ul class="mb-0">
+                        <li>Apple</li>
+                        <li>Grapes</li>
+                        <li>Pineapple</li>
+                        <li>Cabbage</li>
+                        <li>Cucumber</li>
+                        <li>Cauliflower</li>
+                        <li>White rice</li>
+                    </ul>
+                    <small class="text-muted">
+                        Portions still matter. Actual potassium content varies.
+                    </small>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="nutrient-card">
+                    <i class="bi bi-basket"></i>
+                    <h5 class="mt-2">Foods often higher in potassium</h5>
+                    <ul class="mb-0">
+                        <li>Banana</li>
+                        <li>Avocado</li>
+                        <li>Potato</li>
+                        <li>Tomato</li>
+                        <li>Spinach</li>
+                        <li>Dried fruits</li>
+                        <li>Coconut water</li>
+                    </ul>
+                    <small class="text-muted">
+                        These foods are not automatically prohibited for every
+                        person with CKD.
+                    </small>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="warning-box mt-3">
+            Food lists are general references, not individualized restrictions.
+            Cooking methods, serving sizes, varieties, and food combinations
+            can change potassium intake.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PHOSPHORUS GUIDE -->
+<section class="container pb-4" id="phosphorus-guide">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-egg me-2"></i>
+            Phosphorus Food Guide
+        </h3>
+
+        <p>
+            Phosphorus supports bones and teeth. When kidney function
+            declines, the body may have difficulty removing excess
+            phosphorus.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <div class="nutrient-card">
+                    <h5>Natural phosphorus sources</h5>
+                    <ul>
+                        <li>Milk and dairy products</li>
+                        <li>Meat and poultry</li>
+                        <li>Fish</li>
+                        <li>Eggs</li>
+                        <li>Beans and legumes</li>
+                        <li>Nuts and seeds</li>
+                    </ul>
+                    <p class="small text-muted mb-0">
+                        Natural phosphorus absorption varies by food source.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="nutrient-card">
+                    <h5>Foods that may contain phosphate additives</h5>
+                    <ul>
+                        <li>Processed meats</li>
+                        <li>Processed cheese products</li>
+                        <li>Some packaged baked goods</li>
+                        <li>Some instant food products</li>
+                        <li>Some cola beverages</li>
+                    </ul>
+                    <p class="small text-muted mb-0">
+                        Check ingredient lists for words containing
+                        "phos".
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="info-box mt-3">
+            Phosphate additives are often more readily absorbed than
+            naturally occurring phosphorus. Read food labels and ask
+            a renal dietitian which foods are appropriate for your needs.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FLUID TRACKER -->
+<section class="container pb-4" id="fluid-tracker">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-cup-straw me-2"></i>
+            Fluid Intake Tracker
+        </h3>
+
+        <p class="text-muted">
+            Record the amount of fluid consumed during the day.
+            This tool only tracks entries; it does not prescribe
+            a daily fluid allowance.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Fluid Intake (mL)</label>
+                <input type="number" id="fluidAmount"
+                       class="form-control" min="1"
+                       placeholder="Example: 250">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Type of Fluid</label>
+                <select id="fluidType" class="form-select">
+                    <option value="Water">Water</option>
+                    <option value="Milk">Milk</option>
+                    <option value="Coffee">Coffee</option>
+                    <option value="Tea">Tea</option>
+                    <option value="Juice">Juice</option>
+                    <option value="Soup">Soup</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary-custom mt-3"
+                onclick="addFluid()">
+            <i class="bi bi-plus-circle me-1"></i>
+            Add Fluid
+        </button>
+
+        <div class="result-box" id="fluidResult" style="display:block;">
+            <h5>Total Recorded Fluid Intake</h5>
+            <div class="result-value">
+                <span id="fluidTotal">0</span> mL
+            </div>
+        </div>
+
+        <div class="table-responsive mt-3">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Fluid</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="fluidTable">
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">
+                            No fluid entries yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button class="btn btn-outline-danger btn-sm"
+                onclick="clearFluids()">
+            Clear Entries
+        </button>
+
+        <div class="warning-box mt-3">
+            People with advanced CKD, heart failure, low urine output,
+            or dialysis may have specific fluid limits. Follow the amount
+            prescribed by the treating healthcare team. Fluid intake may
+            also include soup, ice, and other foods that become liquid
+            at room temperature, depending on the care team's instructions.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- NUTRITION FACTS ANALYZER -->
+<section class="container pb-4" id="nutrition-analyzer">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-card-list me-2"></i>
+            Nutrition Facts Analyzer
+        </h3>
+
+        <p class="text-muted">
+            Enter the nutrient values shown on a food package label.
+            This tool displays the values you entered and does not
+            determine whether the food is safe for an individual patient.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Food Name</label>
+                <input type="text" id="foodName"
+                       class="form-control"
+                       placeholder="Example: Canned soup">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Serving Size</label>
+                <input type="text" id="servingSize"
+                       class="form-control"
+                       placeholder="Example: 1 cup (240 mL)">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Calories (kcal)</label>
+                <input type="number" id="foodCalories"
+                       class="form-control" min="0" step="any">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Protein (g)</label>
+                <input type="number" id="foodProtein"
+                       class="form-control" min="0" step="any">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Sodium (mg)</label>
+                <input type="number" id="foodSodium"
+                       class="form-control" min="0" step="any">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Potassium (mg)</label>
+                <input type="number" id="foodPotassium"
+                       class="form-control" min="0" step="any">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Phosphorus (mg)</label>
+                <input type="number" id="foodPhosphorus"
+                       class="form-control" min="0" step="any">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Total Carbohydrates (g)</label>
+                <input type="number" id="foodCarbs"
+                       class="form-control" min="0" step="any">
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary-custom mt-3"
+                onclick="analyzeFood()">
+            Analyze Nutrition Label
+        </button>
+
+        <div class="result-box" id="foodResult">
+
+            <h5 id="analyzedFoodName"></h5>
+            <p id="analyzedServing" class="text-muted"></p>
+
+            <div class="table-responsive">
+                <table class="table table-bordered mb-0">
+                    <tbody id="foodResultTable"></tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <div class="info-box mt-3">
+            Always check whether the values are listed per serving
+            or per package. If you eat more than one serving, the
+            total nutrient intake will be higher.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOD REFERENCE -->
+<section class="container pb-4" id="food-reference">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-journal-medical me-2"></i>
+            Food Nutrient Reference
+        </h3>
+
+        <p class="text-muted">
+            General food examples and nutrient considerations.
+            Exact nutrient amounts depend on variety, preparation,
+            serving size, and food composition.
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Food Group</th>
+                        <th>Examples</th>
+                        <th>Nutrients to Consider</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Fruits</td>
+                        <td>Apple, banana, orange, grapes</td>
+                        <td>Potassium, carbohydrates, fiber</td>
+                    </tr>
+
+                    <tr>
+                        <td>Vegetables</td>
+                        <td>Cabbage, spinach, tomato, cucumber</td>
+                        <td>Potassium, fiber, vitamins</td>
+                    </tr>
+
+                    <tr>
+                        <td>Grains</td>
+                        <td>Rice, bread, oats, pasta</td>
+                        <td>Carbohydrates, phosphorus, sodium</td>
+                    </tr>
+
+                    <tr>
+                        <td>Protein Foods</td>
+                        <td>Fish, chicken, eggs, meat</td>
+                        <td>Protein, phosphorus, sodium</td>
+                    </tr>
+
+                    <tr>
+                        <td>Dairy</td>
+                        <td>Milk, cheese, yogurt</td>
+                        <td>Phosphorus, potassium, protein</td>
+                    </tr>
+
+                    <tr>
+                        <td>Processed Foods</td>
+                        <td>Instant noodles, canned goods, deli meat</td>
+                        <td>Sodium, phosphate additives</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="warning-box">
+            This is not a complete food nutrient database.
+            Use a reliable food composition database or a product's
+            nutrition label when exact nutrient values are needed.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOD SAFETY -->
+<section class="container pb-4" id="food-safety">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-shield-check me-2"></i>
+            CKD Food Safety Guide
+        </h3>
+
+        <p>
+            Food planning for CKD should consider kidney function,
+            laboratory results, medications, nutritional status,
+            and other health conditions.
+        </p>
+
+        <h5 class="mt-4">Important food considerations</h5>
+
+        <div class="accordion" id="foodSafetyAccordion">
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#sodiumSafety">
+                        Sodium and Salt
+                    </button>
+                </h2>
+                <div id="sodiumSafety"
+                     class="accordion-collapse collapse show"
+                     data-bs-parent="#foodSafetyAccordion">
+                    <div class="accordion-body">
+                        Limit excessive salt and check food labels.
+                        Processed foods and condiments can contain
+                        significant amounts of sodium.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#potassiumSafety">
+                        Potassium
+                    </button>
+                </h2>
+                <div id="potassiumSafety"
+                     class="accordion-collapse collapse"
+                     data-bs-parent="#foodSafetyAccordion">
+                    <div class="accordion-body">
+                        Potassium intake should be based on laboratory
+                        results and medical advice. Do not automatically
+                        eliminate all fruits and vegetables.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#phosphorusSafety">
+                        Phosphorus
+                    </button>
+                </h2>
+                <div id="phosphorusSafety"
+                     class="accordion-collapse collapse"
+                     data-bs-parent="#foodSafetyAccordion">
+                    <div class="accordion-body">
+                        Check processed food ingredient lists for
+                        phosphate additives. Your dietitian can help
+                        identify suitable food substitutions.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#proteinSafety">
+                        Protein
+                    </button>
+                </h2>
+                <div id="proteinSafety"
+                     class="accordion-collapse collapse"
+                     data-bs-parent="#foodSafetyAccordion">
+                    <div class="accordion-body">
+                        Protein needs differ between people who are
+                        not on dialysis and those receiving dialysis.
+                        Avoid changing protein intake without guidance.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#fluidSafety">
+                        Fluids
+                    </button>
+                </h2>
+                <div id="fluidSafety"
+                     class="accordion-collapse collapse"
+                     data-bs-parent="#foodSafetyAccordion">
+                    <div class="accordion-body">
+                        Not all CKD patients need fluid restriction.
+                        Fluid targets depend on urine output, swelling,
+                        heart condition, dialysis status, and medical advice.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="danger-box mt-4">
+            Do not use a general CKD food list as a strict diet prescription.
+            A diet that is appropriate for one patient may be unsuitable
+            for another patient.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DAILY NUTRITION TRACKER -->
+<section class="container pb-4" id="daily-tracker">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-clipboard2-pulse me-2"></i>
+            Daily Nutrition Tracker
+        </h3>
+
+        <p class="text-muted">
+            Record meals and snacks to help you discuss your eating
+            patterns with a healthcare professional or renal dietitian.
+        </p>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <label class="form-label">Meal</label>
+                <select id="mealType" class="form-select">
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Morning Snack">Morning Snack</option>
+                    <option value="Lunch">Lunch</option>
+                    <option value="Afternoon Snack">Afternoon Snack</option>
+                    <option value="Dinner">Dinner</option>
+                    <option value="Evening Snack">Evening Snack</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Food Name</label>
+                <input type="text" id="mealFood"
+                       class="form-control"
+                       placeholder="Example: Rice and fish">
+            </div>
+
+            <div class="col-md-12">
+                <label class="form-label">Notes / Portion Size</label>
+                <textarea id="mealNotes"
+                          class="form-control"
+                          rows="2"
+                          placeholder="Example: 1 cup rice, 1 small piece of fish"></textarea>
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary-custom mt-3"
+                onclick="addMeal()">
+            <i class="bi bi-plus-circle me-1"></i>
+            Add Meal
+        </button>
+
+        <div class="table-responsive mt-4">
+
+            <table class="table table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>Meal</th>
+                        <th>Food</th>
+                        <th>Notes</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="mealTable">
+                    <tr>
+                        <td colspan="4"
+                            class="text-center text-muted">
+                            No meals recorded yet.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <button class="btn btn-outline-danger btn-sm"
+                onclick="clearMeals()">
+            Clear Meal Records
+        </button>
+
+        <div class="info-box mt-3">
+            This tracker stores entries only while this page remains open.
+            Refreshing or closing the page clears the entries.
+            It does not replace a formal food diary or dietitian assessment.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MEDICAL DISCLAIMER -->
+<section class="container pb-5">
+
+    <div class="disclaimer">
+
+        <h5 class="fw-bold">
+            <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>
+            Medical Disclaimer
+        </h5>
+
+        <p class="mb-0">
+            The Nutrition Tools on Life With Hope are intended for
+            educational and informational purposes only. Calculations,
+            food examples, and nutrient references are general estimates
+            and should not be used to diagnose, treat, or manage a medical
+            condition independently. Nutritional needs vary according to
+            CKD stage, laboratory results, dialysis status, medications,
+            age, body composition, and other health conditions.
+            Always consult your nephrologist or registered dietitian
+            before making significant dietary changes.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <h5 class="fw-bold">
+                    <i class="bi bi-heart-pulse-fill me-2"></i>
+                    Life With Hope
+                </h5>
+
+                <p class="small mb-0">
+                    Knowledge, guidance, and support for people
+                    living with Chronic Kidney Disease and their caregivers.
+                </p>
+            </div>
+
+            <div class="col-md-3">
+                <h6 class="fw-bold">Quick Links</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="../learn.html">Learn About CKD</a></li>
+                    <li><a href="../food-guide.html">Food Guide</a></li>
+                    <li><a href="../recipes.html">Recipes</a></li>
+                    <li><a href="../tools.html">Health Tools</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3">
+                <h6 class="fw-bold">Support</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="../caregiver-center.html">Caregiver Center</a></li>
+                    <li><a href="../hope-support.html">Hope & Support</a></li>
+                    <li><a href="../my-account.html">My Account</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr class="border-light opacity-25">
+
+        <p class="text-center small mb-0">
+            &copy; <span id="currentYear"></span> Life With Hope.
+            All Rights Reserved.
+        </p>
+
+    </div>
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    // FOOTER YEAR
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+
+    // SEARCH TOOLS
+    const toolSearch = document.getElementById("toolSearch");
+    const clearSearch = document.getElementById("clearSearch");
+    const searchableCards = document.querySelectorAll(".searchable-card");
+    const noResults = document.getElementById("noResults");
+
+    toolSearch.addEventListener("input", function () {
+
+        const searchValue = this.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        searchableCards.forEach(card => {
+
+            const text = (
+                card.innerText + " " +
+                (card.dataset.search || "")
+            ).toLowerCase();
+
+            const match = text.includes(searchValue);
+
+            card.classList.toggle("hidden-card", !match);
+
+            if (match) visibleCount++;
+
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    });
+
+    clearSearch.addEventListener("click", function () {
+
+        toolSearch.value = "";
+
+        searchableCards.forEach(card => {
+            card.classList.remove("hidden-card");
+        });
+
+        noResults.style.display = "none";
+
+    });
+
+
+    // DAILY CALORIE ESTIMATOR
+    function calculateCalories() {
+
+        const age = Number(document.getElementById("calAge").value);
+        const sex = document.getElementById("calSex").value;
+        const weight = Number(document.getElementById("calWeight").value);
+        const height = Number(document.getElementById("calHeight").value);
+        const activity = Number(document.getElementById("calActivity").value);
+
+        if (
+            !Number.isFinite(age) || age < 18 || age > 120 ||
+            !Number.isFinite(weight) || weight <= 0 ||
+            !Number.isFinite(height) || height < 50 ||
+            !Number.isFinite(activity)
+        ) {
+            alert("Please enter valid adult age, weight, and height.");
+            return;
+        }
+
+        let bmr;
+
+        if (sex === "male") {
+            bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+        } else {
+            bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+        }
+
+        const calories = Math.round(bmr * activity);
+
+        document.getElementById("calorieValue").textContent =
+            calories.toLocaleString() + " kcal/day";
+
+        document.getElementById("calorieExplanation").textContent =
+            "This is a general estimated energy requirement using the " +
+            "Mifflin-St Jeor equation and selected activity factor. " +
+            "It is not a prescribed calorie target.";
+
+        document.getElementById("calorieResult").style.display = "block";
+
+    }
+
+
+    // PROTEIN REFERENCE CALCULATOR
+    function calculateProtein() {
+
+        const weight = Number(
+            document.getElementById("proteinWeight").value
+        );
+
+        const factor = Number(
+            document.getElementById("proteinFactor").value
+        );
+
+        if (!Number.isFinite(weight) || weight <= 0) {
+            alert("Please enter a valid body weight.");
+            return;
+        }
+
+        const protein = weight * factor;
+
+        document.getElementById("proteinValue").textContent =
+            protein.toFixed(1) + " g/day";
+
+        document.getElementById("proteinExplanation").textContent =
+            weight + " kg × " + factor.toFixed(2) +
+            " g/kg/day = " + protein.toFixed(1) +
+            " grams per day. This is a mathematical illustration only, " +
+            "not an individualized protein recommendation.";
+
+        document.getElementById("proteinResult").style.display = "block";
+
+    }
+
+
+    // FLUID TRACKER
+    let fluidEntries = [];
+
+    function addFluid() {
+
+        const amount = Number(
+            document.getElementById("fluidAmount").value
+        );
+
+        const type = document.getElementById("fluidType").value;
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+            alert("Please enter a valid fluid amount.");
+            return;
+        }
+
+        fluidEntries.push({
+            amount: amount,
+            type: type
+        });
+
+        document.getElementById("fluidAmount").value = "";
+
+        renderFluids();
+
+    }
+
+    function renderFluids() {
+
+        const table = document.getElementById("fluidTable");
+
+        table.innerHTML = "";
+
+        let total = 0;
+
+        if (fluidEntries.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="3" class="text-center text-muted">
+                        No fluid entries yet.
+                    </td>
+                </tr>
+            `;
+
+        }
+
+        fluidEntries.forEach((entry, index) => {
+
+            total += entry.amount;
+
+            const row = document.createElement("tr");
+
+            const typeCell = document.createElement("td");
+            typeCell.textContent = entry.type;
+
+            const amountCell = document.createElement("td");
+            amountCell.textContent = entry.amount + " mL";
+
+            const actionCell = document.createElement("td");
+
+            const button = document.createElement("button");
+            button.className = "btn btn-sm btn-outline-danger";
+            button.textContent = "Remove";
+            button.addEventListener("click", () => {
+                fluidEntries.splice(index, 1);
+                renderFluids();
+            });
+
+            actionCell.appendChild(button);
+
+            row.append(typeCell, amountCell, actionCell);
+            table.appendChild(row);
+
+        });
+
+        document.getElementById("fluidTotal").textContent =
+            total.toLocaleString();
+
+    }
+
+    function clearFluids() {
+
+        if (!confirm("Clear all fluid entries?")) return;
+
+        fluidEntries = [];
+        renderFluids();
+
+    }
+
+
+    // NUTRITION FACTS ANALYZER
+    function analyzeFood() {
+
+        const name = document.getElementById("foodName").value.trim();
+        const serving = document.getElementById("servingSize").value.trim();
+
+        if (!name || !serving) {
+            alert("Please enter the food name and serving size.");
+            return;
+        }
+
+        const fields = [
+            ["Calories", "foodCalories", "kcal"],
+            ["Protein", "foodProtein", "g"],
+            ["Sodium", "foodSodium", "mg"],
+            ["Potassium", "foodPotassium", "mg"],
+            ["Phosphorus", "foodPhosphorus", "mg"],
+            ["Total Carbohydrates", "foodCarbs", "g"]
+        ];
+
+        const table = document.getElementById("foodResultTable");
+        table.innerHTML = "";
+
+        fields.forEach(([label, id, unit]) => {
+
+            const rawValue = document.getElementById(id).value;
+
+            const row = document.createElement("tr");
+            const labelCell = document.createElement("th");
+            const valueCell = document.createElement("td");
+
+            labelCell.textContent = label;
+
+            if (rawValue === "") {
+                valueCell.textContent = "Not entered";
+            } else {
+                const value = Number(rawValue);
+
+                if (!Number.isFinite(value) || value < 0) {
+                    alert("Please enter valid non-negative nutrient values.");
+                    return;
+                }
+
+                valueCell.textContent = value + " " + unit;
+            }
+
+            row.append(labelCell, valueCell);
+            table.appendChild(row);
+
+        });
+
+        document.getElementById("analyzedFoodName").textContent = name;
+        document.getElementById("analyzedServing").textContent =
+            "Serving size: " + serving;
+
+        document.getElementById("foodResult").style.display = "block";
+
+    }
+
+
+    // DAILY MEAL TRACKER
+    let meals = [];
+
+    function addMeal() {
+
+        const type = document.getElementById("mealType").value;
+        const food = document.getElementById("mealFood").value.trim();
+        const notes = document.getElementById("mealNotes").value.trim();
+
+        if (!food) {
+            alert("Please enter a food name.");
+            return;
+        }
+
+        meals.push({
+            type: type,
+            food: food,
+            notes: notes
+        });
+
+        document.getElementById("mealFood").value = "";
+        document.getElementById("mealNotes").value = "";
+
+        renderMeals();
+
+    }
+
+    function renderMeals() {
+
+        const table = document.getElementById("mealTable");
+
+        table.innerHTML = "";
+
+        if (meals.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="4" class="text-center text-muted">
+                        No meals recorded yet.
+                    </td>
+                </tr>
+            `;
+
+            return;
+
+        }
+
+        meals.forEach((meal, index) => {
+
+            const row = document.createElement("tr");
+
+            const typeCell = document.createElement("td");
+            typeCell.textContent = meal.type;
+
+            const foodCell = document.createElement("td");
+            foodCell.textContent = meal.food;
+
+            const notesCell = document.createElement("td");
+            notesCell.textContent = meal.notes || "-";
+
+            const actionCell = document.createElement("td");
+
+            const button = document.createElement("button");
+            button.className = "btn btn-sm btn-outline-danger";
+            button.textContent = "Remove";
+
+            button.addEventListener("click", () => {
+                meals.splice(index, 1);
+                renderMeals();
+            });
+
+            actionCell.appendChild(button);
+
+            row.append(typeCell, foodCell, notesCell, actionCell);
+
+            table.appendChild(row);
+
+        });
+
+    }
+
+    function clearMeals() {
+
+        if (!confirm("Clear all meal records?")) return;
+
+        meals = [];
+        renderMeals();
+
+    }
+
+</script>
+
+</body>
+</html>

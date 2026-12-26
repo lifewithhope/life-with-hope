@@ -1,0 +1,1464 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Hope & Support | Life With Hope</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <style>
+    :root {
+      --hope-green: #52765b;
+      --hope-dark: #304b38;
+      --hope-light: #edf3e9;
+      --hope-cream: #faf8f0;
+      --hope-text: #465449;
+      --hope-border: #dce5d8;
+    }
+
+    body {
+      background: #fbfcf9;
+      color: var(--hope-text);
+      font-family: Arial, sans-serif;
+      line-height: 1.75;
+    }
+
+    [hidden] { display: none !important; }
+
+    .hope-hero {
+      background: linear-gradient(135deg, #e8f1e5, #f8f7ed);
+      padding: 95px 20px;
+      text-align: center;
+    }
+
+    .hope-hero h1 {
+      color: var(--hope-dark);
+      font-family: Georgia, serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: bold;
+    }
+
+    .hope-hero p {
+      max-width: 760px;
+      margin: 18px auto;
+      font-size: 1.1rem;
+    }
+
+    .section-heading {
+      color: var(--hope-dark);
+      font-family: Georgia, serif;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      max-width: 760px;
+      margin: 0 auto 35px;
+      color: #718073;
+    }
+
+    .hope-section {
+      padding: 75px 0;
+    }
+
+    .hope-card {
+      height: 100%;
+      background: white;
+      border: 1px solid var(--hope-border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 5px 20px rgba(45, 70, 49, 0.05);
+      transition: transform .2s ease;
+    }
+
+    .hope-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .hope-icon {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: var(--hope-light);
+      color: var(--hope-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+    }
+
+    .quote-box {
+      max-width: 850px;
+      margin: auto;
+      padding: 35px;
+      border-radius: 18px;
+      background: var(--hope-light);
+      text-align: center;
+    }
+
+    .quote-text {
+      font-family: Georgia, serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--hope-dark);
+    }
+
+    .btn-hope {
+      background: var(--hope-green);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 11px 25px;
+    }
+
+    .btn-hope:hover {
+      background: var(--hope-dark);
+      color: white;
+    }
+
+    .story-card {
+      height: 100%;
+      background: #fff;
+      border: 1px solid var(--hope-border);
+      border-radius: 16px;
+      padding: 25px;
+    }
+
+    .small-note {
+      color: #788579;
+      font-size: .88rem;
+    }
+
+    .hope-message {
+      background: #f1f5ed;
+      border-left: 5px solid var(--hope-green);
+      padding: 25px;
+      border-radius: 10px;
+    }
+
+    /* DEDICATION */
+
+    .dedication-section {
+      background: var(--hope-cream);
+      padding: 85px 0;
+    }
+
+    .dedication-card {
+      max-width: 920px;
+      margin: auto;
+      background: white;
+      border: 1px solid #e8e5d9;
+      border-radius: 20px;
+      padding: clamp(25px, 5vw, 60px);
+      box-shadow: 0 8px 30px rgba(70, 80, 55, .06);
+    }
+
+    .dedication-label {
+      color: var(--hope-green);
+      letter-spacing: 3px;
+      font-size: .75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .dedication-title {
+      color: var(--hope-dark);
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin: 10px 0;
+    }
+
+    .dedication-subtitle {
+      color: #75836f;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .dedication-body p {
+      margin-bottom: 20px;
+    }
+
+    .dedication-highlight {
+      color: var(--hope-dark);
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .dedication-closing {
+      color: var(--hope-dark);
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 35px;
+    }
+
+    /* LETTER PREVIEWS */
+
+    .letters-section {
+      background: #f5f8f2;
+      padding: 80px 0;
+    }
+
+    .letter-preview {
+      height: 100%;
+      background: #fffef9;
+      border: 1px solid #e8e4d7;
+      border-radius: 17px;
+      padding: 30px;
+      box-shadow: 0 5px 20px rgba(50, 65, 45, .05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .letter-date {
+      color: #899482;
+      font-size: .82rem;
+      letter-spacing: .5px;
+    }
+
+    .letter-title {
+      color: var(--hope-dark);
+      font-family: Georgia, serif;
+      font-size: 1.55rem;
+      margin: 12px 0;
+    }
+
+    .letter-preview-text {
+      color: #68756a;
+      font-family: Georgia, serif;
+      font-style: italic;
+      flex-grow: 1;
+    }
+
+    .letter-preview .btn {
+      align-self: flex-start;
+      margin-top: 20px;
+    }
+
+    /* MODAL LETTERS */
+
+    .letter-modal .modal-content {
+      background: #fffef9;
+      border: 1px solid #e7e2d3;
+      border-radius: 15px;
+    }
+
+    .letter-modal .modal-header {
+      background: #edf3e9;
+      border-bottom: 1px solid #dce5d8;
+      padding: 22px 28px;
+    }
+
+    .letter-modal .modal-title {
+      color: var(--hope-dark);
+      font-family: Georgia, serif;
+      font-weight: bold;
+    }
+
+    .letter-modal .modal-body {
+      padding: 30px clamp(20px, 5vw, 55px);
+      color: #485449;
+      font-family: Georgia, serif;
+      font-size: 1.02rem;
+      line-height: 1.9;
+    }
+
+    .letter-modal .modal-body p {
+      margin-bottom: 20px;
+    }
+
+    .letter-modal .letter-signature {
+      margin-top: 35px;
+      color: var(--hope-dark);
+      font-weight: bold;
+    }
+
+    .letter-modal .modal-footer {
+      border-top: 1px solid #e7e2d3;
+    }
+
+    .final-message {
+      background: linear-gradient(135deg, #e8f1e5, #f8f7ed);
+      text-align: center;
+      padding: 75px 20px;
+    }
+
+    footer {
+      background: #304b38;
+      color: #edf3e9;
+      padding: 28px 15px;
+      text-align: center;
+    }
+
+    footer a {
+      color: #edf3e9;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 767px) {
+      .hope-hero { padding: 65px 18px; }
+      .hope-section, .letters-section, .dedication-section {
+        padding: 55px 0;
+      }
+      .quote-box { padding: 25px 18px; }
+      .quote-text { font-size: 1.15rem; }
+    }
+
+    @media print {
+      nav, footer, .no-print, .btn, .modal {
+        display: none !important;
+      }
+
+      body { background: white; }
+
+      .dedication-card, .hope-card, .letter-preview {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-xl navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+
+    <a class="navbar-brand fw-bold text-success" href="../index.html">
+      <i class="bi bi-heart-pulse-fill me-2"></i>Life With Hope
+    </a>
+
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar" aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto align-items-xl-center">
+
+        <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="learn.html">Learn</a></li>
+        <li class="nav-item"><a class="nav-link" href="food-guide.html">Food Guide</a></li>
+        <li class="nav-item"><a class="nav-link" href="recipes.html">Recipes</a></li>
+        <li class="nav-item"><a class="nav-link" href="portion-guide.html">Portion Guide</a></li>
+        <li class="nav-item"><a class="nav-link" href="meal-planner.html">Meal Planner</a></li>
+        <li class="nav-item"><a class="nav-link" href="tools.html">Health Tools</a></li>
+        <li class="nav-item"><a class="nav-link" href="caregivers.html">Caregiver Center</a></li>
+        <li class="nav-item"><a class="nav-link active fw-semibold" href="support.html">Hope & Support</a></li>
+
+        <!-- GUEST NAVIGATION -->
+        <li class="nav-item" id="registerNavItem">
+          <a class="nav-link" href="register.html">Create Account</a>
+        </li>
+
+        <li class="nav-item" id="loginNavItem">
+          <a class="nav-link" href="login.html">Login</a>
+        </li>
+
+        <!-- LOGGED-IN NAVIGATION -->
+        <li class="nav-item dropdown" id="accountNavItem" hidden>
+          <a class="nav-link dropdown-toggle fw-semibold"
+             href="#" id="accountDropdown"
+             role="button" data-bs-toggle="dropdown"
+             aria-expanded="false">
+            My Account
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item" href="dashboard.html">
+                <i class="bi bi-speedometer2 me-2"></i>My Health Dashboard
+              </a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <button class="dropdown-item text-danger" id="logoutButton" type="button">
+                <i class="bi bi-box-arrow-right me-2"></i>Log out
+              </button>
+            </li>
+          </ul>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<header class="hope-hero">
+  <div class="container">
+    <div class="mb-3">
+      <i class="bi bi-heart-fill text-success fs-1"></i>
+    </div>
+
+    <h1>Hope & Support</h1>
+
+    <p class="fw-semibold">
+      A place for encouragement, understanding, and hope.
+    </p>
+
+    <p>
+      Living with Chronic Kidney Disease can be challenging,
+      but you do not have to face the journey without hope.
+      Every day is an opportunity to learn, care, connect, and keep going.
+    </p>
+
+    <a href="#dailyInspiration" class="btn btn-hope mt-3">
+      Find Encouragement
+    </a>
+  </div>
+</header>
+
+
+<!-- DAILY INSPIRATION -->
+<section class="hope-section" id="dailyInspiration">
+  <div class="container text-center">
+
+    <h2 class="section-heading">A Little Reminder for Today</h2>
+
+    <p class="section-subtitle">
+      Sometimes, a few words are enough to remind us that we are not alone.
+    </p>
+
+    <div class="quote-box">
+      <i class="bi bi-quote fs-1 text-success"></i>
+
+      <p class="quote-text" id="dailyQuote">
+        You are more than your diagnosis. Your life still has meaning,
+        and there are still beautiful moments waiting for you.
+      </p>
+
+      <button class="btn btn-hope mt-3 no-print" id="newQuoteButton" type="button">
+        <i class="bi bi-arrow-repeat me-2"></i>Give Me Another Message
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="hope-section bg-white">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <h2 class="section-heading">You Are Not Alone</h2>
+      <p class="section-subtitle">
+        A CKD diagnosis can bring uncertainty, fear, and many questions.
+        It is okay to have difficult days. It is also okay to ask for help.
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="hope-card">
+          <div class="hope-icon"><i class="bi bi-heart"></i></div>
+          <h4 class="section-heading fs-5">Your Feelings Matter</h4>
+          <p>
+            You do not have to pretend to be strong all the time.
+            Fear, sadness, frustration, and uncertainty are valid feelings.
+            Give yourself permission to acknowledge them.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="hope-card">
+          <div class="hope-icon"><i class="bi bi-book"></i></div>
+          <h4 class="section-heading fs-5">Keep Learning</h4>
+          <p>
+            Understanding your condition can help you participate
+            in decisions about your care. Ask questions and discuss
+            your concerns with your healthcare team.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="hope-card">
+          <div class="hope-icon"><i class="bi bi-people"></i></div>
+          <h4 class="section-heading fs-5">Stay Connected</h4>
+          <p>
+            Family, friends, caregivers, and healthcare professionals
+            can be part of your support system. You do not need
+            to carry every difficulty by yourself.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- SMALL VICTORIES -->
+<section class="hope-section">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <h2 class="section-heading">Celebrate the Small Victories</h2>
+      <p class="section-subtitle">
+        Progress is not always measured by big achievements.
+        Sometimes, it is found in the little things we do every day.
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-3">
+        <div class="hope-card text-center">
+          <div class="hope-icon mx-auto"><i class="bi bi-egg-fried"></i></div>
+          <h5>Making Thoughtful Food Choices</h5>
+          <p class="small mb-0">
+            Every meal is an opportunity to follow your individualized nutrition plan.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="hope-card text-center">
+          <div class="hope-icon mx-auto"><i class="bi bi-capsule"></i></div>
+          <h5>Following Your Treatment Plan</h5>
+          <p class="small mb-0">
+            Taking medicines as prescribed and attending appointments matter.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="hope-card text-center">
+          <div class="hope-icon mx-auto"><i class="bi bi-chat-heart"></i></div>
+          <h5>Asking for Help</h5>
+          <p class="small mb-0">
+            Speaking up about your worries is a sign of courage.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="hope-card text-center">
+          <div class="hope-icon mx-auto"><i class="bi bi-sun"></i></div>
+          <h5>Enjoying Today</h5>
+          <p class="small mb-0">
+            Appreciate the ordinary moments and the people around you.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- STORIES -->
+<section class="hope-section bg-white">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <h2 class="section-heading">Stories of Hope</h2>
+      <p class="section-subtitle">
+        These fictional examples reflect common experiences of patients
+        and families navigating a CKD journey.
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="story-card">
+          <div class="hope-icon"><i class="bi bi-person-heart"></i></div>
+          <h5 class="section-heading">One Day at a Time</h5>
+          <p>
+            Maria felt overwhelmed after learning about her kidney condition.
+            Instead of trying to solve everything at once, she began focusing
+            on her appointments, asking questions, and following her care plan.
+          </p>
+          <p class="small-note mb-0">
+            A reminder that small steps can make a difference.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="story-card">
+          <div class="hope-icon"><i class="bi bi-house-heart"></i></div>
+          <h5 class="section-heading">A Family That Cares</h5>
+          <p>
+            When a family member was diagnosed with CKD, everyone had to learn
+            new routines. They discovered that listening, understanding,
+            and sharing responsibilities helped them support one another.
+          </p>
+          <p class="small-note mb-0">
+            A reminder that care is a shared journey.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="story-card">
+          <div class="hope-icon"><i class="bi bi-flower1"></i></div>
+          <h5 class="section-heading">Finding New Ways to Live</h5>
+          <p>
+            A CKD diagnosis changed many of John's plans.
+            With guidance from his healthcare team, he learned to adapt
+            and find joy in meaningful moments.
+          </p>
+          <p class="small-note mb-0">
+            A reminder that a changed path can still hold purpose.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="small-note text-center mt-4">
+      These are illustrative stories, not real patient testimonials.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- EMOTIONAL WELLNESS -->
+<section class="hope-section">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <h2 class="section-heading">Take Care of Your Emotional Well-Being</h2>
+      <p class="section-subtitle">
+        Your emotional health deserves attention, too.
+        Managing a long-term condition can be stressful,
+        and seeking support is an important part of care.
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-6">
+        <div class="hope-card">
+          <h5 class="section-heading">
+            <i class="bi bi-chat-heart me-2"></i>Talk About What You Feel
+          </h5>
+          <p>
+            Share your worries with someone you trust.
+            You may also talk with your doctor about emotional difficulties
+            and ask about professional counseling or support groups.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="hope-card">
+          <h5 class="section-heading">
+            <i class="bi bi-moon-stars me-2"></i>Give Yourself Time to Rest
+          </h5>
+          <p>
+            Make room for rest and activities that bring you comfort.
+            Follow your healthcare team's advice about physical activity
+            and daily routines.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="hope-card">
+          <h5 class="section-heading">
+            <i class="bi bi-journal-heart me-2"></i>Write Down Your Thoughts
+          </h5>
+          <p>
+            Journaling can help you organize your thoughts,
+            recognize your feelings, and prepare questions
+            for your next healthcare appointment.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="hope-card">
+          <h5 class="section-heading">
+            <i class="bi bi-people me-2"></i>Reach Out for Support
+          </h5>
+          <p>
+            If stress, anxiety, or sadness becomes difficult to manage,
+            speak with a healthcare professional.
+            You deserve support and understanding.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CAREGIVER SUPPORT -->
+<section class="hope-section bg-white">
+  <div class="container">
+
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-7">
+        <h2 class="section-heading">To Every Caregiver</h2>
+
+        <p>
+          Caring for someone with CKD is an act of love,
+          but it can also be physically and emotionally demanding.
+          Caregivers have needs, feelings, and limits, too.
+        </p>
+
+        <p>
+          You do not have to do everything perfectly.
+          Ask other family members to share responsibilities,
+          make time to rest, and seek help when you need it.
+        </p>
+
+        <p>
+          Remember that taking care of yourself helps you continue
+          caring for the person you love.
+        </p>
+
+        <a href="caregivers.html" class="btn btn-hope mt-2">
+          Visit Caregiver Center
+          <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="hope-message">
+          <i class="bi bi-heart-fill text-success fs-2"></i>
+          <h4 class="section-heading mt-3">A Message for Caregivers</h4>
+          <p class="mb-0">
+            Your love matters. Your efforts matter.
+            And you deserve care and compassion, too.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- DIFFICULT DAYS -->
+<section class="hope-section">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <h2 class="section-heading">On the Difficult Days</h2>
+      <p class="section-subtitle">
+        There will be days when everything feels heavy.
+        When those days come, remember these things.
+      </p>
+    </div>
+
+    <div class="hope-message mx-auto" style="max-width: 850px;">
+      <p><i class="bi bi-check-circle-fill text-success me-2"></i>You are allowed to have difficult days.</p>
+      <p><i class="bi bi-check-circle-fill text-success me-2"></i>You do not have to know all the answers today.</p>
+      <p><i class="bi bi-check-circle-fill text-success me-2"></i>Asking for help does not make you weak.</p>
+      <p><i class="bi bi-check-circle-fill text-success me-2"></i>Your diagnosis does not define your entire identity.</p>
+      <p class="mb-0"><i class="bi bi-check-circle-fill text-success me-2"></i>You deserve kindness, patience, and support.</p>
+    </div>
+
+    <div class="alert alert-warning mt-4 mx-auto" style="max-width: 850px;">
+      <strong>A gentle reminder:</strong>
+      If you experience new or worsening symptoms, contact your healthcare
+      professional. For severe or life-threatening symptoms, seek emergency care.
+      Do not delay urgent medical attention.
+    </div>
+
+  </div>
+</section>
+
+
+<!-- MY DEDICATION -->
+<section class="dedication-section" id="myDedication">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <span class="dedication-label">The Heart Behind This Website</span>
+      <h2 class="section-heading mt-2">A Dedication from the Heart</h2>
+      <p class="section-subtitle">
+        A personal message about family, love, and the reason Life With Hope exists.
+      </p>
+    </div>
+
+    <article class="dedication-card">
+
+      <div class="text-center">
+        <div class="dedication-label">A Personal Dedication</div>
+        <h3 class="dedication-title">Life With Hope</h3>
+        <p class="dedication-subtitle">
+          Because every life deserves hope, even with CKD.
+        </p>
+        <i class="bi bi-heart-fill text-success fs-3"></i>
+      </div>
+
+      <hr class="my-4">
+
+      <div class="dedication-body">
+
+        <p><strong>This website was born out of love, family, and hope.</strong></p>
+
+        <p>
+          I created Life With Hope for two of the most important people in my life:
+          my mother, who is living with Chronic Kidney Disease (CKD) Stage 4,
+          and my brother, who is facing CKD Stage 5.
+        </p>
+
+        <p>
+          Watching the people you love go through a difficult health journey
+          changes the way you see life. It makes you realize how important
+          every little thing is — every meal, every medication, every laboratory
+          result, every doctor's appointment, and every single day spent together.
+        </p>
+
+        <p>
+          Living with CKD is not easy. It comes with uncertainties, difficult
+          decisions, lifestyle changes, financial challenges, and moments when
+          fear can become overwhelming. Sometimes, finding reliable information,
+          understanding medical results, knowing what food to prepare, and
+          figuring out what to do next can feel like another battle.
+        </p>
+
+        <p><strong>I know that feeling because my family is living through it.</strong></p>
+
+        <p>
+          That's why I wanted to create something meaningful — a place where
+          information meets compassion, where knowledge becomes empowerment,
+          and where patients and caregivers can find guidance, encouragement,
+          and support.
+        </p>
+
+        <p>
+          Life With Hope was created to make the journey a little less overwhelming.
+          Through educational resources, food guides, meal planning, health tools,
+          and caregiver support, I hope to make everyday CKD management easier
+          to understand and navigate.
+        </p>
+
+        <p>But beyond all the tools and information, there is one message I want everyone to remember:</p>
+
+        <div class="dedication-highlight">
+          A CKD diagnosis does not erase the value of life.
+        </div>
+
+        <p>
+          It may change the way we live, eat, plan, and see the future,
+          but it does not take away our ability to love, dream, create memories,
+          and find happiness in the little things.
+        </p>
+
+        <p>
+          To every person living with CKD, to every family member taking care
+          of someone they love, and to everyone silently fighting battles
+          that others may never see:
+        </p>
+
+        <p><strong>You are not alone.</strong></p>
+
+        <p>
+          Take it one day at a time. Celebrate small victories. Ask questions.
+          Keep learning. Never be afraid to seek help. And most importantly,
+          never let a diagnosis define the entirety of who you are.
+        </p>
+
+        <p>
+          I may not have all the answers, and this website is not a replacement
+          for professional medical advice. But I hope it can be a helpful
+          companion along the way.
+        </p>
+
+        <p class="dedication-highlight">
+          I built this website because of my family.
+          I share it because I know there are countless other families who need hope, too.
+        </p>
+
+        <p>
+          This is more than a website. This is a promise to keep learning,
+          keep caring, and keep hoping.
+        </p>
+
+        <p class="dedication-closing">
+          This is Life With Hope.
+        </p>
+
+        <p class="text-center fw-semibold mt-4">
+          There's life in CKD. And as long as there is life, there is hope.
+        </p>
+
+      </div>
+
+      <div class="text-center mt-5">
+        <i class="bi bi-heart-fill text-success fs-4"></i>
+        <p class="small-note mt-2 mb-0">Made with love, for every family living with CKD.</p>
+      </div>
+
+    </article>
+  </div>
+</section>
+
+
+<!-- PERSONAL LETTERS -->
+<section class="letters-section" id="myLetters">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <span class="dedication-label">Words from the Heart</span>
+      <h2 class="section-heading mt-2">Letters to My Loved Ones</h2>
+      <p class="section-subtitle">
+        Some words are too important to leave unsaid.
+        These letters are for the two people who inspired this journey.
+      </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+      <!-- MOM LETTER CARD -->
+      <div class="col-lg-5">
+        <article class="letter-preview">
+
+          <div class="hope-icon">
+            <i class="bi bi-flower1"></i>
+          </div>
+
+          <div class="letter-date">APRIL 01, 2026 · 2:29 AM</div>
+
+          <h3 class="letter-title">A Letter to Mom</h3>
+
+          <p class="letter-preview-text">
+            "Mommy, your life is so precious to us.
+            You're not just part of our world.. you are our home."
+          </p>
+
+          <p class="small-note">
+            A message of love, care, and the hope of sharing more moments together.
+          </p>
+
+          <button class="btn btn-hope" type="button"
+            data-bs-toggle="modal" data-bs-target="#momLetterModal">
+            <i class="bi bi-envelope-heart me-2"></i>Read My Letter
+          </button>
+
+        </article>
+      </div>
+
+
+      <!-- KUYA LETTER CARD -->
+      <div class="col-lg-5">
+        <article class="letter-preview">
+
+          <div class="hope-icon">
+            <i class="bi bi-heart"></i>
+          </div>
+
+          <div class="letter-date">DECEMBER 26, 2026 · 8:15 PM</div>
+
+          <h3 class="letter-title">A Letter to Kuya</h3>
+
+          <p class="letter-preview-text">
+            "You are not a burden when you need help.
+            You are not less of a person when you can no longer do everything on your own.
+            And you are never less loved because of an illness you never chose to have."
+          </p>
+
+          <p class="small-note">
+            A reminder that family, love, and hope remain through life's uncertainties.
+          </p>
+
+          <button class="btn btn-hope" type="button"
+            data-bs-toggle="modal" data-bs-target="#kuyaLetterModal">
+            <i class="bi bi-envelope-heart me-2"></i>Read My Letter
+          </button>
+
+        </article>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- MOM LETTER MODAL -->
+<div class="modal fade letter-modal" id="momLetterModal"
+  tabindex="-1" aria-labelledby="momLetterModalLabel" aria-hidden="true">
+
+  <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <div class="letter-date">APRIL 01, 2026 · 2:29 AM</div>
+          <h5 class="modal-title" id="momLetterModalLabel">A Letter to Mom</h5>
+        </div>
+
+        <button type="button" class="btn-close"
+          data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <p><strong>Dear Mommy,</strong></p>
+
+        <p>
+          Please always choose to eat healthy food. Every bite you take is not just
+          for your body, but for us.. for the moments we still want to share,
+          the laughter we still want to hear, and the time we are not yet ready to lose,
+        </p>
+
+        <p>
+          It hurts seeing you not at your best, because you've always been our strength.
+          And now, in this moment, all we want is for you to be strong again.
+          Every healthy choice you make is an act of love, not just for yourself,
+          but for all of us who love you so much.
+        </p>
+
+        <p>
+          Seeing you strong and well is one of the purest ways we feel your love.
+          Your health is your gift to us just as your presence has always been
+          our greatest blessings.
+        </p>
+
+        <p>
+          We still have so many days to spend together, so many memories to create.
+          Please stay with us longer.. by taking care of yourself today.
+        </p>
+
+        <p>
+          Mommy, your life is so precious to us.
+          You're not just part of our world.. you are our home.
+        </p>
+
+        <p>
+          Please don't forget that taking care of yourself is also taking care of us.
+          Because as long as you're here, we are complete.
+        </p>
+
+        <p>
+          We love you more than our hearts can hold, more than our words can say,
+          and more than like itself.
+        </p>
+
+        <p class="letter-signature">
+          Love, A ♡
+        </p>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-hope" data-bs-dismiss="modal">
+          Close Letter
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- KUYA LETTER MODAL -->
+<div class="modal fade letter-modal" id="kuyaLetterModal"
+  tabindex="-1" aria-labelledby="kuyaLetterModalLabel" aria-hidden="true">
+
+  <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <div>
+          <div class="letter-date">DECEMBER 26, 2026 · 8:15 PM</div>
+          <h5 class="modal-title" id="kuyaLetterModalLabel">To My Dear Kuya</h5>
+        </div>
+
+        <button type="button" class="btn-close"
+          data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <p><strong>DEAR KUYA,</strong></p>
+
+        <p>
+          I know you've been thinking a lot about the future. I know there are nights
+          when your mind is filled with questions, worries, and fears about what might happen.
+          What if your condition gets worse? What if you need dialysis? How will you afford it?
+          What will happen to your family? How will you take care of them? Will you still be
+          able to work, provide, and live the life you've always wanted? Will things ever be
+          the same again?
+        </p>
+
+        <p>
+          I wish I could see everything that's going through your mind, even the thoughts
+          you keep to yourself, the fears you don't talk about, and the worries you carry
+          silently because you don't want anyone else to worry about you.
+        </p>
+
+        <p>
+          I may not fully understand how heavy everything feels right now,
+          but I want you to know that you don't have to face all of it alone.
+        </p>
+
+        <p>
+          Kuya, please don't let the fear of tomorrow steal the peace you deserve today.
+          I know it's difficult not to think about what lies ahead, especially when your
+          health is uncertain. I know you want answers. You want assurance that everything
+          will be okay. You want to know that your family will be alright, that you will
+          have enough money for whatever treatment you may need, and that life will not
+          become harder than you can handle.
+        </p>
+
+        <p>
+          But sometimes, we exhaust ourselves trying to prepare for every possible pain
+          that tomorrow might bring, forgetting that today is also a day we are blessed to live.
+        </p>
+
+        <p>
+          Please remember that the future is not something we can predict.
+          The things you're afraid of haven't necessarily happened.
+          Don't let tomorrow's uncertainties take away the beautiful moments
+          that are still yours to experience today.
+        </p>
+
+        <p>
+          If one day dialysis becomes part of your journey, please don't think that your
+          life is over. It doesn't mean your dreams have ended, that you can no longer be
+          there for your family, or that you have become less of a husband, father, brother,
+          or person. It would simply mean that life has taken a different direction,
+          one that we will learn to navigate together.
+        </p>
+
+        <p>
+          I know you're worried about the financial side of everything, too.
+          Perhaps you're thinking about the expenses, the treatments, the medicines,
+          and all the responsibilities waiting for you. Maybe you're afraid that someday
+          your family will have to sacrifice so much because of your condition.
+        </p>
+
+        <p>
+          But Kuya, please don't let the fear of becoming a burden make you forget
+          how much you are loved.
+        </p>
+
+        <p>
+          Your family doesn't need you to be perfect or to have all the answers.
+          They need you. Not just the healthy version of you, not just the strong version
+          of you, and not just the version of you who can provide for everything.
+          They need YOU — with all your fears, struggles, uncertainties, and imperfections.
+        </p>
+
+        <p>
+          Your children need their father, not a father who can give them everything
+          in the world, but a father whose presence makes their world complete.
+          Your wife needs her husband, not someone who can carry every responsibility
+          without ever getting tired, but the person she loves and wants to share life's
+          joys and difficulties with.
+        </p>
+
+        <p>
+          And we need our Kuya. The same brother we've known and loved all these years.
+        </p>
+
+        <p>
+          Please don't spend so much time worrying about how you will survive tomorrow
+          that you forget to live today. There are still beautiful moments waiting for you.
+          More conversations to share, more laughter to enjoy, more birthdays to celebrate,
+          more meals around the table, and more memories that we haven't even made yet.
+        </p>
+
+        <p>
+          I hope you realize that your life is worth so much more than the things you can
+          afford, the work you can do, or the responsibilities you can fulfill.
+        </p>
+
+        <p><strong>
+          You are not a burden when you need help. You are not less of a person when you
+          can no longer do everything on your own. And you are never less loved because
+          of an illness you never chose to have.
+        </strong></p>
+
+        <p>
+          And Kuya, you don't always have to be strong. It's okay to be scared.
+          It's okay to cry. It's okay to admit that you're tired of thinking,
+          tired of worrying, and tired of pretending that everything is fine.
+          You don't have to hide your sadness just to protect the people around you.
+        </p>
+
+        <p>
+          If there are days when you feel like you cannot carry everything anymore,
+          let us carry some of it with you. If you need someone to listen, we will listen.
+          If you need someone to sit beside you in silence, we can do that, too.
+        </p>
+
+        <p>
+          I wish I could take away your worries, even just for a moment.
+          I wish I could make you see yourself the way we see you — not as someone
+          whose health is failing, not as someone whose future is uncertain,
+          but as someone incredibly precious to the people who love him.
+        </p>
+
+        <p>
+          We cannot promise that everything will be easy. We cannot promise that the road
+          ahead will be exactly how you imagined it. We cannot promise that there won't
+          be difficult days. But we can promise that you won't have to face every difficult
+          moment feeling alone.
+        </p>
+
+        <p>
+          Please keep taking care of yourself. Follow your doctor's advice,
+          take things one day at a time, and don't give up on yourself just because
+          the future looks uncertain.
+        </p>
+
+        <p><strong>
+          Your diagnosis may change your plans, but it does not have to take away your purpose.
+          Dialysis, if it ever becomes necessary, is a treatment — not the end of your story.
+        </strong></p>
+
+        <p>
+          Kuya, we still want to grow older with you. We still want to celebrate countless
+          birthdays with you, share meals, laugh about the simplest things, talk about our
+          dreams, and create memories that we will carry for the rest of our lives.
+        </p>
+
+        <p>
+          There are still so many reasons to wake up every morning.
+          So many things worth looking forward to. So many ordinary days that we haven't
+          realized will someday become our most treasured memories.
+        </p>
+
+        <p>
+          Please don't give up on those days before they even arrive.
+        </p>
+
+        <p>
+          Don't lose hope in a future that hasn't even unfolded. Don't let your illness
+          convince you that your life is becoming less meaningful. And please,
+          don't let your worries make you forget that you are still surrounded by
+          people who are grateful to have you in their lives.
+        </p>
+
+        <p><strong>
+          You are more than your kidney disease. You are more than your laboratory results.
+          You are more than the treatments you may someday need. You are more than the
+          financial difficulties your family may face. You are our brother, and no diagnosis
+          will ever change how much you mean to us.
+        </strong></p>
+
+        <p>
+          I hope you never forget that you are allowed to dream even when your health is uncertain.
+          You are allowed to make plans, to look forward to birthdays, to enjoy good days,
+          to laugh without feeling guilty, and to be happy even while going through something difficult.
+        </p>
+
+        <p>
+          We don't need you to have a fearless heart. We don't need you to pretend that
+          you're not afraid. We just hope that even with fear in your heart, you will
+          continue choosing to live, to hope, and to believe that there are still beautiful days ahead.
+        </p>
+
+        <p>
+          And whenever you find yourself worrying about everything again, I hope you remember this:
+        </p>
+
+        <p>
+          You don't have to figure out the rest of your life tonight.
+          You don't have to solve every problem today.
+          You don't have to know how everything will work out before allowing yourself
+          to feel happy again.
+        </p>
+
+        <p><strong>
+          Just stay with us, Kuya. Take care of yourself.
+          Give yourself a chance to see all the beautiful things that life may still have in store for you.
+        </strong></p>
+
+        <p>
+          We love you, Kuya. More than you probably realize, more than our words can express,
+          and more than any difficult circumstance could ever change.
+        </p>
+
+        <p>
+          And whatever tomorrow brings, whatever challenges we may have to face,
+          you will always have a family standing beside you.
+        </p>
+
+        <p><strong>
+          You will never have to earn our love.
+          You already have it, today, tomorrow, and for all the days to come.
+        </strong></p>
+
+        <p class="letter-signature">
+          Love, A
+        </p>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-hope" data-bs-dismiss="modal">
+          Close Letter
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- FINAL MESSAGE -->
+<section class="final-message">
+  <div class="container">
+
+    <i class="bi bi-heart-fill text-success fs-1"></i>
+
+    <h2 class="section-heading mt-3">
+      There Is Still Life in CKD
+    </h2>
+
+    <p class="mx-auto" style="max-width: 750px;">
+      Life may look different after a CKD diagnosis, but there are still
+      moments to cherish, people to love, dreams to pursue, and reasons to hope.
+      Keep learning, keep caring, and take each day as it comes.
+    </p>
+
+    <h4 class="mt-4" style="color: var(--hope-dark); font-family: Georgia, serif;">
+      There's life in CKD. And as long as there is life, there is hope.
+    </h4>
+
+    <a href="../index.html" class="btn btn-hope mt-4">
+      Back to Home
+    </a>
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+
+    <h5 class="fw-bold">
+      <i class="bi bi-heart-pulse-fill me-2"></i>Life With Hope
+    </h5>
+
+    <p class="mb-2">
+      Supporting patients and caregivers through knowledge, compassion, and hope.
+    </p>
+
+    <p class="small mb-0">
+      © 2026 Life With Hope. Made with love.
+    </p>
+
+    <p class="small mt-2 mb-0">
+      This website is for educational purposes only and is not a substitute
+      for professional medical advice, diagnosis, or treatment.
+    </p>
+
+  </div>
+</footer>
+
+
+<!-- BOOTSTRAP -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- DAILY QUOTE + SUPABASE AUTH -->
+<script type="module">
+  import { supabase } from "../assets/js/supabase-client.js";
+
+  // DAILY INSPIRATION
+  const quotes = [
+    "You are more than your diagnosis. Your life still has meaning, and there are still beautiful moments waiting for you.",
+    "Take life one day at a time. You do not have to figure out everything today.",
+    "A difficult diagnosis may change your plans, but it does not erase your dreams.",
+    "Small victories deserve to be celebrated. Every step forward matters.",
+    "Asking for help is not a weakness. You deserve support, too.",
+    "Your worth is not measured by your health, your work, or what you can provide.",
+    "There is still room for laughter, love, memories, and happiness.",
+    "You are not alone. Let the people who love you walk beside you.",
+    "Hope does not mean that every day will be easy. It means believing that difficult days are not the whole story.",
+    "Your life is valuable beyond your laboratory results and medical diagnosis.",
+    "Rest when you need to. Ask questions when you are unsure. Keep going at your own pace.",
+    "There is still life to live, love to share, and hope to hold on to."
+  ];
+
+  const quoteElement = document.getElementById("dailyQuote");
+  const quoteButton = document.getElementById("newQuoteButton");
+
+  quoteButton.addEventListener("click", () => {
+    const currentQuote = quoteElement.textContent;
+    let nextQuote;
+
+    do {
+      nextQuote = quotes[Math.floor(Math.random() * quotes.length)];
+    } while (nextQuote === currentQuote && quotes.length > 1);
+
+    quoteElement.textContent = nextQuote;
+  });
+
+
+  // SUPABASE AUTHENTICATION
+  const registerNavItem = document.getElementById("registerNavItem");
+  const loginNavItem = document.getElementById("loginNavItem");
+  const accountNavItem = document.getElementById("accountNavItem");
+  const logoutButton = document.getElementById("logoutButton");
+
+  async function updateNavigation() {
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) {
+      console.error("Unable to check session:", error.message);
+      return;
+    }
+
+    const loggedIn = Boolean(data.session);
+
+    registerNavItem.hidden = loggedIn;
+    loginNavItem.hidden = loggedIn;
+    accountNavItem.hidden = !loggedIn;
+  }
+
+  logoutButton.addEventListener("click", async () => {
+    logoutButton.disabled = true;
+
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      alert("Unable to log out: " + error.message);
+      logoutButton.disabled = false;
+      return;
+    }
+
+    window.location.href = "../index.html";
+  });
+
+  supabase.auth.onAuthStateChange((_event, session) => {
+    const loggedIn = Boolean(session);
+
+    registerNavItem.hidden = loggedIn;
+    loginNavItem.hidden = loggedIn;
+    accountNavItem.hidden = !loggedIn;
+  });
+
+  updateNavigation();
+</script>
+
+</body>
+</html>

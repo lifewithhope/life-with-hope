@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Life With Hope | Living Well with CKD and Diabetes</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            width: 100%;
+            min-height: 425px;
+            background: linear-gradient(110deg, #e4f5eb, #f0f7e8);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px 60px;
+        }
+
+        .hero-content {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            color: #26734f;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .hero-content p {
+            color: #3f4845;
+            font-size: 1.25rem;
+            line-height: 1.7;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .hero-content .btn {
+            background-color: #198754;
+            border: none;
+            color: white;
+            padding: 13px 25px;
+            font-size: 1.25rem;
+            border-radius: 10px;
+            margin-top: 8px;
+        }
+
+        .hero-content .btn:hover {
+            background-color: #146c43;
+            color: white;
+        }
+
+        @media (max-width: 576px) {
+            .hero-section {
+                min-height: auto;
+                padding: 45px 18px 65px;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="index.html">
+            💚 Life With Hope
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="pages/learn.html">Learn</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="pages/food-guide.html">Food Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="pages/recipes.html">Recipes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="pages/portion-guide.html">Portion Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="pages/meal-planner.html">Meal Planner</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="pages/tools.html">Health Tools</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="pages/caregivers.html">Caregiver Center</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="pages/support.html">Hope &amp; Support</a>
+                </li>
+
+                <!-- MY ACCOUNT DROPDOWN -->
+                <li class="nav-item dropdown" id="accountNavItem">
+
+                    <a class="nav-link dropdown-toggle fw-semibold"
+                       href="#"
+                       id="accountDropdown"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+
+                        My Account
+
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end"
+                        aria-labelledby="accountDropdown">
+
+                        <!-- GUEST OPTIONS -->
+                        <li id="registerNavItem">
+                            <a class="dropdown-item" href="pages/register.html">
+                                Create Account
+                            </a>
+                        </li>
+
+                        <li id="loginNavItem">
+                            <a class="dropdown-item" href="pages/login.html">
+                                Login
+                            </a>
+                        </li>
+
+                        <!-- LOGGED-IN OPTIONS -->
+                        <li id="dashboardNavItem" hidden>
+                            <a class="dropdown-item" href="pages/dashboard.html">
+                                My Health Dashboard
+                            </a>
+                        </li>
+
+                        <li id="logoutDivider" hidden>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li id="logoutNavItem" hidden>
+                            <button class="dropdown-item text-danger"
+                                type="button"
+                                id="logoutButton">
+                                Log out
+                            </button>
+                        </li>
+
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <h1>
+            There Is Life Beyond CKD 💚
+        </h1>
+
+        <p>
+            Living with Chronic Kidney Disease and Diabetes is not the end of life's beautiful moments.
+        </p>
+
+        <p>
+            Every small step matters. Every healthy choice is an act of love for yourself.
+        </p>
+
+        <a href="pages/learn.html" class="btn">
+            Start Learning
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- DAILY INSPIRATION -->
+<section class="py-5 bg-light">
+
+    <div class="container text-center">
+
+        <h2 class="fw-bold">
+            A Daily Reminder of Hope
+        </h2>
+
+        <p id="dailyMessage" class="lead mt-3">
+            Every small step toward better health is a step worth celebrating.
+        </p>
+
+        <button class="btn btn-outline-success mt-2"
+            onclick="newMessage()">
+
+            New Inspiration
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold">
+                Explore Life With Hope
+            </h2>
+
+            <p class="text-muted">
+                Resources to help you understand and manage your health.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- LEARN ABOUT CKD -->
+            <div class="col-md-4">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            Learn About CKD
+                        </h5>
+
+                        <p class="card-text">
+                            Understand kidney disease, its stages,
+                            laboratory tests, and treatment options.
+                        </p>
+
+                        <a href="pages/learn.html"
+                            class="btn btn-outline-success">
+                            Learn More
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- FOOD GUIDE -->
+            <div class="col-md-4">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            Food Guide
+                        </h5>
+
+                        <p class="card-text">
+                            Learn about food choices, portions,
+                            and nutrition considerations for CKD.
+                        </p>
+
+                        <a href="pages/food-guide.html"
+                            class="btn btn-outline-success">
+                            Explore Foods
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- MEAL PLANNER -->
+            <div class="col-md-4">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            Meal Planner
+                        </h5>
+
+                        <p class="card-text">
+                            Organize meals and plan your food intake.
+                        </p>
+
+                        <a href="pages/meal-planner.html"
+                            class="btn btn-outline-success">
+                            Plan Meals
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- HEALTH TOOLS -->
+            <div class="col-md-4">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            Health Tools
+                        </h5>
+
+                        <p class="card-text">
+                            Track health measurements and other
+                            important health information.
+                        </p>
+
+                        <a href="pages/tools.html"
+                            class="btn btn-outline-success">
+                            Open Health Tools
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- CAREGIVER CENTER -->
+            <div class="col-md-4">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            Caregiver Center
+                        </h5>
+
+                        <p class="card-text">
+                            Resources for family members and caregivers
+                            supporting someone with CKD.
+                        </p>
+
+                        <a href="pages/caregivers.html"
+                            class="btn btn-outline-success">
+                            Learn More
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- HOPE AND SUPPORT -->
+            <div class="col-md-4">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            Hope &amp; Support
+                        </h5>
+
+                        <p class="card-text">
+                            Find encouragement and helpful support
+                            throughout your health journey.
+                        </p>
+
+                        <a href="pages/support.html"
+                            class="btn btn-outline-success">
+                            Find Support
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white py-4">
+
+    <div class="container text-center">
+
+        <h5>
+            Life With Hope
+        </h5>
+
+        <p class="mb-1">
+            Knowledge. Care. Hope.
+        </p>
+
+        <small>
+            Life With Hope provides educational information only.
+            It does not replace professional medical advice.
+        </small>
+
+        <p class="mt-3 mb-0">
+            &copy; 2026 Life With Hope. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- EXISTING MAIN JAVASCRIPT -->
+<script src="assets/js/main.js"></script>
+
+
+<!-- SUPABASE AUTHENTICATION -->
+<script type="module">
+
+import { supabase } from './assets/js/supabase-client.js';
+
+const registerNavItem = document.getElementById('registerNavItem');
+const loginNavItem = document.getElementById('loginNavItem');
+const dashboardNavItem = document.getElementById('dashboardNavItem');
+const logoutNavItem = document.getElementById('logoutNavItem');
+const logoutDivider = document.getElementById('logoutDivider');
+const logoutButton = document.getElementById('logoutButton');
+
+
+// UPDATE NAVIGATION BASED ON LOGIN STATUS
+function updateNavigation(user) {
+
+    const isLoggedIn = Boolean(user);
+
+    registerNavItem.hidden = isLoggedIn;
+    loginNavItem.hidden = isLoggedIn;
+
+    dashboardNavItem.hidden = !isLoggedIn;
+    logoutNavItem.hidden = !isLoggedIn;
+    logoutDivider.hidden = !isLoggedIn;
+}
+
+
+// CHECK EXISTING SESSION
+async function initializeNavigation() {
+
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) {
+        console.error('Session error:', error);
+        updateNavigation(null);
+        return;
+    }
+
+    updateNavigation(data.session?.user ?? null);
+}
+
+
+// LOGOUT FUNCTION
+logoutButton.addEventListener('click', async () => {
+
+    logoutButton.disabled = true;
+    logoutButton.textContent = 'Logging out...';
+
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+
+        console.error('Logout error:', error);
+
+        alert('Unable to log out. Please try again.');
+
+        logoutButton.disabled = false;
+        logoutButton.textContent = 'Log out';
+
+        return;
+    }
+
+    updateNavigation(null);
+
+    window.location.href = 'index.html';
+
+});
+
+
+// AUTOMATICALLY UPDATE NAVIGATION WHEN AUTH CHANGES
+supabase.auth.onAuthStateChange((event, session) => {
+
+    updateNavigation(session?.user ?? null);
+
+});
+
+
+// INITIALIZE
+initializeNavigation();
+
+</script>
+
+</body>
+</html>

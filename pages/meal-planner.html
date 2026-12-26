@@ -1,0 +1,2735 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meal Planner | Life With Hope</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<style>
+body{background:#f7faf8}
+[hidden]{display:none!important}
+.planner-card,.meal-card{background:#fff;border:1px solid #e4ebe6;border-radius:14px;padding:20px;margin-bottom:18px}
+.meal-card h5{color:#198754;font-weight:700}
+.meal-label{font-weight:600;color:#495057}
+.meal-content{white-space:pre-wrap;overflow-wrap:anywhere}
+.form-control,.form-select{border-radius:9px}
+.empty-message{background:#fff;border:1px dashed #b8c9bd;border-radius:12px;padding:25px;text-align:center;color:#6c757d}
+.feature-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.feature-nav button{border-radius:20px}
+.feature-section{display:none}
+.feature-section.active{display:block}
+.stat-card{background:#fff;border:1px solid #e4ebe6;border-radius:12px;padding:16px;height:100%}
+.stat-number{font-size:1.7rem;font-weight:700;color:#198754}
+.week-day{min-height:150px;background:#fff;border:1px solid #e4ebe6;border-radius:10px;padding:10px}
+.week-meal{background:#eaf6ee;padding:6px;border-radius:7px;margin:5px 0;font-size:.85rem}
+.small-muted{font-size:.85rem;color:#6c757d}
+.status-badge{font-size:.78rem}
+.inventory-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:center;border-bottom:1px solid #eee;padding:9px 0}
+.print-area{display:none}
+.print-patient{font-size:10pt;margin:0 0 5px}
+.weekly-print-period{font-size:8pt;margin-bottom:5px}
+.weekly-print-day{font-size:8.5pt;line-height:1.25;margin:0 0 5px;padding:0 0 3px;border-bottom:1px solid #ccc}
+.weekly-print-day>div{padding-left:12px}
+
+@media(max-width:576px){
+.inventory-row{grid-template-columns:1fr 1fr}
+.inventory-row .inventory-name{grid-column:1/-1}
+}
+
+@media print{
+@page{size:A4 portrait;margin:9mm}
+body{background:#fff!important;color:#000!important;font:9pt Arial,sans-serif}
+.no-print,nav,footer,button,form{display:none!important}
+.container{width:100%!important;max-width:100%!important;padding:0!important}
+.feature-section{display:none!important}
+.feature-section.active{display:block!important}
+.planner-card,.meal-card,.stat-card{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 8px!important;break-inside:avoid}
+.print-area{display:block!important}
+.print-area h2{font-size:15pt;text-align:center;margin:0 0 3px}
+.print-area .print-subtitle{text-align:center;font-size:8pt;margin-bottom:8px}
+.print-patient{font-size:9pt;margin:0 0 5px}
+.weekly-print-period{font-size:8pt;margin-bottom:5px}
+.weekly-print-day{font-size:8pt;line-height:1.15;margin:0 0 4px;padding:0 0 2px;border-bottom:1px solid #bbb;break-inside:avoid}
+.weekly-print-day>div{padding-left:10px}
+.print-area table{width:100%;border-collapse:collapse;font-size:8pt}
+.print-area th,.print-area td{border:1px solid #999;padding:4px;text-align:left}
+.print-area .print-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.print-area .print-item{border:1px solid #aaa;padding:6px;break-inside:avoid}
+.print-area h3{font-size:10pt;margin:0 0 4px}
+.print-area p{margin:2px 0}
+.feature-section.active>.planner-card{display:none!important}
+.feature-section.active>.print-area{display:block!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top no-print">
+<div class="container">
+
+<a class="navbar-brand fw-bold text-success" href="../index.html">
+Life With Hope
+</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+aria-controls="mainNavbar" aria-expanded="false"
+aria-label="Toggle navigation">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="mainNavbar">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="../index.html">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="learn.html">Learn</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="food-guide.html">Food Guide</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="recipes.html">Recipes</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="portion-guide.html">Portion Guide</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link active" href="meal-planner.html">Meal Planner</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="tools.html">Health Tools</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="caregivers.html">Caregiver Center</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="support.html">Hope & Support</a>
+</li>
+
+<!-- GUEST NAVIGATION -->
+<li class="nav-item" id="registerNavItem">
+<a class="nav-link" href="register.html">Create Account</a>
+</li>
+
+<li class="nav-item" id="loginNavItem">
+<a class="nav-link" href="login.html">Login</a>
+</li>
+
+<!-- LOGGED-IN NAVIGATION -->
+<li class="nav-item dropdown" id="accountNavItem" hidden>
+
+<a class="nav-link dropdown-toggle fw-semibold text-success"
+href="#"
+id="accountDropdown"
+role="button"
+data-bs-toggle="dropdown"
+aria-expanded="false">
+My Account
+</a>
+
+<ul class="dropdown-menu dropdown-menu-end"
+aria-labelledby="accountDropdown">
+
+<li>
+<a class="dropdown-item" href="dashboard.html">
+My Health Dashboard
+</a>
+</li>
+
+<li><hr class="dropdown-divider"></li>
+
+<li>
+<button class="dropdown-item text-danger"
+id="logoutButton"
+type="button">
+Log out
+</button>
+</li>
+
+</ul>
+</li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<main class="container py-5">
+
+<header class="text-center mb-4">
+<h1 class="fw-bold text-success">My Meal Planner</h1>
+<p class="text-muted">
+Plan meals, monitor food intake, organize ingredients and prepare reports for your healthcare provider.
+</p>
+</header>
+
+<!-- DASHBOARD STATISTICS -->
+<div class="row g-3 mb-4 no-print">
+
+<div class="col-md-3 col-6">
+<div class="stat-card">
+<div class="small-muted">Planned Meals</div>
+<div class="stat-number" id="statMeals">0</div>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="stat-card">
+<div class="small-muted">Food Entries</div>
+<div class="stat-number" id="statFood">0</div>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="stat-card">
+<div class="small-muted">Grocery Items</div>
+<div class="stat-number" id="statGroceries">0</div>
+</div>
+</div>
+
+<div class="col-md-3 col-6">
+<div class="stat-card">
+<div class="small-muted">Estimated Budget</div>
+<div class="stat-number" id="statBudget">₱0</div>
+</div>
+</div>
+
+</div>
+
+<!-- FEATURE NAVIGATION -->
+<div class="feature-nav no-print">
+
+<button class="btn btn-success btn-sm" data-section="plannerSection">
+Daily Meal Planner
+</button>
+
+<button class="btn btn-outline-success btn-sm" data-section="weeklySection">
+Weekly Calendar
+</button>
+
+<button class="btn btn-outline-success btn-sm" data-section="nutritionSection">
+Nutrition Summary
+</button>
+
+<button class="btn btn-outline-success btn-sm" data-section="grocerySection">
+Ingredient Tracker
+</button>
+
+<button class="btn btn-outline-success btn-sm" data-section="intakeSection">
+Food & Water Log
+</button>
+
+<button class="btn btn-outline-success btn-sm" data-section="reportSection">
+Doctor's Report
+</button>
+
+<button class="btn btn-outline-success btn-sm" data-section="extraSection">
+Other Features
+</button>
+
+</div>
+
+<!-- DAILY MEAL PLANNER -->
+<section id="plannerSection" class="feature-section active">
+
+<div class="planner-card no-print">
+
+<h4 class="fw-bold mb-3" id="formHeading">Add a Meal</h4>
+
+<form id="mealForm">
+
+<input type="hidden" id="mealId">
+<input type="hidden" id="mealRecipeId">
+
+<div class="row g-3">
+
+<div class="col-md-6">
+<label class="form-label">Recipe / Food Name</label>
+<input type="text" class="form-control" id="mealName" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Meal Category</label>
+<select class="form-select" id="mealCategory" required>
+<option value="">Select meal</option>
+<option>Breakfast</option>
+<option>Morning Snack</option>
+<option>Lunch</option>
+<option>Afternoon Snack</option>
+<option>Dinner</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Date</label>
+<input type="date" class="form-control" id="mealDate" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Meal Time</label>
+<input type="time" class="form-control" id="mealTime">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Serving Size</label>
+<input type="text" class="form-control" id="servingSize" placeholder="e.g. 1 cup, 1 slice">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Estimated Cost (₱)</label>
+<input type="number" class="form-control" id="mealCost" min="0" step="0.01">
+</div>
+
+<div class="col-12">
+<label class="form-label">Original Recipe Ingredients</label>
+<textarea class="form-control" id="mealIngredients" rows="3" placeholder="Ingredients from the original recipe"></textarea>
+</div>
+
+<div class="col-12">
+<label class="form-label">Actual Ingredients Used</label>
+<textarea class="form-control" id="actualIngredients" rows="3" placeholder="Example: Rice | 1 | cup&#10;Chicken | 100 | g"></textarea>
+<small class="small-muted">For inventory deduction, use one ingredient per line: Ingredient | quantity | unit.</small>
+</div>
+
+<div class="col-12">
+<label class="form-label">Additional Ingredients</label>
+<textarea class="form-control" id="additionalIngredients" rows="2" placeholder="Any additional ingredients"></textarea>
+</div>
+
+<div class="col-12">
+<label class="form-label">Cooking Notes</label>
+<textarea class="form-control" id="cookingNotes" rows="2" placeholder="Cooking method, substitutions, preparation notes"></textarea>
+</div>
+
+<div class="col-12">
+<h6 class="fw-bold text-success">Nutritional Information (Optional)</h6>
+<p class="small-muted">Enter values from a reliable recipe or nutrition source, if available.</p>
+</div>
+
+<div class="col-md-3 col-6">
+<label class="form-label">Calories (kcal)</label>
+<input type="number" class="form-control" id="calories" min="0">
+</div>
+
+<div class="col-md-3 col-6">
+<label class="form-label">Protein (g)</label>
+<input type="number" class="form-control" id="protein" min="0" step=".1">
+</div>
+
+<div class="col-md-3 col-6">
+<label class="form-label">Carbs (g)</label>
+<input type="number" class="form-control" id="carbs" min="0" step=".1">
+</div>
+
+<div class="col-md-3 col-6">
+<label class="form-label">Fat (g)</label>
+<input type="number" class="form-control" id="fat" min="0" step=".1">
+</div>
+
+<div class="col-md-3 col-6">
+<label class="form-label">Sodium (mg)</label>
+<input type="number" class="form-control" id="sodium" min="0">
+</div>
+
+<div class="col-md-3 col-6">
+<label class="form-label">Potassium (mg)</label>
+<input type="number" class="form-control" id="potassium" min="0">
+</div>
+
+<div class="col-md-3 col-6">
+<label class="form-label">Phosphorus (mg)</label>
+<input type="number" class="form-control" id="phosphorus" min="0">
+</div>
+
+<div class="col-md-3 col-6">
+<label class="form-label">Fiber (g)</label>
+<input type="number" class="form-control" id="fiber" min="0" step=".1">
+</div>
+
+<div class="col-12">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="mealFavorite">
+<label class="form-check-label" for="mealFavorite">Add to Favorite Meals</label>
+</div>
+</div>
+
+<div class="col-12">
+<button type="submit" class="btn btn-success">Save Meal</button>
+<button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+<button type="button" class="btn btn-outline-success" id="saveTemplate">Save as Template</button>
+</div>
+
+</div>
+</form>
+</div>
+
+<!-- MEAL FILTERS -->
+<div class="planner-card no-print">
+
+<div class="row align-items-end g-3">
+
+<div class="col-md-4">
+<label class="form-label fw-semibold">View Meal Plan</label>
+<input type="date" id="filterDate" class="form-control">
+</div>
+
+<div class="col-md-4">
+<label class="form-label">Search Meal</label>
+<input type="search" id="searchMeal" class="form-control" placeholder="Search food or recipe">
+</div>
+
+<div class="col-md-4">
+<label class="form-label">Category</label>
+<select id="filterCategory" class="form-select">
+<option value="">All Categories</option>
+<option>Breakfast</option>
+<option>Morning Snack</option>
+<option>Lunch</option>
+<option>Afternoon Snack</option>
+<option>Dinner</option>
+</select>
+</div>
+
+<div class="col-12">
+<button class="btn btn-outline-secondary btn-sm" id="showAllMeals">Show All Meals</button>
+<button class="btn btn-outline-success btn-sm" id="showFavorites">Show Favorites</button>
+<button class="btn btn-success btn-sm" id="printMeals">Print Meal Plan</button>
+<button class="btn btn-outline-primary btn-sm" id="addGroceriesFromMeals">Add Ingredients to Grocery List</button>
+</div>
+
+</div>
+</div>
+
+<h3 class="fw-bold mb-3">Planned Meals</h3>
+<div id="plannedMealResults"></div>
+
+<h3 class="fw-bold mb-3 mt-4">All Meal Entries</h3>
+<div id="mealResults"></div>
+
+<div id="plannerPrint" class="print-area"></div>
+
+</section>
+
+<!-- WEEKLY CALENDAR -->
+<section id="weeklySection" class="feature-section">
+
+<div class="planner-card">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+<h4 class="fw-bold mb-0">Weekly Meal Calendar</h4>
+
+<div class="no-print d-flex gap-2 flex-wrap">
+<input type="date" id="weekStart" class="form-control" aria-label="Start date">
+<input type="date" id="weekEnd" class="form-control" aria-label="End date">
+<button class="btn btn-success" id="printWeekly">Print</button>
+</div>
+
+</div>
+
+<p class="small-muted">Select a start and end date to view meals in that period.</p>
+
+<div class="row g-2" id="weeklyCalendar"></div>
+
+</div>
+
+<div id="weeklyPrint" class="print-area"></div>
+
+</section>
+
+<!-- NUTRITION SUMMARY -->
+<section id="nutritionSection" class="feature-section">
+
+<div class="planner-card">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+<h4 class="fw-bold">Nutritional Summary</h4>
+<button class="btn btn-success no-print" id="printNutrition">Print Summary</button>
+</div>
+
+<div class="row g-3 mb-3 no-print">
+
+<div class="col-md-4">
+<label class="form-label">Start Date</label>
+<input type="date" id="nutritionStart" class="form-control">
+</div>
+
+<div class="col-md-4">
+<label class="form-label">End Date</label>
+<input type="date" id="nutritionEnd" class="form-control">
+</div>
+
+</div>
+
+<div class="table-responsive">
+<table class="table table-bordered">
+<thead class="table-light">
+<tr>
+<th>Nutrient</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody id="nutritionResults"></tbody>
+</table>
+</div>
+
+<p class="small-muted">
+Summary is based only on nutrition values manually entered for your planned meals. It is not a personalized CKD diet prescription.
+</p>
+
+<div id="nutritionPrint" class="print-area"></div>
+
+</div>
+</section>
+
+<!-- INGREDIENT TRACKER -->
+<section id="grocerySection" class="feature-section">
+
+<div class="planner-card">
+
+<h4 class="fw-bold">Ingredient & Grocery Tracker</h4>
+
+<h5 class="text-success mt-4">Ingredient Inventory</h5>
+
+<p class="small-muted">
+Record ingredients currently available at home. Use matching units when entering quantities.
+</p>
+
+<form id="inventoryForm" class="row g-2 mb-3 no-print">
+
+<div class="col-md-4">
+<input class="form-control" id="inventoryName" placeholder="Ingredient name" required>
+</div>
+
+<div class="col-md-3">
+<input class="form-control" id="inventoryQuantity" type="number" min="0" step="0.001" placeholder="Quantity" required>
+</div>
+
+<div class="col-md-2">
+<input class="form-control" id="inventoryUnit" placeholder="Unit (g, cup, pcs)" required>
+</div>
+
+<div class="col-md-3">
+<button class="btn btn-success w-100">Add / Update Inventory</button>
+</div>
+
+</form>
+
+<div id="inventoryResults"></div>
+
+<hr>
+
+<h5 class="text-success">Grocery / Shopping List</h5>
+
+<form id="groceryForm" class="row g-2 mb-3 no-print">
+
+<div class="col-md-5">
+<input class="form-control" id="groceryName" placeholder="Ingredient name" required>
+</div>
+
+<div class="col-md-3">
+<input class="form-control" id="groceryQuantity" placeholder="Quantity">
+</div>
+
+<div class="col-md-2">
+<input class="form-control" id="groceryCost" type="number" min="0" step=".01" placeholder="Cost ₱">
+</div>
+
+<div class="col-md-2">
+<button class="btn btn-success w-100">Add Item</button>
+</div>
+
+</form>
+
+<div id="groceryResults"></div>
+
+<button class="btn btn-outline-danger btn-sm no-print" id="clearPurchased">
+Remove Purchased Items
+</button>
+
+<div class="alert alert-info mt-3 mb-0">
+<strong>Inventory deduction:</strong>
+Ingredients are deducted only when you mark a meal Completed, its date has passed, and its actual ingredient lines contain a quantity and unit. Each meal is processed once. Review the shopping list for shortages.
+</div>
+
+</div>
+</section>
+
+<!-- FOOD AND WATER LOG -->
+<section id="intakeSection" class="feature-section">
+
+<div class="planner-card">
+
+<h4 class="fw-bold">Food Intake Log</h4>
+
+<form id="foodLogForm" class="row g-2 mb-3 no-print">
+
+<div class="col-md-3">
+<input type="date" class="form-control" id="foodLogDate" required>
+</div>
+
+<div class="col-md-2">
+<input type="time" class="form-control" id="foodLogTime" required>
+</div>
+
+<div class="col-md-3">
+<select class="form-select" id="foodLogCategory">
+<option>Breakfast</option>
+<option>Morning Snack</option>
+<option>Lunch</option>
+<option>Afternoon Snack</option>
+<option>Dinner</option>
+</select>
+</div>
+
+<div class="col-md-3">
+<input class="form-control" id="foodLogName" placeholder="Food actually eaten" required>
+</div>
+
+<div class="col-md-1">
+<button class="btn btn-success w-100">Log</button>
+</div>
+
+</form>
+
+<div id="foodLogResults"></div>
+
+</div>
+
+<div class="planner-card" id="fluidLogCard">
+
+<h4 class="fw-bold">Water & Fluid Intake Log</h4>
+
+<form id="fluidForm" class="row g-2 mb-3 no-print">
+
+<div class="col-md-3">
+<input type="date" id="fluidDate" class="form-control" required>
+</div>
+
+<div class="col-md-3">
+<input type="time" id="fluidTime" class="form-control" required>
+</div>
+
+<div class="col-md-3">
+<input type="number" id="fluidAmount" class="form-control" min="1" placeholder="Amount in mL" required>
+</div>
+
+<div class="col-md-3">
+<button class="btn btn-success w-100">Add Fluid Entry</button>
+</div>
+
+</form>
+
+<div id="fluidResults"></div>
+
+<p class="small-muted">
+Fluid needs vary by patient and medical condition. Follow the fluid limit prescribed by your nephrologist or healthcare team. This tracker does not set a fluid target.
+</p>
+
+</div>
+</section>
+
+<!-- DOCTOR'S REPORT -->
+<section id="reportSection" class="feature-section">
+
+<div class="planner-card">
+
+<h4 class="fw-bold">Doctor's Meal Plan Report</h4>
+
+<p class="small-muted">
+Prepare a summary of planned meals, actual food intake and recorded fluid intake.
+</p>
+
+<div class="row g-3 mb-3 no-print">
+
+<div class="col-md-6">
+<label class="form-label">Patient Name</label>
+<input id="patientName" class="form-control" placeholder="Patient name">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Patient Age</label>
+<input id="patientAge" type="number" min="0" class="form-control" placeholder="Age">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Healthcare Provider</label>
+<input id="doctorName" class="form-control" placeholder="Doctor / Dietitian">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Report Start Date</label>
+<input type="date" id="reportStart" class="form-control">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Report End Date</label>
+<input type="date" id="reportEnd" class="form-control">
+</div>
+
+</div>
+
+<div id="doctorReport"></div>
+
+<div class="no-print mt-3">
+<button class="btn btn-success" id="generateReport">Generate Report</button>
+<button class="btn btn-outline-success" id="printReport">Print / Save as PDF</button>
+</div>
+
+<div id="reportPrint" class="print-area"></div>
+
+</div>
+</section>
+
+<!-- OTHER FEATURES -->
+<section id="extraSection" class="feature-section">
+
+<div class="planner-card">
+<h4 class="fw-bold">Favorite Meals</h4>
+<div id="favoriteResults"></div>
+</div>
+
+<div class="planner-card">
+<h4 class="fw-bold">Meal Templates</h4>
+<p class="small-muted">Save commonly used meals as templates and reuse them.</p>
+<div id="templateResults"></div>
+</div>
+
+<div class="planner-card">
+
+<h4 class="fw-bold">Food Substitution Notes</h4>
+
+<form id="substitutionForm" class="row g-2 mb-3 no-print">
+
+<div class="col-md-5">
+<input id="subOriginal" class="form-control" placeholder="Original ingredient" required>
+</div>
+
+<div class="col-md-5">
+<input id="subAlternative" class="form-control" placeholder="Possible alternative" required>
+</div>
+
+<div class="col-md-2">
+<button class="btn btn-success w-100">Save</button>
+</div>
+
+</form>
+
+<div id="substitutionResults"></div>
+
+<p class="small-muted">
+Food substitutions should be checked against the patient's individual kidney, potassium, phosphorus, sodium and other dietary needs. Ask a renal dietitian before changing a prescribed meal plan.
+</p>
+
+</div>
+
+<div class="planner-card">
+
+<h4 class="fw-bold">Meal Reminders</h4>
+
+<form id="reminderForm" class="row g-2 mb-3 no-print">
+
+<div class="col-md-4">
+<input type="text" id="reminderName" class="form-control" placeholder="Reminder name" required>
+</div>
+
+<div class="col-md-3">
+<input type="time" id="reminderTime" class="form-control" required>
+</div>
+
+<div class="col-md-3">
+<select id="reminderCategory" class="form-select">
+<option>Breakfast</option>
+<option>Morning Snack</option>
+<option>Lunch</option>
+<option>Afternoon Snack</option>
+<option>Dinner</option>
+</select>
+</div>
+
+<div class="col-md-2">
+<button class="btn btn-success w-100">Add</button>
+</div>
+
+</form>
+
+<div id="reminderResults"></div>
+
+<p class="small-muted">Reminders work while this page is open.</p>
+
+</div>
+
+<div class="planner-card">
+
+<h4 class="fw-bold">Budget Tracker</h4>
+
+<div class="row g-3">
+
+<div class="col-md-6">
+<label class="form-label">Weekly Budget (₱)</label>
+<input type="number" id="weeklyBudget" class="form-control no-print" min="0">
+</div>
+
+<div class="col-md-6">
+<label class="form-label">Estimated Meal Costs</label>
+<input type="text" id="totalMealCost" class="form-control" readonly>
+</div>
+
+</div>
+
+<p class="mt-3 mb-1" id="budgetMessage"></p>
+
+</div>
+
+<div class="planner-card">
+
+<h4 class="fw-bold">Meal History</h4>
+
+<p class="small-muted">
+Planned meals and logged food entries are shown here. Food intake entries are categorized as Other.
+</p>
+
+<div id="historyResults"></div>
+
+</div>
+
+<div class="planner-card">
+
+<h4 class="fw-bold">Caregiver Access</h4>
+
+<p>
+Caregivers can use this meal planner on the same browser and device to view and update the saved meal plans.
+</p>
+
+<div class="alert alert-warning mb-0">
+<strong>Important:</strong> This is local device access only. It does not synchronize data between devices. Online caregiver access requires user accounts, authentication and a shared database.
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-white border-top py-4 mt-5">
+<div class="container text-center text-muted">
+<p class="mb-0">Life With Hope | Supporting patients and caregivers</p>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- MEAL PLANNER JAVASCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+
+const STORAGE_KEY='plannedRecipes',RECIPE_KEY='lifeWithHopeRecipes';
+
+const KEYS={
+groceries:'lifeWithHopeGroceries',
+food:'lifeWithHopeFoodIntake',
+fluid:'lifeWithHopeFluidIntake',
+substitutions:'lifeWithHopeSubstitutions',
+reminders:'lifeWithHopeReminders',
+templates:'lifeWithHopeMealTemplates',
+inventory:'lifeWithHopeInventory'
+};
+
+const $=id=>document.getElementById(id);
+
+const today=()=>{
+const d=new Date();
+return [
+d.getFullYear(),
+String(d.getMonth()+1).padStart(2,'0'),
+String(d.getDate()).padStart(2,'0')
+].join('-');
+};
+
+const makeId=()=>crypto.randomUUID?crypto.randomUUID():'id_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+
+const load=key=>{
+try{
+const v=JSON.parse(localStorage.getItem(key))||[];
+return Array.isArray(v)?v:[];
+}catch(e){
+return [];
+}
+};
+
+const save=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
+
+const getMeals=()=>load(STORAGE_KEY);
+const saveMeals=data=>save(STORAGE_KEY,data);
+
+const money=v=>'₱'+Number(v||0).toLocaleString('en-PH',{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+});
+
+const addText=(parent,tag,cls,text)=>{
+const el=document.createElement(tag);
+if(cls)el.className=cls;
+el.textContent=text??'';
+parent.appendChild(el);
+return el;
+};
+
+const button=(label,cls,fn)=>{
+const b=document.createElement('button');
+b.type='button';
+b.className=cls;
+b.textContent=label;
+b.addEventListener('click',fn);
+return b;
+};
+
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#039;'
+}[c]));
+
+function showSection(id){
+
+document.querySelectorAll('.feature-section').forEach(s=>{
+s.classList.toggle('active',s.id===id);
+});
+
+document.querySelectorAll('[data-section]').forEach(b=>{
+const on=b.dataset.section===id;
+b.classList.toggle('btn-success',on);
+b.classList.toggle('btn-outline-success',!on);
+});
+
+}
+
+document.querySelectorAll('[data-section]').forEach(b=>{
+b.addEventListener('click',()=>showSection(b.dataset.section));
+});
+
+function resetForm(){
+
+$('mealForm').reset();
+$('mealId').value='';
+$('mealRecipeId').value='';
+$('mealDate').value=today();
+$('formHeading').textContent='Add a Meal';
+
+}
+
+function recipeLibrary(){
+return load(RECIPE_KEY);
+}
+
+function syncMealToRecipe(meal){
+
+let recipes=recipeLibrary();
+
+let recipe=recipes.find(r=>r.id===meal.recipeId)||
+recipes.find(r=>r.sourceMealId===meal.id);
+
+const ingredients=(meal.ingredients||meal.actualIngredients||'')
+.split(/\n/)
+.map(x=>x.trim())
+.filter(Boolean);
+
+const data={
+name:meal.name,
+category:meal.meal||meal.category||'Other',
+ingredients,
+instructions:meal.cookingNotes||'',
+serving:meal.servingSize||'',
+icon:'🍽️',
+source:'meal-planner',
+sourceMealId:meal.id,
+updatedAt:new Date().toISOString()
+};
+
+if(recipe){
+Object.assign(recipe,data);
+}else{
+recipe={
+id:'meal-recipe-'+meal.id,
+...data,
+createdAt:new Date().toISOString()
+};
+recipes.push(recipe);
+}
+
+meal.recipeId=recipe.id;
+save(RECIPE_KEY,recipes);
+
+return meal;
+
+}
+
+function renderMealCard(meal){
+
+const card=document.createElement('div');
+card.className='meal-card';
+
+addText(card,'h5','',meal.name||'Untitled Recipe');
+
+const status=(meal.status||'Planned').toLowerCase();
+
+addText(
+card,
+'span',
+'badge status-badge '+(status==='completed'?'bg-success':'bg-primary'),
+status==='completed'?'Completed':'Planned'
+);
+
+card.appendChild(document.createTextNode(' '));
+
+addText(card,'div','mb-1','Meal: '+(meal.meal||meal.category||'Not specified'));
+
+addText(
+card,
+'div',
+'small text-muted mb-2',
+'Date: '+(meal.date||'Not specified')+(meal.time?' | Time: '+meal.time:'')
+);
+
+if(meal.servingSize){
+addText(card,'div','mb-2','Serving: '+meal.servingSize);
+}
+
+if(meal.favorite){
+addText(card,'span','badge bg-warning text-dark mb-2','★ Favorite');
+}
+
+[
+['Original Ingredients',meal.ingredients],
+['Actual Ingredients Used',meal.actualIngredients],
+['Additional Ingredients',meal.additionalIngredients],
+['Cooking Notes',meal.cookingNotes]
+].forEach(([label,value])=>{
+
+if(value){
+
+const w=document.createElement('div');
+w.className='mb-2';
+
+addText(w,'div','meal-label',label);
+addText(w,'div','meal-content',value);
+
+card.appendChild(w);
+
+}
+
+});
+
+if(meal.cost){
+addText(card,'div','mb-2','Estimated Cost: '+money(meal.cost));
+}
+
+const n=meal.nutrition||{};
+
+const labels={
+calories:'Calories (kcal)',
+protein:'Protein (g)',
+carbs:'Carbs (g)',
+fat:'Fat (g)',
+sodium:'Sodium (mg)',
+potassium:'Potassium (mg)',
+phosphorus:'Phosphorus (mg)',
+fiber:'Fiber (g)'
+};
+
+const vals=Object.keys(labels).filter(k=>
+n[k]!==''&&n[k]!==undefined&&n[k]!==null
+);
+
+if(vals.length){
+
+addText(card,'div','meal-label mt-2','Nutritional Information');
+
+vals.forEach(k=>{
+addText(card,'div','small-muted',labels[k]+': '+n[k]);
+});
+
+}
+
+const actions=document.createElement('div');
+actions.className='d-flex gap-2 mt-3 no-print flex-wrap';
+
+actions.append(
+button(
+status==='completed'?'Mark as Planned':'Mark Completed',
+'btn btn-outline-success btn-sm',
+()=>toggleMealStatus(meal.id)
+),
+button('Edit','btn btn-outline-primary btn-sm',()=>editMeal(meal.id)),
+button('Delete','btn btn-outline-danger btn-sm',()=>deleteMeal(meal.id)),
+button(
+meal.favorite?'★ Unfavorite':'☆ Favorite',
+'btn btn-outline-warning btn-sm',
+()=>toggleFavorite(meal.id)
+),
+button('Use as Template','btn btn-outline-secondary btn-sm',()=>useTemplate(meal))
+);
+
+card.appendChild(actions);
+
+return card;
+
+}
+
+function renderMeals(){
+
+const meals=getMeals();
+const date=$('filterDate').value;
+const search=$('searchMeal').value.toLowerCase().trim();
+const category=$('filterCategory').value;
+const fav=$('showFavorites').dataset.active==='true';
+
+let filtered=meals.filter(m=>
+(!date||m.date===date)&&
+(!category||(m.meal||m.category)===category)&&
+(!search||(m.name||'').toLowerCase().includes(search))&&
+(!fav||m.favorite)
+);
+
+filtered.sort((a,b)=>
+(a.date||'').localeCompare(b.date||'')||
+(a.time||'').localeCompare(b.time||'')
+);
+
+$('mealResults').replaceChildren();
+$('plannedMealResults').replaceChildren();
+
+const planned=filtered.filter(m=>
+(m.status||'Planned').toLowerCase()!=='completed'
+);
+
+if(!planned.length){
+addText(
+$('plannedMealResults'),
+'div',
+'empty-message',
+'No planned meals found for the selected filters.'
+);
+}
+
+planned.forEach(m=>{
+$('plannedMealResults').appendChild(renderMealCard(m));
+});
+
+if(!filtered.length){
+addText(
+$('mealResults'),
+'div',
+'empty-message',
+'No meal entries found for the selected filters.'
+);
+}
+
+filtered.forEach(m=>{
+$('mealResults').appendChild(renderMealCard(m));
+});
+
+updateDashboard();
+
+}
+
+function editMeal(id){
+
+const m=getMeals().find(x=>x.id===id);
+if(!m)return;
+
+if(m.ingredientsDeducted){
+alert('This meal has already been deducted from inventory. To avoid incorrect inventory totals, its ingredient quantities cannot be edited.');
+return;
+}
+
+$('mealId').value=m.id;
+$('mealRecipeId').value=m.recipeId||'';
+$('mealName').value=m.name||'';
+$('mealCategory').value=m.meal||m.category||'';
+$('mealDate').value=m.date||'';
+$('mealTime').value=m.time||'';
+$('servingSize').value=m.servingSize||'';
+$('mealCost').value=m.cost||'';
+$('mealIngredients').value=m.ingredients||'';
+$('actualIngredients').value=m.actualIngredients||'';
+$('additionalIngredients').value=m.additionalIngredients||'';
+$('cookingNotes').value=m.cookingNotes||'';
+$('mealFavorite').checked=!!m.favorite;
+
+const n=m.nutrition||{};
+
+['calories','protein','carbs','fat','sodium','potassium','phosphorus','fiber']
+.forEach(k=>$(k).value=n[k]??'');
+
+$('formHeading').textContent='Edit Meal';
+
+showSection('plannerSection');
+$('mealForm').scrollIntoView({behavior:'smooth'});
+
+}
+
+function deleteMeal(id){
+
+const m=getMeals().find(x=>x.id===id);
+
+if(m?.ingredientsDeducted){
+alert('This meal has already been deducted from inventory. It cannot be deleted to preserve your inventory records.');
+return;
+}
+
+if(!confirm('Are you sure you want to delete this meal?'))return;
+
+saveMeals(getMeals().filter(x=>x.id!==id));
+
+renderAll();
+
+}
+
+function toggleFavorite(id){
+
+const a=getMeals();
+const m=a.find(x=>x.id===id);
+
+if(m)m.favorite=!m.favorite;
+
+saveMeals(a);
+renderAll();
+
+}
+
+function useTemplate(m){
+
+$('mealId').value='';
+$('mealRecipeId').value=m.recipeId||'';
+$('mealName').value=m.name||'';
+$('mealCategory').value=m.meal||m.category||'';
+$('mealDate').value=today();
+$('mealTime').value=m.time||'';
+$('servingSize').value=m.servingSize||'';
+$('mealCost').value=m.cost||'';
+$('mealIngredients').value=m.ingredients||'';
+$('actualIngredients').value=m.actualIngredients||'';
+$('additionalIngredients').value=m.additionalIngredients||'';
+$('cookingNotes').value=m.cookingNotes||'';
+$('mealFavorite').checked=!!m.favorite;
+
+const n=m.nutrition||{};
+
+['calories','protein','carbs','fat','sodium','potassium','phosphorus','fiber']
+.forEach(k=>$(k).value=n[k]??'');
+
+$('formHeading').textContent='Create Meal from Existing Plan';
+
+showSection('plannerSection');
+$('mealForm').scrollIntoView({behavior:'smooth'});
+
+}
+
+$('mealForm').addEventListener('submit',e=>{
+
+e.preventDefault();
+
+const meals=getMeals();
+const id=$('mealId').value;
+const index=meals.findIndex(m=>m.id===id);
+const old=index>=0?meals[index]:{};
+
+if(old.ingredientsDeducted){
+alert('This meal was already deducted from inventory and cannot be edited.');
+return;
+}
+
+const nutrition={};
+
+['calories','protein','carbs','fat','sodium','potassium','phosphorus','fiber']
+.forEach(k=>nutrition[k]=$(k).value);
+
+let meal={
+
+...old,
+
+id:id||makeId(),
+recipeId:$('mealRecipeId').value||old.recipeId||'',
+
+name:$('mealName').value.trim(),
+category:$('mealCategory').value,
+meal:$('mealCategory').value,
+
+date:$('mealDate').value,
+time:$('mealTime').value,
+
+servingSize:$('servingSize').value.trim(),
+cost:$('mealCost').value,
+
+ingredients:$('mealIngredients').value.trim(),
+actualIngredients:$('actualIngredients').value.trim(),
+additionalIngredients:$('additionalIngredients').value.trim(),
+cookingNotes:$('cookingNotes').value.trim(),
+
+nutrition,
+favorite:$('mealFavorite').checked,
+
+status:old.status||'Planned',
+updatedAt:new Date().toISOString()
+
+};
+
+if(index>=0){
+meals[index]=meal;
+}else{
+meal.createdAt=new Date().toISOString();
+meals.unshift(meal);
+}
+
+try{
+
+meal=syncMealToRecipe(meal);
+
+const pos=meals.findIndex(x=>x.id===meal.id);
+meals[pos]=meal;
+
+saveMeals(meals);
+
+resetForm();
+renderAll();
+
+alert('Meal saved. Its recipe is also available in the Recipes page.');
+
+}catch(err){
+
+alert('Unable to save meal: '+err.message);
+
+}
+
+});
+
+$('cancelEdit').addEventListener('click',resetForm);
+
+function parseIngredients(text){
+
+return String(text||'')
+.split(/\n/)
+.map(line=>{
+
+const p=line.split('|').map(x=>x.trim());
+
+if(
+p.length<3||
+!p[0]||
+!p[1]||
+!p[2]||
+!Number.isFinite(Number(p[1]))||
+Number(p[1])<=0
+)return null;
+
+return{
+name:p[0],
+quantity:Number(p[1]),
+unit:p[2]
+};
+
+})
+.filter(Boolean);
+
+}
+
+function processInventoryDeduction(meal){
+
+if(meal.ingredientsDeducted){
+return{deducted:0,shortages:[]};
+}
+
+const parsed=parseIngredients(meal.actualIngredients||'');
+
+if(!parsed.length){
+return{deducted:0,shortages:[],invalid:true};
+}
+
+const inventory=load(KEYS.inventory);
+const groceries=load(KEYS.groceries);
+
+let deducted=0;
+let shortages=[];
+
+parsed.forEach(used=>{
+
+const item=inventory.find(x=>
+x.name.toLowerCase()===used.name.toLowerCase()&&
+x.unit.toLowerCase()===used.unit.toLowerCase()
+);
+
+if(!item||Number(item.quantity)<used.quantity){
+
+const missing=used.quantity-(item?Number(item.quantity):0);
+
+shortages.push({...used,missing});
+
+if(item){
+item.quantity=Math.max(0,Number(item.quantity)-used.quantity);
+}
+
+groceries.push({
+id:makeId(),
+name:used.name,
+quantity:missing+' '+used.unit+' (shortage)',
+cost:'',
+purchased:false,
+sourceMealId:meal.id
+});
+
+}else{
+
+item.quantity=Number(item.quantity)-used.quantity;
+deducted++;
+
+}
+
+});
+
+save(KEYS.inventory,inventory);
+save(KEYS.groceries,groceries);
+
+meal.ingredientsDeducted=true;
+meal.deductedAt=new Date().toISOString();
+
+meal.deductionNote=shortages.length
+?'Some ingredients were insufficient; shortages were added to the shopping list.'
+:'Inventory deduction completed.';
+
+return{deducted,shortages};
+
+}
+
+function toggleMealStatus(id){
+
+const meals=getMeals();
+const m=meals.find(x=>x.id===id);
+
+if(!m)return;
+
+if((m.status||'Planned').toLowerCase()!=='completed'){
+
+if(m.date>=today()){
+
+if(!confirm('Mark this meal as Completed? Inventory will only be deducted after its scheduled date has passed.'))return;
+
+m.status='Completed';
+
+}else{
+
+if(!confirm('Mark this past meal as Completed and deduct the recorded actual ingredients from inventory?'))return;
+
+m.status='Completed';
+
+const result=processInventoryDeduction(m);
+
+if(result.invalid){
+
+m.status='Planned';
+
+alert('Please enter actual ingredients using this format first: Ingredient | quantity | unit. The meal was not marked completed.');
+
+return;
+
+}
+
+if(result.shortages.length){
+alert('Meal completed. Some ingredients were insufficient and have been added to your shopping list.');
+}else{
+alert('Meal completed and inventory updated.');
+}
+
+}
+
+}else{
+
+if(m.ingredientsDeducted){
+
+alert('This meal has already been deducted from inventory and cannot be changed back to Planned.');
+return;
+
+}
+
+m.status='Planned';
+
+}
+
+m.updatedAt=new Date().toISOString();
+
+saveMeals(meals);
+renderAll();
+
+}
+
+$('filterDate').addEventListener('change',renderMeals);
+$('searchMeal').addEventListener('input',renderMeals);
+$('filterCategory').addEventListener('change',renderMeals);
+
+$('showAllMeals').addEventListener('click',()=>{
+
+$('filterDate').value='';
+$('filterCategory').value='';
+$('searchMeal').value='';
+
+$('showFavorites').dataset.active='false';
+$('showFavorites').textContent='Show Favorites';
+
+renderMeals();
+
+});
+
+$('showFavorites').addEventListener('click',()=>{
+
+const active=$('showFavorites').dataset.active!=='true';
+
+$('showFavorites').dataset.active=String(active);
+$('showFavorites').textContent=active?'Show All Meals':'Show Favorites';
+
+renderMeals();
+
+});
+
+function patientPrintHeader(){
+
+return `<div class="print-patient">
+<strong>Patient:</strong> ${escapeHTML($('patientName').value||'Not specified')}
+&nbsp; | &nbsp;
+<strong>Age:</strong> ${escapeHTML($('patientAge').value||'Not specified')}
+</div>`;
+
+}
+
+function printElement(id,section){
+
+showSection(section);
+
+document.querySelectorAll('.feature-section').forEach(s=>{
+s.classList.remove('active');
+});
+
+$(section).classList.add('active');
+
+window.print();
+
+}
+
+$('printMeals').addEventListener('click',()=>{
+
+const meals=getMeals().filter(m=>
+!$('filterDate').value||m.date===$('filterDate').value
+);
+
+if(!meals.length){
+alert('There are no meals to print.');
+return;
+}
+
+const root=$('plannerPrint');
+
+root.innerHTML=patientPrintHeader()+`
+<table>
+<thead>
+<tr>
+<th>Date / Time</th>
+<th>Meal</th>
+<th>Food</th>
+<th>Status</th>
+<th>Ingredients</th>
+</tr>
+</thead>
+<tbody>
+${meals.map(m=>`
+<tr>
+<td>${escapeHTML(m.date||'')} ${escapeHTML(m.time||'')}</td>
+<td>${escapeHTML(m.meal||m.category||'')}</td>
+<td>${escapeHTML(m.name||'')}</td>
+<td>${escapeHTML(m.status||'Planned')}</td>
+<td>${escapeHTML(m.actualIngredients||m.ingredients||'')}</td>
+</tr>
+`).join('')}
+</tbody>
+</table>`;
+
+printElement('plannerPrint','plannerSection');
+
+});
+
+function dateRange(start,end){
+
+if(start&&end&&start>end){
+alert('End date must not be earlier than start date.');
+return false;
+}
+
+return true;
+
+}
+
+function renderWeekly(){
+
+const start=$('weekStart').value||today();
+const end=$('weekEnd').value||start;
+
+if(!dateRange(start,end))return;
+
+const root=$('weeklyCalendar');
+
+root.replaceChildren();
+
+const meals=getMeals()
+.filter(m=>m.date>=start&&m.date<=end)
+.sort((a,b)=>
+(a.date||'').localeCompare(b.date||'')||
+(a.time||'').localeCompare(b.time||'')
+);
+
+let cursor=new Date(start+'T12:00:00');
+let last=new Date(end+'T12:00:00');
+let count=0;
+
+while(cursor<=last&&count<93){
+
+const iso=[
+cursor.getFullYear(),
+String(cursor.getMonth()+1).padStart(2,'0'),
+String(cursor.getDate()).padStart(2,'0')
+].join('-');
+
+const col=document.createElement('div');
+col.className='col-xl-3 col-md-4 col-sm-6';
+
+const box=document.createElement('div');
+box.className='week-day';
+
+addText(
+box,
+'strong',
+'',
+cursor.toLocaleDateString('en-US',{
+weekday:'short',
+month:'short',
+day:'numeric',
+year:'numeric'
+})
+);
+
+const dayMeals=meals.filter(m=>m.date===iso);
+
+if(!dayMeals.length){
+addText(box,'div','small-muted mt-2','No meals planned');
+}
+
+dayMeals.forEach(m=>{
+addText(
+box,
+'div',
+'week-meal',
+(m.time?m.time+' · ':'')+
+(m.meal||m.category)+
+': '+m.name+
+' ('+(m.status||'Planned')+')'
+);
+});
+
+col.appendChild(box);
+root.appendChild(col);
+
+cursor.setDate(cursor.getDate()+1);
+count++;
+
+}
+
+if(count>=93){
+addText(root,'p','text-warning','Showing the first 93 days only.');
+}
+
+}
+
+$('weekStart').addEventListener('change',renderWeekly);
+$('weekEnd').addEventListener('change',renderWeekly);
+
+$('printWeekly').addEventListener('click',()=>{
+
+if(!dateRange($('weekStart').value,$('weekEnd').value))return;
+
+const start=$('weekStart').value;
+const end=$('weekEnd').value;
+
+const meals=getMeals()
+.filter(m=>m.date>=start&&m.date<=end)
+.sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||''));
+
+const grouped={};
+
+meals.forEach(m=>(grouped[m.date]??=[]).push(m));
+
+const days=Object.keys(grouped).sort().map(date=>`
+<div class="weekly-print-day">
+<strong>${escapeHTML(date)}</strong>
+${grouped[date].map(m=>`
+<div>
+${escapeHTML(m.time||'')}
+${m.time?'— ':''}
+${escapeHTML(m.meal||m.category||'Meal')}:
+${escapeHTML(m.name||'')}
+(${escapeHTML(m.status||'Planned')})
+</div>
+`).join('')}
+</div>
+`).join('');
+
+$('weeklyPrint').innerHTML=
+patientPrintHeader()+
+`<div class="weekly-print-period">${escapeHTML(start)} to ${escapeHTML(end)}</div>`+
+(days||'<p>No meals planned for this period.</p>');
+
+printElement('weeklyPrint','weeklySection');
+
+});
+
+function renderNutrition(){
+
+const start=$('nutritionStart').value;
+const end=$('nutritionEnd').value;
+
+if(!dateRange(start,end))return;
+
+const meals=getMeals().filter(m=>
+(!start||m.date>=start)&&
+(!end||m.date<=end)
+);
+
+const labels={
+calories:'Calories (kcal)',
+protein:'Protein (g)',
+carbs:'Carbohydrates (g)',
+fat:'Fat (g)',
+sodium:'Sodium (mg)',
+potassium:'Potassium (mg)',
+phosphorus:'Phosphorus (mg)',
+fiber:'Fiber (g)'
+};
+
+$('nutritionResults').replaceChildren();
+
+Object.keys(labels).forEach(k=>{
+
+const total=meals.reduce(
+(s,m)=>s+Number((m.nutrition||{})[k]||0),
+0
+);
+
+const tr=document.createElement('tr');
+
+addText(tr,'td','',labels[k]);
+
+addText(
+tr,
+'td',
+'',
+total.toLocaleString('en-PH',{maximumFractionDigits:2})
+);
+
+$('nutritionResults').appendChild(tr);
+
+});
+
+}
+
+$('nutritionStart').addEventListener('change',renderNutrition);
+$('nutritionEnd').addEventListener('change',renderNutrition);
+
+$('printNutrition').addEventListener('click',()=>{
+
+renderNutrition();
+
+const rows=[...$('nutritionResults').rows].map(r=>`
+<tr>
+<td>${escapeHTML(r.cells[0].textContent)}</td>
+<td>${escapeHTML(r.cells[1].textContent)}</td>
+</tr>
+`).join('');
+
+$('nutritionPrint').innerHTML=
+patientPrintHeader()+
+`<p>Period: ${escapeHTML($('nutritionStart').value||'All dates')} to ${escapeHTML($('nutritionEnd').value||'Present')}</p>`+
+`<table><thead><tr><th>Nutrient</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>`;
+
+printElement('nutritionPrint','nutritionSection');
+
+});
+
+function renderInventory(){
+
+const items=load(KEYS.inventory);
+const root=$('inventoryResults');
+
+root.replaceChildren();
+
+if(!items.length){
+addText(root,'div','empty-message','No inventory items recorded yet.');
+return;
+}
+
+items.forEach(item=>{
+
+const row=document.createElement('div');
+row.className='inventory-row';
+
+addText(row,'div','inventory-name fw-semibold',item.name);
+addText(row,'div','',Number(item.quantity).toLocaleString()+' '+item.unit);
+addText(row,'div','small-muted','Remaining');
+
+row.appendChild(button(
+'Delete',
+'btn btn-outline-danger btn-sm',
+()=>{
+if(confirm('Delete this inventory item?')){
+save(KEYS.inventory,items.filter(x=>x.id!==item.id));
+renderAll();
+}
+}
+));
+
+root.appendChild(row);
+
+});
+
+}
+
+$('inventoryForm').addEventListener('submit',e=>{
+
+e.preventDefault();
+
+const items=load(KEYS.inventory);
+
+const name=$('inventoryName').value.trim();
+const unit=$('inventoryUnit').value.trim();
+const qty=Number($('inventoryQuantity').value);
+
+const existing=items.find(x=>
+x.name.toLowerCase()===name.toLowerCase()&&
+x.unit.toLowerCase()===unit.toLowerCase()
+);
+
+if(existing){
+existing.quantity=qty;
+}else{
+items.push({id:makeId(),name,quantity:qty,unit});
+}
+
+save(KEYS.inventory,items);
+
+$('inventoryForm').reset();
+
+renderAll();
+
+});
+
+function renderGroceries(){
+
+const items=load(KEYS.groceries);
+
+$('groceryResults').replaceChildren();
+
+if(!items.length){
+addText($('groceryResults'),'div','empty-message','Your grocery list is empty.');
+return;
+}
+
+items.forEach(item=>{
+
+const row=document.createElement('div');
+
+row.className='d-flex justify-content-between align-items-center border-bottom py-2 gap-2';
+
+const left=document.createElement('div');
+const check=document.createElement('input');
+
+check.type='checkbox';
+check.checked=!!item.purchased;
+check.className='form-check-input me-2';
+
+check.addEventListener('change',()=>{
+
+item.purchased=check.checked;
+
+save(KEYS.groceries,items);
+renderAll();
+
+});
+
+left.appendChild(check);
+
+const label=document.createElement('span');
+
+label.textContent=
+item.name+' '+(item.quantity||'')+
+(item.cost?' — '+money(item.cost):'');
+
+if(item.purchased){
+label.style.textDecoration='line-through';
+}
+
+left.appendChild(label);
+row.appendChild(left);
+
+row.appendChild(button(
+'Delete',
+'btn btn-outline-danger btn-sm',
+()=>{
+save(KEYS.groceries,items.filter(x=>x.id!==item.id));
+renderAll();
+}
+));
+
+$('groceryResults').appendChild(row);
+
+});
+
+}
+
+$('groceryForm').addEventListener('submit',e=>{
+
+e.preventDefault();
+
+const items=load(KEYS.groceries);
+
+items.push({
+id:makeId(),
+name:$('groceryName').value.trim(),
+quantity:$('groceryQuantity').value.trim(),
+cost:$('groceryCost').value,
+purchased:false
+});
+
+save(KEYS.groceries,items);
+
+$('groceryForm').reset();
+
+renderAll();
+
+});
+
+$('clearPurchased').addEventListener('click',()=>{
+
+save(
+KEYS.groceries,
+load(KEYS.groceries).filter(x=>!x.purchased)
+);
+
+renderAll();
+
+});
+
+$('addGroceriesFromMeals').addEventListener('click',()=>{
+
+const date=$('filterDate').value;
+
+const meals=getMeals().filter(m=>!date||m.date===date);
+
+const items=load(KEYS.groceries);
+
+meals.forEach(m=>
+parseIngredients(
+[m.actualIngredients,m.additionalIngredients]
+.filter(Boolean).join('\n')
+).forEach(x=>
+items.push({
+id:makeId(),
+name:x.name,
+quantity:x.quantity+' '+x.unit,
+cost:'',
+purchased:false
+})
+)
+);
+
+save(KEYS.groceries,items);
+
+renderAll();
+
+alert('Actual ingredient entries added to your shopping list. Please review for duplicates.');
+
+});
+
+function renderFoodLogs(){
+
+const items=load(KEYS.food);
+
+$('foodLogResults').replaceChildren();
+
+if(!items.length){
+addText($('foodLogResults'),'div','empty-message','No food intake recorded.');
+}
+
+items.slice()
+.sort((a,b)=>
+(b.date||'').localeCompare(a.date||'')||
+(b.time||'').localeCompare(a.time||'')
+)
+.forEach(item=>{
+
+const row=document.createElement('div');
+
+row.className='d-flex justify-content-between border-bottom py-2 gap-2';
+
+addText(
+row,
+'div',
+'',
+'('+item.date+(item.time?' '+item.time:'')+') '+
+item.category+': '+item.name
+);
+
+row.appendChild(button(
+'Delete',
+'btn btn-outline-danger btn-sm',
+()=>{
+save(KEYS.food,items.filter(x=>x.id!==item.id));
+renderAll();
+}
+));
+
+$('foodLogResults').appendChild(row);
+
+});
+
+}
+
+$('foodLogForm').addEventListener('submit',e=>{
+
+e.preventDefault();
+
+const items=load(KEYS.food);
+
+items.push({
+id:makeId(),
+date:$('foodLogDate').value,
+time:$('foodLogTime').value,
+category:$('foodLogCategory').value,
+name:$('foodLogName').value.trim()
+});
+
+save(KEYS.food,items);
+
+$('foodLogName').value='';
+
+renderAll();
+
+});
+
+function renderFluids(){
+
+const items=load(KEYS.fluid);
+
+$('fluidResults').replaceChildren();
+
+const grouped={};
+
+items.forEach(x=>{
+grouped[x.date]=(grouped[x.date]||0)+Number(x.amount||0);
+});
+
+Object.keys(grouped).sort().reverse().forEach(date=>{
+
+const row=document.createElement('div');
+
+row.className='border-bottom py-2';
+
+addText(row,'strong','',date+' — '+grouped[date]+' mL');
+
+items.filter(x=>x.date===date).forEach(x=>{
+addText(row,'div','small-muted',x.amount+' mL');
+});
+
+$('fluidResults').appendChild(row);
+
+});
+
+if(!items.length){
+addText($('fluidResults'),'div','empty-message','No fluid intake recorded.');
+}
+
+}
+
+$('fluidForm').addEventListener('submit',e=>{
+
+e.preventDefault();
+
+const items=load(KEYS.fluid);
+
+items.push({
+id:makeId(),
+date:$('fluidDate').value,
+time:$('fluidTime').value,
+amount:Number($('fluidAmount').value)
+});
+
+save(KEYS.fluid,items);
+
+$('fluidAmount').value='';
+$('fluidTime').value=new Date().toTimeString().slice(0,5);
+
+renderAll();
+
+});
+
+function inRange(date,start,end){
+return(!start||date>=start)&&(!end||date<=end);
+}
+
+function generateReport(){
+
+const start=$('reportStart').value;
+const end=$('reportEnd').value;
+
+if(!dateRange(start,end))return;
+
+const meals=getMeals().filter(m=>inRange(m.date||'',start,end));
+const foods=load(KEYS.food).filter(x=>inRange(x.date||'',start,end));
+const fluids=load(KEYS.fluid).filter(x=>inRange(x.date||'',start,end));
+
+const root=$('doctorReport');
+
+root.replaceChildren();
+
+addText(root,'h4','text-success','Life With Hope — Meal Plan Report');
+
+addText(
+root,
+'p',
+'',
+'Patient: '+($('patientName').value||'Not specified')+
+' | Age: '+($('patientAge').value||'Not specified')
+);
+
+addText(
+root,
+'p',
+'',
+'Healthcare Provider: '+($('doctorName').value||'Not specified')
+);
+
+addText(
+root,
+'p',
+'',
+'Period: '+(start||'Beginning')+' to '+(end||'Present')
+);
+
+addText(root,'h5','mt-3','Meal Plans ('+meals.length+')');
+
+meals.forEach(m=>
+addText(
+root,
+'p',
+'',
+m.date+' '+(m.time||'')+
+' | '+(m.meal||m.category)+
+': '+m.name+
+' — '+(m.status||'Planned')+
+' — Actual ingredients: '+(m.actualIngredients||'Not recorded')
+)
+);
+
+addText(root,'h5','mt-3','Actual Food Intake ('+foods.length+')');
+
+foods.forEach(x=>
+addText(
+root,
+'p',
+'',
+x.date+' '+(x.time||'')+' | '+x.category+': '+x.name
+)
+);
+
+addText(root,'h5','mt-3','Fluid Intake');
+
+const totals={};
+
+fluids.forEach(x=>
+totals[x.date]=(totals[x.date]||0)+Number(x.amount||0)
+);
+
+Object.keys(totals).sort().forEach(d=>
+addText(root,'p','',d+': '+totals[d]+' mL')
+);
+
+if(!meals.length&&!foods.length&&!fluids.length){
+addText(root,'p','text-muted','No records found for the selected date range.');
+}
+
+addText(
+root,
+'p',
+'small-muted mt-4',
+'This report is a record of entries provided by the user. It is not a medical assessment or a prescribed diet plan.'
+);
+
+return root.innerHTML;
+
+}
+
+$('generateReport').addEventListener('click',generateReport);
+
+$('printReport').addEventListener('click',()=>{
+
+$('reportPrint').innerHTML=
+patientPrintHeader()+generateReport();
+
+printElement('reportPrint','reportSection');
+
+});
+
+function renderFavorites(){
+
+const root=$('favoriteResults');
+
+root.replaceChildren();
+
+const fav=getMeals().filter(m=>m.favorite);
+
+if(!fav.length){
+addText(root,'div','empty-message','No favorite meals yet.');
+}
+
+fav.forEach(m=>{
+
+const row=document.createElement('div');
+
+row.className='d-flex justify-content-between border-bottom py-2';
+
+addText(row,'div','','★ '+m.name);
+
+row.appendChild(button(
+'Use',
+'btn btn-outline-success btn-sm',
+()=>useTemplate(m)
+));
+
+root.appendChild(row);
+
+});
+
+}
+
+function getFormMeal(){
+
+const nutrition={};
+
+['calories','protein','carbs','fat','sodium','potassium','phosphorus','fiber']
+.forEach(k=>nutrition[k]=$(k).value);
+
+return{
+name:$('mealName').value.trim(),
+meal:$('mealCategory').value,
+category:$('mealCategory').value,
+time:$('mealTime').value,
+servingSize:$('servingSize').value,
+cost:$('mealCost').value,
+ingredients:$('mealIngredients').value,
+actualIngredients:$('actualIngredients').value,
+additionalIngredients:$('additionalIngredients').value,
+cookingNotes:$('cookingNotes').value,
+nutrition
+};
+
+}
+
+function renderTemplates(){
+
+const root=$('templateResults');
+const templates=load(KEYS.templates);
+
+root.replaceChildren();
+
+if(!templates.length){
+addText(root,'div','empty-message','No meal templates saved.');
+}
+
+templates.forEach(t=>{
+
+const row=document.createElement('div');
+
+row.className='d-flex justify-content-between border-bottom py-2';
+
+addText(row,'div','',t.name);
+
+const actions=document.createElement('div');
+
+actions.className='d-flex gap-2';
+
+actions.append(
+button('Use','btn btn-outline-success btn-sm',()=>useTemplate(t)),
+button(
+'Delete',
+'btn btn-outline-danger btn-sm',
+()=>{
+save(KEYS.templates,templates.filter(x=>x.id!==t.id));
+renderAll();
+}
+)
+);
+
+row.appendChild(actions);
+
+root.appendChild(row);
+
+});
+
+}
+
+$('saveTemplate').addEventListener('click',()=>{
+
+if(!$('mealName').value.trim()){
+alert('Enter a meal name first.');
+return;
+}
+
+const templates=load(KEYS.templates);
+
+templates.push({
+...getFormMeal(),
+id:makeId(),
+name:$('mealName').value.trim()
+});
+
+save(KEYS.templates,templates);
+
+renderAll();
+
+alert('Meal template saved.');
+
+});
+
+function renderSubstitutions(){
+
+const items=load(KEYS.substitutions);
+
+$('substitutionResults').replaceChildren();
+
+if(!items.length){
+addText($('substitutionResults'),'div','empty-message','No substitution notes saved.');
+}
+
+items.forEach(x=>{
+
+const row=document.createElement('div');
+
+row.className='border-bottom py-2';
+
+addText(row,'div','',x.original+' → '+x.alternative);
+
+row.appendChild(button(
+'Delete',
+'btn btn-outline-danger btn-sm',
+()=>{
+save(KEYS.substitutions,items.filter(i=>i.id!==x.id));
+renderAll();
+}
+));
+
+$('substitutionResults').appendChild(row);
+
+});
+
+}
+
+$('substitutionForm').addEventListener('submit',e=>{
+
+e.preventDefault();
+
+const a=load(KEYS.substitutions);
+
+a.push({
+id:makeId(),
+original:$('subOriginal').value.trim(),
+alternative:$('subAlternative').value.trim()
+});
+
+save(KEYS.substitutions,a);
+
+$('substitutionForm').reset();
+
+renderAll();
+
+});
+
+function renderReminders(){
+
+const items=load(KEYS.reminders);
+
+$('reminderResults').replaceChildren();
+
+if(!items.length){
+addText($('reminderResults'),'div','empty-message','No reminders set.');
+}
+
+items.forEach(x=>{
+
+const row=document.createElement('div');
+
+row.className='d-flex justify-content-between border-bottom py-2';
+
+addText(
+row,
+'div',
+'',
+x.time+' — '+x.category+': '+x.name
+);
+
+row.appendChild(button(
+'Delete',
+'btn btn-outline-danger btn-sm',
+()=>{
+save(KEYS.reminders,items.filter(i=>i.id!==x.id));
+renderAll();
+}
+));
+
+$('reminderResults').appendChild(row);
+
+});
+
+}
+
+$('reminderForm').addEventListener('submit',e=>{
+
+e.preventDefault();
+
+const a=load(KEYS.reminders);
+
+a.push({
+id:makeId(),
+name:$('reminderName').value.trim(),
+time:$('reminderTime').value,
+category:$('reminderCategory').value,
+notifiedDate:''
+});
+
+save(KEYS.reminders,a);
+
+$('reminderForm').reset();
+
+renderAll();
+
+});
+
+function checkReminders(){
+
+const items=load(KEYS.reminders);
+
+const now=new Date();
+
+const time=
+String(now.getHours()).padStart(2,'0')+':'+
+String(now.getMinutes()).padStart(2,'0');
+
+let changed=false;
+
+items.forEach(x=>{
+
+if(x.time===time&&x.notifiedDate!==today()){
+
+alert('Meal Reminder: '+x.category+' — '+x.name);
+
+x.notifiedDate=today();
+
+changed=true;
+
+}
+
+});
+
+if(changed)save(KEYS.reminders,items);
+
+}
+
+function renderBudget(){
+
+const total=getMeals().reduce((s,m)=>s+Number(m.cost||0),0);
+
+$('totalMealCost').value=money(total);
+
+const budget=Number($('weeklyBudget').value||0);
+
+$('budgetMessage').textContent=budget>0
+?(
+total>budget
+?'Your planned meal costs are over the entered budget by '+money(total-budget)
+:'Remaining budget: '+money(budget-total)
+)
+:'Enter a weekly budget to compare your planned meal costs.';
+
+}
+
+$('weeklyBudget').addEventListener('input',()=>{
+
+localStorage.setItem(
+'lifeWithHopeWeeklyBudget',
+$('weeklyBudget').value
+);
+
+renderBudget();
+
+});
+
+function renderHistory(){
+
+const root=$('historyResults');
+
+root.replaceChildren();
+
+const records=[];
+
+getMeals().forEach(m=>
+records.push({
+date:m.date||'',
+time:m.time||'',
+category:'Other',
+description:'Planned Meal — '+
+(m.meal||m.category||'Meal')+': '+
+m.name+' ('+(m.status||'Planned')+')'
+})
+);
+
+load(KEYS.food).forEach(f=>
+records.push({
+date:f.date||'',
+time:f.time||'',
+category:'Other',
+description:'Food Log — '+f.name+
+' ('+(f.category||'Food')+')'
+})
+);
+
+load(KEYS.fluid).forEach(w=>
+records.push({
+date:w.date||'',
+time:w.time||'',
+category:'Other',
+description:'Water & Fluid Log — '+
+Number(w.amount||0)+' mL'
+})
+);
+
+records.sort((a,b)=>
+(b.date||'').localeCompare(a.date||'')||
+(b.time||'').localeCompare(a.time||'')
+);
+
+if(!records.length){
+addText(root,'div','empty-message','No meal history available.');
+}
+
+records.forEach(r=>
+addText(
+root,
+'div',
+'border-bottom py-2',
+(r.date||'No date')+
+(r.time?' | '+r.time:'')+
+' — '+r.category+': '+r.description
+)
+);
+
+}
+
+function updateDashboard(){
+
+$('statMeals').textContent=
+getMeals().filter(m=>
+(m.status||'Planned').toLowerCase()!=='completed'
+).length;
+
+$('statFood').textContent=load(KEYS.food).length;
+
+$('statGroceries').textContent=
+load(KEYS.groceries).filter(x=>!x.purchased).length;
+
+$('statBudget').textContent=
+money(getMeals().reduce((s,m)=>s+Number(m.cost||0),0));
+
+}
+
+function renderAll(){
+
+renderMeals();
+renderWeekly();
+renderNutrition();
+renderInventory();
+renderGroceries();
+renderFoodLogs();
+renderFluids();
+renderFavorites();
+renderTemplates();
+renderSubstitutions();
+renderReminders();
+renderBudget();
+renderHistory();
+updateDashboard();
+
+}
+
+// CROSS-PAGE REFRESH LISTENER
+function refreshPlannerData(){
+renderAll();
+}
+
+window.addEventListener('storage',e=>{
+
+const sharedKeys=[
+STORAGE_KEY,
+RECIPE_KEY,
+...Object.values(KEYS)
+];
+
+if(!e.key||sharedKeys.includes(e.key)){
+refreshPlannerData();
+}
+
+});
+
+window.addEventListener('focus',refreshPlannerData);
+
+document.addEventListener('visibilitychange',()=>{
+if(!document.hidden)refreshPlannerData();
+});
+
+// INITIAL DEFAULT VALUES
+$('mealDate').value=today();
+$('filterDate').value=today();
+
+$('weekStart').value=today();
+$('weekEnd').value=today();
+
+$('nutritionStart').value=today();
+$('nutritionEnd').value=today();
+
+$('foodLogDate').value=today();
+$('foodLogTime').value=new Date().toTimeString().slice(0,5);
+
+$('fluidDate').value=today();
+$('fluidTime').value=new Date().toTimeString().slice(0,5);
+
+$('reportStart').value=today();
+$('reportEnd').value=today();
+
+$('weeklyBudget').value=
+localStorage.getItem('lifeWithHopeWeeklyBudget')||'';
+
+renderAll();
+
+setInterval(checkReminders,30000);
+
+});
+</script>
+
+<!-- SUPABASE AUTHENTICATION / NAVIGATION -->
+<script type="module">
+
+import { supabase } from '../assets/js/supabase-client.js';
+
+const registerNavItem=document.getElementById('registerNavItem');
+const loginNavItem=document.getElementById('loginNavItem');
+const accountNavItem=document.getElementById('accountNavItem');
+const logoutButton=document.getElementById('logoutButton');
+
+function updateNavigation(user){
+
+const isLoggedIn=Boolean(user);
+
+if(registerNavItem){
+registerNavItem.hidden=isLoggedIn;
+}
+
+if(loginNavItem){
+loginNavItem.hidden=isLoggedIn;
+}
+
+if(accountNavItem){
+accountNavItem.hidden=!isLoggedIn;
+}
+
+}
+
+async function initializeNavigation(){
+
+const {data,error}=await supabase.auth.getSession();
+
+if(error){
+
+console.error('Session error:',error);
+
+updateNavigation(null);
+
+return;
+
+}
+
+updateNavigation(data.session?.user??null);
+
+}
+
+if(logoutButton){
+
+logoutButton.addEventListener('click',async()=>{
+
+logoutButton.disabled=true;
+logoutButton.textContent='Logging out...';
+
+const {error}=await supabase.auth.signOut();
+
+if(error){
+
+console.error('Logout error:',error);
+
+alert('Unable to log out. Please try again.');
+
+logoutButton.disabled=false;
+logoutButton.textContent='Log out';
+
+return;
+
+}
+
+updateNavigation(null);
+
+window.location.href='../index.html';
+
+});
+
+}
+
+supabase.auth.onAuthStateChange((event,session)=>{
+updateNavigation(session?.user??null);
+});
+
+initializeNavigation();
+
+</script>
+
+</body>
+</html>

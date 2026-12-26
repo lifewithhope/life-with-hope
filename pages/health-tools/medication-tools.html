@@ -1,0 +1,2537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medication Tools | Life With Hope</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+
+    <style>
+        :root {
+            --primary: #168b83;
+            --primary-dark: #106d67;
+            --primary-light: #e8f6f4;
+            --text-dark: #263b3a;
+            --text-muted: #6c7c7b;
+            --border: #dce9e7;
+            --warning-light: #fff7e6;
+            --danger-light: #fff0ef;
+        }
+
+        body {
+            background: #f8fbfa;
+            color: var(--text-dark);
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            color: var(--primary) !important;
+            font-weight: 700;
+        }
+
+        .navbar .nav-link {
+            color: #425553;
+            font-weight: 500;
+            padding: 10px 12px !important;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: var(--primary) !important;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #e8f7f4, #f5fbfa);
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            color: var(--primary-dark);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .hero-section p {
+            max-width: 850px;
+            margin: auto;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .hero-icon {
+            font-size: 45px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .page-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 45px 18px;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .section-heading p {
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        .search-wrapper {
+            max-width: 750px;
+            margin: 0 auto 35px;
+        }
+
+        .search-wrapper .form-control {
+            padding: 13px 15px;
+            border-radius: 10px;
+        }
+
+        .tool-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            height: 100%;
+            transition: 0.2s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+
+        .tool-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 23px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .tool-card h5 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tool-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            min-height: 42px;
+        }
+
+        .tool-card a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .tool-section {
+            margin-top: 50px;
+            scroll-margin-top: 100px;
+        }
+
+        .content-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+            scroll-margin-top: 100px;
+        }
+
+        .content-card h4 {
+            color: var(--primary-dark);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .content-card .description {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-control,
+        .form-select {
+            border-color: #d7e3e1;
+            padding: 10px 12px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(22,139,131,0.12);
+        }
+
+        .btn-primary-custom {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        .btn-outline-custom {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: white;
+            padding: 9px 18px;
+            border-radius: 8px;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .btn-danger-soft {
+            background: var(--danger-light);
+            color: #b42318;
+            border: 1px solid #f4c7c3;
+            padding: 7px 12px;
+            border-radius: 7px;
+        }
+
+        .btn-danger-soft:hover {
+            background: #ffe1df;
+            color: #9f1c13;
+        }
+
+        .info-box {
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            background: #edf7ff;
+            border-left: 4px solid #438bc7;
+        }
+
+        .warning-box {
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            background: var(--warning-light);
+            border-left: 4px solid #d99a20;
+        }
+
+        .danger-box {
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            background: var(--danger-light);
+            border-left: 4px solid #dc3545;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 12px;
+            height: 100%;
+        }
+
+        .stat-card h3 {
+            color: var(--primary-dark);
+            font-weight: 800;
+        }
+
+        .stat-card p {
+            color: var(--text-muted);
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        .table-wrapper {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .table {
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        .table thead th {
+            background: var(--primary);
+            color: white;
+            padding: 13px;
+            white-space: nowrap;
+        }
+
+        .table td {
+            padding: 12px;
+            vertical-align: middle;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-active {
+            background: #e5f6ed;
+            color: #167344;
+        }
+
+        .status-taken {
+            background: #e5f6ed;
+            color: #167344;
+        }
+
+        .status-pending {
+            background: #fff4d6;
+            color: #8a5b00;
+        }
+
+        .status-missed {
+            background: #ffe6e4;
+            color: #b42318;
+        }
+
+        .status-expired {
+            background: #ffe6e4;
+            color: #b42318;
+        }
+
+        .status-warning {
+            background: #fff4d6;
+            color: #8a5b00;
+        }
+
+        .small-note {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .checklist-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-item input {
+            margin-top: 4px;
+        }
+
+        .disclaimer {
+            background: #fff7e6;
+            border: 1px solid #f0d9a8;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 45px;
+        }
+
+        .disclaimer h5 {
+            color: #93640e;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 25px;
+        }
+
+        footer {
+            background: #eaf4f2;
+            padding: 25px 15px;
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 45px 18px;
+            }
+
+            .hero-section h1 {
+                font-size: 30px;
+            }
+
+            .content-card {
+                padding: 18px;
+            }
+
+            .page-container {
+                padding: 30px 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-xl navbar-light bg-white shadow-sm sticky-top">
+    <div class="container-fluid px-lg-4">
+
+        <a class="navbar-brand" href="../../index.html">
+            <i class="bi bi-heart-pulse-fill me-2"></i>
+            Life With Hope
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../learn.html">Learn</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../food-guide.html">Food Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../recipes.html">Recipes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../portion-guide.html">Portion Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../meal-planner.html">Meal Planner</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="../tools.html">Health Tools</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../caregiver-center.html">Caregiver Center</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../hope-support.html">Hope &amp; Support</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../my-account.html">My Account</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero-section">
+
+    <div class="hero-icon">
+        <i class="bi bi-capsule-pill"></i>
+    </div>
+
+    <h1>Medication Tools</h1>
+
+    <p>
+        Organize medication information, monitor medicine schedules,
+        track adherence, manage available supplies, and learn about
+        medication safety, especially for individuals living with
+        Chronic Kidney Disease.
+    </p>
+
+</section>
+
+
+<main class="page-container">
+
+    <!-- SEARCH -->
+    <div class="search-wrapper">
+
+        <div class="input-group">
+            <span class="input-group-text bg-white">
+                <i class="bi bi-search"></i>
+            </span>
+
+            <input type="text"
+                   id="toolSearch"
+                   class="form-control"
+                   placeholder="Search medication tools...">
+
+            <button class="btn btn-outline-secondary"
+                    id="clearSearch"
+                    type="button">
+                Clear
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD SUMMARY -->
+    <section class="mb-5">
+
+        <div class="section-heading">
+            <h2>Medication Dashboard</h2>
+            <p>A quick overview of your personal medication records.</p>
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="tool-icon">
+                        <i class="bi bi-capsule"></i>
+                    </div>
+                    <h3 id="totalMedicines">0</h3>
+                    <p>Registered Medicines</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="tool-icon">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    <h3 id="totalSchedules">0</h3>
+                    <p>Medication Schedules</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="tool-icon">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <h3 id="totalTaken">0</h3>
+                    <p>Marked as Taken Today</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="tool-icon">
+                        <i class="bi bi-exclamation-circle"></i>
+                    </div>
+                    <h3 id="totalLowStock">0</h3>
+                    <p>Low Medicine Supplies</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TOOL CATEGORIES -->
+    <section class="mb-5">
+
+        <div class="section-heading">
+            <h2>Medication Tool Categories</h2>
+            <p>Choose a tool to manage and understand your medication records.</p>
+        </div>
+
+        <div class="row g-3" id="categoryContainer">
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="medication schedule planner daily medicine timetable">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-calendar-week"></i></div>
+                    <h5>Medication Schedule Planner</h5>
+                    <p>Organize prescribed medicine schedules and administration times.</p>
+                    <a href="#schedule-planner">Open Tool <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="medicine list personal medication record">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-journal-medical"></i></div>
+                    <h5>Medication List</h5>
+                    <p>Maintain a personal record of medicines and prescriptions.</p>
+                    <a href="#medication-list">Open Tool <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="reminder medication dose time">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-alarm"></i></div>
+                    <h5>Medication Reminder Tracker</h5>
+                    <p>View scheduled medicine times and record medication status.</p>
+                    <a href="#reminder-tracker">Open Tool <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="adherence compliance medication taken missed">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-clipboard2-check"></i></div>
+                    <h5>Adherence Tracker</h5>
+                    <p>Monitor recorded medication-taking activity.</p>
+                    <a href="#adherence-tracker">Open Tool <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="pill stock quantity inventory supply medicine">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-box-seam"></i></div>
+                    <h5>Pill Quantity Tracker</h5>
+                    <p>Track remaining medicine supplies and low-stock items.</p>
+                    <a href="#pill-tracker">Open Tool <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="expiration expiry medicine date">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-calendar-x"></i></div>
+                    <h5>Expiration Tracker</h5>
+                    <p>Record medicine expiration dates and identify expired items.</p>
+                    <a href="#expiration-tracker">Open Tool <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="medicine information guide medication">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-info-circle"></i></div>
+                    <h5>Medication Information Guide</h5>
+                    <p>Understand basic medicine information and important precautions.</p>
+                    <a href="#medicine-guide">Open Guide <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="medication administration record mar">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-clipboard2-pulse"></i></div>
+                    <h5>Medication Administration Record</h5>
+                    <p>Keep a record of medicine administration events.</p>
+                    <a href="#administration-record">Open Tool <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="medication review checklist pharmacist doctor">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-list-check"></i></div>
+                    <h5>Medication Review Checklist</h5>
+                    <p>Prepare questions and information for medication reviews.</p>
+                    <a href="#medication-review">Open Checklist <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="ckd kidney medicine safety renal">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-shield-check"></i></div>
+                    <h5>CKD Medication Safety</h5>
+                    <p>Learn important medicine safety considerations for CKD.</p>
+                    <a href="#ckd-safety">Read Guide <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 1. MEDICATION SCHEDULE PLANNER -->
+    <section class="tool-section searchable-item"
+             id="schedule-planner"
+             data-search="medication schedule planner daily timetable medicine time">
+
+        <div class="section-heading">
+            <h2>1. Medication Schedule Planner</h2>
+            <p>Organize medicines according to the instructions on the prescription.</p>
+        </div>
+
+        <div class="content-card">
+
+            <h4>Add Medication Schedule</h4>
+
+            <p class="description">
+                Enter the medication name, prescribed instructions, and schedule.
+                This planner does not determine or recommend a dose.
+            </p>
+
+            <form id="scheduleForm">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Medicine Name</label>
+                        <input type="text" id="scheduleMedicine"
+                               class="form-control" required
+                               placeholder="e.g. Medicine name">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Prescribed Instructions</label>
+                        <input type="text" id="scheduleDose"
+                               class="form-control" required
+                               placeholder="Copy instructions from prescription">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Schedule Time</label>
+                        <input type="time" id="scheduleTime"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Frequency</label>
+                        <select id="scheduleFrequency" class="form-select">
+                            <option value="Once daily">Once daily</option>
+                            <option value="Twice daily">Twice daily</option>
+                            <option value="Three times daily">Three times daily</option>
+                            <option value="Four times daily">Four times daily</option>
+                            <option value="As prescribed">As prescribed</option>
+                            <option value="Specific days">Specific days</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Start Date</label>
+                        <input type="date" id="scheduleStart"
+                               class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">End Date (Optional)</label>
+                        <input type="date" id="scheduleEnd"
+                               class="form-control">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Additional Notes</label>
+                        <textarea id="scheduleNotes"
+                                  class="form-control"
+                                  rows="2"
+                                  placeholder="Notes from doctor or pharmacist"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn-primary-custom">
+                        <i class="bi bi-plus-circle me-1"></i> Add Schedule
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="content-card">
+
+            <h4>Medication Schedule List</h4>
+
+            <div class="table-wrapper table-responsive mt-3">
+
+                <table class="table table-striped" id="scheduleTable">
+
+                    <thead>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Instructions</th>
+                            <th>Time</th>
+                            <th>Frequency</th>
+                            <th>Notes</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="scheduleTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <div id="scheduleEmpty" class="empty-state">
+                No medication schedules have been added.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 2. MEDICATION LIST -->
+    <section class="tool-section searchable-item"
+             id="medication-list"
+             data-search="medicine list medication record prescription inventory">
+
+        <div class="section-heading">
+            <h2>2. Personal Medication List</h2>
+            <p>Maintain a list of current medicines, supplements, and prescriptions.</p>
+        </div>
+
+        <div class="content-card">
+
+            <h4>Add Medicine to Personal Record</h4>
+
+            <form id="medicineForm">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Medicine Name</label>
+                        <input type="text" id="medicineName"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Brand Name (Optional)</label>
+                        <input type="text" id="medicineBrand"
+                               class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Medicine Type</label>
+                        <select id="medicineType" class="form-select">
+                            <option>Prescription Medicine</option>
+                            <option>Over-the-Counter Medicine</option>
+                            <option>Vitamin / Supplement</option>
+                            <option>Herbal Product</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Dosage Instructions</label>
+                        <input type="text" id="medicineDosage"
+                               class="form-control"
+                               placeholder="As written on prescription">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Prescribing Doctor</label>
+                        <input type="text" id="medicineDoctor"
+                               class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Status</label>
+                        <select id="medicineStatus" class="form-select">
+                            <option value="Active">Active</option>
+                            <option value="Discontinued">Discontinued</option>
+                            <option value="Temporarily stopped by clinician">Temporarily stopped by clinician</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Additional Information</label>
+                        <textarea id="medicineNotes"
+                                  class="form-control"
+                                  rows="2"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn-primary-custom">
+                        <i class="bi bi-plus-circle me-1"></i> Save Medicine
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <h4>My Medicines</h4>
+
+            <div class="table-wrapper table-responsive mt-3">
+
+                <table class="table table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Brand</th>
+                            <th>Type</th>
+                            <th>Instructions</th>
+                            <th>Doctor</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="medicineTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <div id="medicineEmpty" class="empty-state">
+                No medicines have been registered.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 3. REMINDER TRACKER -->
+    <section class="tool-section searchable-item"
+             id="reminder-tracker"
+             data-search="medication reminder tracker medicine taken schedule">
+
+        <div class="section-heading">
+            <h2>3. Medication Reminder Tracker</h2>
+            <p>View your saved schedules and manually record the medication status.</p>
+        </div>
+
+        <div class="content-card">
+
+            <div class="info-box">
+                <strong><i class="bi bi-info-circle me-2"></i>Reminder information</strong>
+                <p class="mb-0">
+                    This page is a manual tracker. It does not automatically
+                    send notifications or guarantee reminders when the browser
+                    is closed.
+                </p>
+            </div>
+
+            <h4>Today's Medication Schedule</h4>
+
+            <div class="table-wrapper table-responsive mt-3">
+
+                <table class="table table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Medicine</th>
+                            <th>Instructions</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="todayScheduleBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <div id="todayScheduleEmpty" class="empty-state">
+                No medication schedules available for today.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 4. ADHERENCE TRACKER -->
+    <section class="tool-section searchable-item"
+             id="adherence-tracker"
+             data-search="medication adherence compliance missed doses taken tracker">
+
+        <div class="section-heading">
+            <h2>4. Medication Adherence Tracker</h2>
+            <p>Review medication-taking records for today.</p>
+        </div>
+
+        <div class="content-card">
+
+            <h4>Daily Medication Activity</h4>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <h3 id="adherenceTaken">0</h3>
+                        <p>Recorded as Taken</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <h3 id="adherenceMissed">0</h3>
+                        <p>Recorded as Missed</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <h3 id="adherencePending">0</h3>
+                        <p>Pending Records</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="info-box">
+                <strong>Important:</strong>
+                A missed or delayed dose should not automatically be doubled.
+                Follow the medicine-specific instructions or contact your
+                pharmacist or prescriber for advice.
+            </div>
+
+            <p class="small-note">
+                This tracker counts only schedule entries recorded in this browser.
+                It does not verify actual medication ingestion.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- 5. PILL TRACKER -->
+    <section class="tool-section searchable-item"
+             id="pill-tracker"
+             data-search="pill quantity inventory stock remaining medicine supplies">
+
+        <div class="section-heading">
+            <h2>5. Pill Quantity Tracker</h2>
+            <p>Track remaining medicine supplies and identify items that may need replenishment.</p>
+        </div>
+
+        <div class="content-card">
+
+            <h4>Add Medicine Supply</h4>
+
+            <form id="stockForm">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Medicine Name</label>
+                        <input type="text" id="stockMedicine"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Current Quantity</label>
+                        <input type="number" id="stockQuantity"
+                               class="form-control" min="0" step="1" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Low Stock Alert Level</label>
+                        <input type="number" id="stockMinimum"
+                               class="form-control" min="0" step="1" value="5">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Unit</label>
+                        <select id="stockUnit" class="form-select">
+                            <option>Tablets</option>
+                            <option>Capsules</option>
+                            <option>Pieces</option>
+                            <option>Bottles</option>
+                            <option>Boxes</option>
+                            <option>mL</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn-primary-custom">
+                        <i class="bi bi-plus-circle me-1"></i> Add Supply
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <h4>Medicine Inventory</h4>
+
+            <div class="table-wrapper table-responsive mt-3">
+
+                <table class="table table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Quantity</th>
+                            <th>Alert Level</th>
+                            <th>Status</th>
+                            <th>Update Quantity</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="stockTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <div id="stockEmpty" class="empty-state">
+                No medicine supplies have been added.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 6. EXPIRATION TRACKER -->
+    <section class="tool-section searchable-item"
+             id="expiration-tracker"
+             data-search="medicine expiration expiry date tracker">
+
+        <div class="section-heading">
+            <h2>6. Medication Expiration Tracker</h2>
+            <p>Monitor expiration dates of medicines and healthcare products.</p>
+        </div>
+
+        <div class="content-card">
+
+            <h4>Add Expiration Record</h4>
+
+            <form id="expiryForm">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Medicine Name</label>
+                        <input type="text" id="expiryMedicine"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Expiration Date</label>
+                        <input type="date" id="expiryDate"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Batch / Lot Number (Optional)</label>
+                        <input type="text" id="expiryBatch"
+                               class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Storage Notes</label>
+                        <input type="text" id="expiryStorage"
+                               class="form-control"
+                               placeholder="Follow package instructions">
+                    </div>
+
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn-primary-custom">
+                        <i class="bi bi-plus-circle me-1"></i> Add Expiration Record
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <h4>Expiration Records</h4>
+
+            <div class="table-wrapper table-responsive mt-3">
+
+                <table class="table table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Expiration Date</th>
+                            <th>Batch Number</th>
+                            <th>Storage Notes</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="expiryTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <div id="expiryEmpty" class="empty-state">
+                No expiration records have been added.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 7. MEDICINE INFORMATION GUIDE -->
+    <section class="tool-section searchable-item"
+             id="medicine-guide"
+             data-search="medicine information guide drug medication purpose precautions">
+
+        <div class="section-heading">
+            <h2>7. Medication Information Guide</h2>
+            <p>Learn the basic information you should understand about medicines.</p>
+        </div>
+
+        <div class="content-card">
+
+            <h4>What Information Should You Know?</h4>
+
+            <div class="table-wrapper table-responsive mt-3">
+
+                <table class="table table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>Information</th>
+                            <th>What It Means</th>
+                            <th>Why It Matters</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Generic Name</td>
+                            <td>The official active ingredient name.</td>
+                            <td>Helps identify the actual medicine.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Brand Name</td>
+                            <td>The manufacturer's product name.</td>
+                            <td>Different brands may contain the same active ingredient.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Strength</td>
+                            <td>The amount of active ingredient per tablet, capsule, or unit.</td>
+                            <td>Prevents confusion between different product strengths.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Dosage Instructions</td>
+                            <td>The prescribed amount and schedule.</td>
+                            <td>Provides instructions from the prescriber.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Route</td>
+                            <td>How the medicine is administered.</td>
+                            <td>Examples include oral, topical, and injection routes.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Indication</td>
+                            <td>The condition or purpose for which a medicine is prescribed.</td>
+                            <td>Helps patients understand why they take it.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Contraindications</td>
+                            <td>Situations in which a medicine should not be used.</td>
+                            <td>Helps identify important safety restrictions.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Interactions</td>
+                            <td>Possible effects when medicines or substances are used together.</td>
+                            <td>Some combinations require professional review.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Side Effects</td>
+                            <td>Unwanted effects that may occur during treatment.</td>
+                            <td>Helps patients recognize when to seek advice.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Storage</td>
+                            <td>Recommended storage conditions.</td>
+                            <td>Improper storage may affect medicine quality.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <h4>Common Medication Routes</h4>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <div class="stat-card">
+                        <h5>Oral</h5>
+                        <p>Medicine taken by mouth, such as tablets, capsules, and liquids.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="stat-card">
+                        <h5>Topical</h5>
+                        <p>Medicine applied to the skin or a specific body surface.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="stat-card">
+                        <h5>Subcutaneous</h5>
+                        <p>Medicine administered into the tissue beneath the skin.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="stat-card">
+                        <h5>Intravenous</h5>
+                        <p>Medicine administered directly into a vein by trained personnel.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="stat-card">
+                        <h5>Inhalation</h5>
+                        <p>Medicine delivered through the respiratory tract.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="stat-card">
+                        <h5>Ophthalmic / Otic</h5>
+                        <p>Medicine intended for the eyes or ears.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 8. ADMINISTRATION RECORD -->
+    <section class="tool-section searchable-item"
+             id="administration-record"
+             data-search="medication administration record mar medicine administration log">
+
+        <div class="section-heading">
+            <h2>8. Medication Administration Record</h2>
+            <p>Record medication administration events for personal or caregiver reference.</p>
+        </div>
+
+        <div class="content-card">
+
+            <h4>Add Administration Record</h4>
+
+            <form id="administrationForm">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Medicine Name</label>
+                        <input type="text" id="adminMedicine"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Administration Date</label>
+                        <input type="date" id="adminDate"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Administration Time</label>
+                        <input type="time" id="adminTime"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Record Status</label>
+                        <select id="adminStatus" class="form-select">
+                            <option value="Taken">Taken / Administered</option>
+                            <option value="Missed">Missed</option>
+                            <option value="Refused">Refused</option>
+                            <option value="Held by clinician">Held by clinician</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Notes</label>
+                        <textarea id="adminNotes"
+                                  class="form-control"
+                                  rows="2"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn-primary-custom">
+                        Save Record
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <h4>Administration History</h4>
+
+            <div class="table-wrapper table-responsive mt-3">
+
+                <table class="table table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Medicine</th>
+                            <th>Status</th>
+                            <th>Notes</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <div id="adminEmpty" class="empty-state">
+                No administration records available.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 9. MEDICATION REVIEW -->
+    <section class="tool-section searchable-item"
+             id="medication-review"
+             data-search="medication review checklist pharmacist doctor prescription">
+
+        <div class="section-heading">
+            <h2>9. Medication Review Checklist</h2>
+            <p>Prepare for a medication review with your doctor or pharmacist.</p>
+        </div>
+
+        <div class="content-card">
+
+            <h4>Before Your Appointment</h4>
+
+            <p class="description">
+                Check the items you have completed before your consultation.
+            </p>
+
+            <div id="reviewChecklist">
+
+                <div class="checklist-item">
+                    <input type="checkbox" class="review-check">
+                    <label>Prepare an updated list of all prescription medicines.</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" class="review-check">
+                    <label>Include over-the-counter medicines.</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" class="review-check">
+                    <label>Include vitamins, supplements, and herbal products.</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" class="review-check">
+                    <label>Bring recent laboratory results when available.</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" class="review-check">
+                    <label>Record any side effects or unusual symptoms.</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" class="review-check">
+                    <label>Identify medicines that have been stopped or changed by a clinician.</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" class="review-check">
+                    <label>Ask whether any medicines require kidney-function-based review.</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" class="review-check">
+                    <label>Ask about possible medicine interactions.</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" class="review-check">
+                    <label>Ask what to do if a dose is missed or delayed.</label>
+                </div>
+
+                <div class="checklist-item">
+                    <input type="checkbox" class="review-check">
+                    <label>Ask how and where each medicine should be stored.</label>
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+                <strong>Checklist Progress: </strong>
+                <span id="reviewProgress">0%</span>
+
+                <div class="progress mt-2">
+                    <div class="progress-bar"
+                         id="reviewProgressBar"
+                         style="width:0%; background:#168b83;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <button class="btn-outline-custom" onclick="resetReviewChecklist()">
+                    Reset Checklist
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 10. CKD MEDICATION SAFETY -->
+    <section class="tool-section searchable-item"
+             id="ckd-safety"
+             data-search="ckd kidney medication safety renal drugs nsaid contrast herbal supplements">
+
+        <div class="section-heading">
+            <h2>10. CKD Medication Safety Guide</h2>
+            <p>Important medication considerations for people living with Chronic Kidney Disease.</p>
+        </div>
+
+        <div class="content-card">
+
+            <h4>Why Medication Safety Matters in CKD</h4>
+
+            <p>
+                The kidneys help remove many medicines and their metabolites
+                from the body. When kidney function decreases, certain medicines
+                may remain in the body longer or require closer monitoring.
+            </p>
+
+            <div class="info-box">
+                <strong><i class="bi bi-info-circle me-2"></i>Important:</strong>
+                Not every medicine needs a dose adjustment in CKD.
+                The appropriate decision depends on the specific drug,
+                kidney function, indication, laboratory findings, and
+                the patient's overall condition.
+            </div>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <h4>Medication Groups That May Need Special Attention</h4>
+
+            <div class="table-wrapper table-responsive">
+
+                <table class="table table-striped">
+
+                    <thead>
+                        <tr>
+                            <th>Medication Group</th>
+                            <th>Examples</th>
+                            <th>Important Consideration</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>NSAIDs</td>
+                            <td>Ibuprofen, naproxen, diclofenac</td>
+                            <td>Can reduce kidney blood flow and may worsen kidney function in susceptible patients.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Some Antibiotics</td>
+                            <td>Amoxicillin, ciprofloxacin, vancomycin</td>
+                            <td>Some require kidney-function-based dose or interval review.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Diabetes Medicines</td>
+                            <td>Insulin, metformin, selected other agents</td>
+                            <td>Kidney function can affect medicine selection, exposure, and hypoglycemia risk.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Blood Pressure Medicines</td>
+                            <td>ACE inhibitors, ARBs, diuretics</td>
+                            <td>May require monitoring of blood pressure, potassium, and kidney function.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Anticoagulants</td>
+                            <td>Selected direct oral anticoagulants</td>
+                            <td>Some have kidney-function-dependent use or dosing considerations.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Mineral Supplements</td>
+                            <td>Potassium, magnesium, phosphorus products</td>
+                            <td>Excess amounts can be harmful depending on laboratory results and kidney function.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Herbal Products</td>
+                            <td>Various herbal preparations</td>
+                            <td>Ingredients, purity, interactions, and kidney effects may be uncertain.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Contrast Agents</td>
+                            <td>Some contrast materials used in imaging</td>
+                            <td>Kidney risk and precautions should be assessed by the treating team.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <div class="content-card">
+
+            <h4>Important CKD Medication Safety Reminders</h4>
+
+            <div class="checklist-item">
+                <i class="bi bi-check-circle-fill text-success"></i>
+                <div>Tell your doctor and pharmacist that you have CKD and provide your latest kidney-function results.</div>
+            </div>
+
+            <div class="checklist-item">
+                <i class="bi bi-check-circle-fill text-success"></i>
+                <div>Ask before taking new prescription medicines, OTC medicines, vitamins, or supplements.</div>
+            </div>
+
+            <div class="checklist-item">
+                <i class="bi bi-check-circle-fill text-success"></i>
+                <div>Do not independently stop blood pressure, diabetes, or other maintenance medicines.</div>
+            </div>
+
+            <div class="checklist-item">
+                <i class="bi bi-check-circle-fill text-success"></i>
+                <div>Ask whether a medicine requires dose adjustment based on kidney function.</div>
+            </div>
+
+            <div class="checklist-item">
+                <i class="bi bi-check-circle-fill text-success"></i>
+                <div>Keep an updated list of medicines, including the exact strength and prescribed instructions.</div>
+            </div>
+
+            <div class="checklist-item">
+                <i class="bi bi-check-circle-fill text-success"></i>
+                <div>Report unusual bleeding, severe allergic reactions, fainting, or other serious symptoms promptly.</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DISCLAIMER -->
+    <section class="disclaimer">
+
+        <h5>
+            <i class="bi bi-shield-exclamation me-2"></i>
+            Medical Disclaimer
+        </h5>
+
+        <p class="mb-0">
+            This medication tools page is intended for educational,
+            organizational, and record-keeping purposes only.
+            It does not provide prescriptions, diagnose medical conditions,
+            calculate individualized medication doses, or replace advice
+            from a doctor or pharmacist. Never start, stop, increase,
+            decrease, or change a medicine based solely on this website.
+            Always follow the instructions of your qualified healthcare
+            professional.
+        </p>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <p class="mb-1">
+        <strong>Life With Hope</strong>
+    </p>
+
+    <p class="mb-1">
+        Supporting individuals and families living with Chronic Kidney Disease.
+    </p>
+
+    <small>
+        &copy; <span id="currentYear"></span> Life With Hope. All rights reserved.
+    </small>
+
+</footer>
+
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+
+    // ==========================================
+    // STORAGE
+    // ==========================================
+
+    const STORAGE_KEYS = {
+        schedules: "lwh_medication_schedules",
+        medicines: "lwh_medication_list",
+        statuses: "lwh_medication_statuses",
+        stocks: "lwh_medication_stocks",
+        expiries: "lwh_medication_expiries",
+        administration: "lwh_medication_administration"
+    };
+
+
+    function loadData(key) {
+        try {
+            return JSON.parse(localStorage.getItem(key)) || [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+
+    function saveData(key, data) {
+        localStorage.setItem(key, JSON.stringify(data));
+    }
+
+
+    let schedules = loadData(STORAGE_KEYS.schedules);
+    let medicines = loadData(STORAGE_KEYS.medicines);
+    let statuses = loadData(STORAGE_KEYS.statuses);
+    let stocks = loadData(STORAGE_KEYS.stocks);
+    let expiries = loadData(STORAGE_KEYS.expiries);
+    let administration = loadData(STORAGE_KEYS.administration);
+
+
+    // ==========================================
+    // GENERAL HELPERS
+    // ==========================================
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+
+    function getToday() {
+        const date = new Date();
+
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+
+    function getStatusKey(scheduleId) {
+        return `${getToday()}_${scheduleId}`;
+    }
+
+
+    function getMedicationStatus(scheduleId) {
+        return statuses[getStatusKey(scheduleId)] || "Pending";
+    }
+
+
+    function statusBadge(status) {
+
+        const classes = {
+            "Taken": "status-taken",
+            "Missed": "status-missed",
+            "Pending": "status-pending",
+            "Active": "status-active",
+            "Expired": "status-expired",
+            "Expiring Soon": "status-warning",
+            "Low Stock": "status-warning",
+            "In Stock": "status-active"
+        };
+
+        return `
+            <span class="status-badge ${classes[status] || "status-pending"}">
+                ${escapeHTML(status)}
+            </span>
+        `;
+    }
+
+
+    function showEmpty(id, show) {
+        document.getElementById(id).style.display =
+            show ? "block" : "none";
+    }
+
+
+    // ==========================================
+    // DASHBOARD
+    // ==========================================
+
+    function updateDashboard() {
+
+        document.getElementById("totalMedicines").textContent =
+            medicines.filter(m => m.status === "Active").length;
+
+        document.getElementById("totalSchedules").textContent =
+            schedules.length;
+
+        const taken = schedules.filter(schedule =>
+            getMedicationStatus(schedule.id) === "Taken"
+        ).length;
+
+        document.getElementById("totalTaken").textContent = taken;
+
+        const lowStock = stocks.filter(stock =>
+            Number(stock.quantity) <= Number(stock.minimum)
+        ).length;
+
+        document.getElementById("totalLowStock").textContent = lowStock;
+
+        updateAdherence();
+    }
+
+
+    // ==========================================
+    // 1. SCHEDULE PLANNER
+    // ==========================================
+
+    document.getElementById("scheduleForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const medicine = document.getElementById("scheduleMedicine").value.trim();
+        const dose = document.getElementById("scheduleDose").value.trim();
+        const time = document.getElementById("scheduleTime").value;
+        const frequency = document.getElementById("scheduleFrequency").value;
+        const start = document.getElementById("scheduleStart").value;
+        const end = document.getElementById("scheduleEnd").value;
+        const notes = document.getElementById("scheduleNotes").value.trim();
+
+        if (!medicine || !dose || !time) {
+            alert("Please complete the required fields.");
+            return;
+        }
+
+        if (start && end && end < start) {
+            alert("The end date cannot be earlier than the start date.");
+            return;
+        }
+
+        schedules.push({
+            id: Date.now().toString(),
+            medicine,
+            dose,
+            time,
+            frequency,
+            start,
+            end,
+            notes
+        });
+
+        saveData(STORAGE_KEYS.schedules, schedules);
+
+        this.reset();
+
+        renderSchedules();
+        renderTodaySchedule();
+        updateDashboard();
+    });
+
+
+    function renderSchedules() {
+
+        const body = document.getElementById("scheduleTableBody");
+
+        body.innerHTML = "";
+
+        schedules.sort((a, b) => a.time.localeCompare(b.time));
+
+        schedules.forEach(schedule => {
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${escapeHTML(schedule.medicine)}</td>
+                <td>${escapeHTML(schedule.dose)}</td>
+                <td>${escapeHTML(schedule.time)}</td>
+                <td>${escapeHTML(schedule.frequency)}</td>
+                <td>${escapeHTML(schedule.notes || "-")}</td>
+                <td>
+                    <button class="btn-danger-soft"
+                            onclick="deleteSchedule('${schedule.id}')">
+                        Delete
+                    </button>
+                </td>
+            `;
+
+            body.appendChild(row);
+        });
+
+        showEmpty("scheduleEmpty", schedules.length === 0);
+    }
+
+
+    function deleteSchedule(id) {
+
+        if (!confirm("Delete this medication schedule?")) return;
+
+        schedules = schedules.filter(item => item.id !== id);
+
+        saveData(STORAGE_KEYS.schedules, schedules);
+
+        renderSchedules();
+        renderTodaySchedule();
+        updateDashboard();
+    }
+
+
+    // ==========================================
+    // 2. PERSONAL MEDICATION LIST
+    // ==========================================
+
+    document.getElementById("medicineForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        medicines.push({
+            id: Date.now().toString(),
+            name: document.getElementById("medicineName").value.trim(),
+            brand: document.getElementById("medicineBrand").value.trim(),
+            type: document.getElementById("medicineType").value,
+            dosage: document.getElementById("medicineDosage").value.trim(),
+            doctor: document.getElementById("medicineDoctor").value.trim(),
+            status: document.getElementById("medicineStatus").value,
+            notes: document.getElementById("medicineNotes").value.trim()
+        });
+
+        saveData(STORAGE_KEYS.medicines, medicines);
+
+        this.reset();
+
+        renderMedicines();
+        updateDashboard();
+    });
+
+
+    function renderMedicines() {
+
+        const body = document.getElementById("medicineTableBody");
+
+        body.innerHTML = "";
+
+        medicines.forEach(medicine => {
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${escapeHTML(medicine.name)}</td>
+                <td>${escapeHTML(medicine.brand || "-")}</td>
+                <td>${escapeHTML(medicine.type)}</td>
+                <td>${escapeHTML(medicine.dosage || "-")}</td>
+                <td>${escapeHTML(medicine.doctor || "-")}</td>
+                <td>${escapeHTML(medicine.status)}</td>
+                <td>
+                    <button class="btn-danger-soft"
+                            onclick="deleteMedicine('${medicine.id}')">
+                        Delete
+                    </button>
+                </td>
+            `;
+
+            body.appendChild(row);
+        });
+
+        showEmpty("medicineEmpty", medicines.length === 0);
+    }
+
+
+    function deleteMedicine(id) {
+
+        if (!confirm("Delete this medicine record?")) return;
+
+        medicines = medicines.filter(item => item.id !== id);
+
+        saveData(STORAGE_KEYS.medicines, medicines);
+
+        renderMedicines();
+        updateDashboard();
+    }
+
+
+    // ==========================================
+    // 3. REMINDER TRACKER
+    // ==========================================
+
+    function renderTodaySchedule() {
+
+        const body = document.getElementById("todayScheduleBody");
+
+        body.innerHTML = "";
+
+        const today = getToday();
+
+        const todaysSchedules = schedules.filter(schedule => {
+
+            if (schedule.start && today < schedule.start) return false;
+            if (schedule.end && today > schedule.end) return false;
+
+            return true;
+        }).sort((a, b) => a.time.localeCompare(b.time));
+
+
+        todaysSchedules.forEach(schedule => {
+
+            const status = getMedicationStatus(schedule.id);
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${escapeHTML(schedule.time)}</td>
+                <td>${escapeHTML(schedule.medicine)}</td>
+                <td>${escapeHTML(schedule.dose)}</td>
+                <td>${statusBadge(status)}</td>
+                <td>
+                    <button class="btn-primary-custom btn-sm"
+                            onclick="markMedication('${schedule.id}', 'Taken')">
+                        Taken
+                    </button>
+
+                    <button class="btn-danger-soft btn-sm"
+                            onclick="markMedication('${schedule.id}', 'Missed')">
+                        Missed
+                    </button>
+
+                    <button class="btn-outline-custom btn-sm"
+                            onclick="markMedication('${schedule.id}', 'Pending')">
+                        Reset
+                    </button>
+                </td>
+            `;
+
+            body.appendChild(row);
+        });
+
+        showEmpty("todayScheduleEmpty", todaysSchedules.length === 0);
+    }
+
+
+    function markMedication(id, status) {
+
+        statuses[getStatusKey(id)] = status;
+
+        saveData(STORAGE_KEYS.statuses, statuses);
+
+        renderTodaySchedule();
+        updateDashboard();
+    }
+
+
+    // ==========================================
+    // 4. ADHERENCE TRACKER
+    // ==========================================
+
+    function updateAdherence() {
+
+        let taken = 0;
+        let missed = 0;
+        let pending = 0;
+
+        schedules.forEach(schedule => {
+
+            const status = getMedicationStatus(schedule.id);
+
+            if (status === "Taken") taken++;
+            else if (status === "Missed") missed++;
+            else pending++;
+        });
+
+        document.getElementById("adherenceTaken").textContent = taken;
+        document.getElementById("adherenceMissed").textContent = missed;
+        document.getElementById("adherencePending").textContent = pending;
+    }
+
+
+    // ==========================================
+    // 5. PILL QUANTITY TRACKER
+    // ==========================================
+
+    document.getElementById("stockForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const quantity = Number(document.getElementById("stockQuantity").value);
+        const minimum = Number(document.getElementById("stockMinimum").value);
+
+        if (!Number.isInteger(quantity) || quantity < 0 ||
+            !Number.isInteger(minimum) || minimum < 0) {
+
+            alert("Enter valid whole-number quantities.");
+            return;
+        }
+
+        stocks.push({
+            id: Date.now().toString(),
+            medicine: document.getElementById("stockMedicine").value.trim(),
+            quantity,
+            minimum,
+            unit: document.getElementById("stockUnit").value
+        });
+
+        saveData(STORAGE_KEYS.stocks, stocks);
+
+        this.reset();
+
+        document.getElementById("stockMinimum").value = 5;
+
+        renderStocks();
+        updateDashboard();
+    });
+
+
+    function renderStocks() {
+
+        const body = document.getElementById("stockTableBody");
+
+        body.innerHTML = "";
+
+        stocks.forEach(stock => {
+
+            const low = Number(stock.quantity) <= Number(stock.minimum);
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${escapeHTML(stock.medicine)}</td>
+                <td>${escapeHTML(stock.quantity)} ${escapeHTML(stock.unit)}</td>
+                <td>${escapeHTML(stock.minimum)} ${escapeHTML(stock.unit)}</td>
+                <td>${statusBadge(low ? "Low Stock" : "In Stock")}</td>
+
+                <td>
+                    <button class="btn-outline-custom btn-sm"
+                            onclick="changeStock('${stock.id}', -1)">
+                        -1
+                    </button>
+
+                    <button class="btn-outline-custom btn-sm"
+                            onclick="changeStock('${stock.id}', 1)">
+                        +1
+                    </button>
+                </td>
+
+                <td>
+                    <button class="btn-danger-soft"
+                            onclick="deleteStock('${stock.id}')">
+                        Delete
+                    </button>
+                </td>
+            `;
+
+            body.appendChild(row);
+        });
+
+        showEmpty("stockEmpty", stocks.length === 0);
+    }
+
+
+    function changeStock(id, amount) {
+
+        const stock = stocks.find(item => item.id === id);
+
+        if (!stock) return;
+
+        const next = Number(stock.quantity) + amount;
+
+        if (next < 0) {
+            alert("Quantity cannot be negative.");
+            return;
+        }
+
+        stock.quantity = next;
+
+        saveData(STORAGE_KEYS.stocks, stocks);
+
+        renderStocks();
+        updateDashboard();
+    }
+
+
+    function deleteStock(id) {
+
+        if (!confirm("Delete this medicine supply record?")) return;
+
+        stocks = stocks.filter(item => item.id !== id);
+
+        saveData(STORAGE_KEYS.stocks, stocks);
+
+        renderStocks();
+        updateDashboard();
+    }
+
+
+    // ==========================================
+    // 6. EXPIRATION TRACKER
+    // ==========================================
+
+    document.getElementById("expiryForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        expiries.push({
+            id: Date.now().toString(),
+            medicine: document.getElementById("expiryMedicine").value.trim(),
+            date: document.getElementById("expiryDate").value,
+            batch: document.getElementById("expiryBatch").value.trim(),
+            storage: document.getElementById("expiryStorage").value.trim()
+        });
+
+        saveData(STORAGE_KEYS.expiries, expiries);
+
+        this.reset();
+
+        renderExpiries();
+    });
+
+
+    function getExpiryStatus(dateString) {
+
+        const today = new Date(getToday() + "T00:00:00");
+        const expiry = new Date(dateString + "T00:00:00");
+
+        const difference = Math.ceil(
+            (expiry - today) / (1000 * 60 * 60 * 24)
+        );
+
+        if (difference < 0) return "Expired";
+        if (difference <= 30) return "Expiring Soon";
+
+        return "Active";
+    }
+
+
+    function renderExpiries() {
+
+        const body = document.getElementById("expiryTableBody");
+
+        body.innerHTML = "";
+
+        expiries.forEach(item => {
+
+            const status = getExpiryStatus(item.date);
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${escapeHTML(item.medicine)}</td>
+                <td>${escapeHTML(item.date)}</td>
+                <td>${escapeHTML(item.batch || "-")}</td>
+                <td>${escapeHTML(item.storage || "-")}</td>
+                <td>${statusBadge(status)}</td>
+                <td>
+                    <button class="btn-danger-soft"
+                            onclick="deleteExpiry('${item.id}')">
+                        Delete
+                    </button>
+                </td>
+            `;
+
+            body.appendChild(row);
+        });
+
+        showEmpty("expiryEmpty", expiries.length === 0);
+    }
+
+
+    function deleteExpiry(id) {
+
+        if (!confirm("Delete this expiration record?")) return;
+
+        expiries = expiries.filter(item => item.id !== id);
+
+        saveData(STORAGE_KEYS.expiries, expiries);
+
+        renderExpiries();
+    }
+
+
+    // ==========================================
+    // 8. ADMINISTRATION RECORD
+    // ==========================================
+
+    document.getElementById("administrationForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        administration.push({
+            id: Date.now().toString(),
+            medicine: document.getElementById("adminMedicine").value.trim(),
+            date: document.getElementById("adminDate").value,
+            time: document.getElementById("adminTime").value,
+            status: document.getElementById("adminStatus").value,
+            notes: document.getElementById("adminNotes").value.trim()
+        });
+
+        saveData(STORAGE_KEYS.administration, administration);
+
+        this.reset();
+
+        renderAdministration();
+    });
+
+
+    function renderAdministration() {
+
+        const body = document.getElementById("adminTableBody");
+
+        body.innerHTML = "";
+
+        const sorted = [...administration].sort((a, b) => {
+            return (b.date + b.time).localeCompare(a.date + a.time);
+        });
+
+        sorted.forEach(item => {
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${escapeHTML(item.date)}</td>
+                <td>${escapeHTML(item.time)}</td>
+                <td>${escapeHTML(item.medicine)}</td>
+                <td>${statusBadge(item.status)}</td>
+                <td>${escapeHTML(item.notes || "-")}</td>
+                <td>
+                    <button class="btn-danger-soft"
+                            onclick="deleteAdministration('${item.id}')">
+                        Delete
+                    </button>
+                </td>
+            `;
+
+            body.appendChild(row);
+        });
+
+        showEmpty("adminEmpty", administration.length === 0);
+    }
+
+
+    function deleteAdministration(id) {
+
+        if (!confirm("Delete this administration record?")) return;
+
+        administration = administration.filter(item => item.id !== id);
+
+        saveData(STORAGE_KEYS.administration, administration);
+
+        renderAdministration();
+    }
+
+
+    // ==========================================
+    // 9. MEDICATION REVIEW CHECKLIST
+    // ==========================================
+
+    const reviewChecks = document.querySelectorAll(".review-check");
+
+
+    function updateReviewProgress() {
+
+        const total = reviewChecks.length;
+
+        const completed = [...reviewChecks].filter(
+            item => item.checked
+        ).length;
+
+        const percentage = total
+            ? Math.round((completed / total) * 100)
+            : 0;
+
+        document.getElementById("reviewProgress").textContent =
+            percentage + "%";
+
+        document.getElementById("reviewProgressBar").style.width =
+            percentage + "%";
+    }
+
+
+    reviewChecks.forEach(item => {
+        item.addEventListener("change", updateReviewProgress);
+    });
+
+
+    function resetReviewChecklist() {
+
+        if (!confirm("Reset all checklist items?")) return;
+
+        reviewChecks.forEach(item => {
+            item.checked = false;
+        });
+
+        updateReviewProgress();
+    }
+
+
+    // ==========================================
+    // TOOL SEARCH
+    // ==========================================
+
+    const toolSearch = document.getElementById("toolSearch");
+
+    toolSearch.addEventListener("input", function() {
+
+        const query = this.value.toLowerCase().trim();
+
+        const items = document.querySelectorAll(".searchable-item");
+
+        items.forEach(item => {
+
+            const text = (
+                item.innerText + " " +
+                (item.dataset.search || "")
+            ).toLowerCase();
+
+            item.style.display = text.includes(query) ? "" : "none";
+        });
+    });
+
+
+    document.getElementById("clearSearch").addEventListener("click", function() {
+
+        toolSearch.value = "";
+
+        document.querySelectorAll(".searchable-item").forEach(item => {
+            item.style.display = "";
+        });
+    });
+
+
+    // ==========================================
+    // INITIALIZE PAGE
+    // ==========================================
+
+    function initializePage() {
+
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+        renderSchedules();
+        renderTodaySchedule();
+        renderMedicines();
+        renderStocks();
+        renderExpiries();
+        renderAdministration();
+
+        updateDashboard();
+        updateReviewProgress();
+
+        document.getElementById("scheduleStart").value = getToday();
+        document.getElementById("adminDate").value = getToday();
+    }
+
+
+    initializePage();
+
+</script>
+
+</body>
+</html>

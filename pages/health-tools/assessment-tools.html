@@ -1,0 +1,1605 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assessment Tools | Life With Hope</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+
+    <style>
+        :root {
+            --primary-color: #247a70;
+            --secondary-color: #e8f4f1;
+            --dark-color: #244b46;
+            --light-color: #f7fbfa;
+            --text-color: #444;
+            --border-color: #e2ece9;
+        }
+
+        body {
+            background: #f8fbfa;
+            color: var(--text-color);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+
+        .navbar .nav-link {
+            font-weight: 500;
+            color: #444;
+            margin: 0 3px;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #e5f4ef, #f5fbf9);
+            padding: 65px 0;
+        }
+
+        .hero-section h1 {
+            color: var(--dark-color);
+            font-weight: 800;
+        }
+
+        .hero-section p {
+            max-width: 760px;
+            margin: 15px auto 0;
+            color: #5d716d;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            color: var(--dark-color);
+            font-weight: 750;
+        }
+
+        .section-subtitle {
+            color: #71817d;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .tool-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            height: 100%;
+            transition: .25s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(25, 90, 75, .08);
+        }
+
+        .tool-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 13px;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin-bottom: 16px;
+        }
+
+        .tool-card h5 {
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+
+        .tool-card p {
+            color: #71817d;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .tool-section {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #405a55;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 9px;
+            padding: 11px 13px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 .2rem rgba(36, 122, 112, .12);
+        }
+
+        .btn-primary-custom {
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+
+        .btn-primary-custom:hover {
+            background: #1b625a;
+            color: #fff;
+        }
+
+        .result-box {
+            display: none;
+            background: var(--secondary-color);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 9px;
+            padding: 18px;
+            margin-top: 20px;
+        }
+
+        .info-box {
+            background: #f0f7ff;
+            border-left: 4px solid #4b91c8;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .warning-box {
+            background: #fff8e8;
+            border-left: 4px solid #e5a12b;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .danger-box {
+            background: #fff0ef;
+            border-left: 4px solid #d9534f;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .question-item {
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .question-item p {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 12px;
+        }
+
+        .form-check {
+            margin-bottom: 7px;
+        }
+
+        .disclaimer {
+            background: #fff8e8;
+            border: 1px solid #f0dfb8;
+            border-radius: 13px;
+            padding: 22px;
+        }
+
+        footer {
+            background: #244b46;
+            color: #fff;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: #d7eeea;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #fff;
+        }
+
+        .search-wrapper {
+            max-width: 600px;
+            margin: 30px auto 0;
+        }
+
+        .hidden-card {
+            display: none !important;
+        }
+
+        .score-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--dark-color);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 45px 15px;
+            }
+
+            .tool-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-xl navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="../../index.html">
+            <i class="bi bi-heart-pulse-fill me-2"></i>
+            Life With Hope
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-xl-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../learn.html">Learn</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../food-guide.html">Food Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../recipes.html">Recipes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../portion-guide.html">Portion Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../meal-planner.html">Meal Planner</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="../tools.html">Health Tools</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../caregiver-center.html">Caregiver Center</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../hope-support.html">Hope & Support</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../my-account.html">My Account</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero-section text-center">
+    <div class="container">
+
+        <span class="badge bg-success-subtle text-success px-3 py-2 mb-3">
+            <i class="bi bi-clipboard2-pulse me-1"></i>
+            Health Assessment Center
+        </span>
+
+        <h1>Health Assessment Tools</h1>
+
+        <p>
+            Use these educational questionnaires and checklists to
+            organize health information, recognize possible warning signs,
+            and prepare for discussions with your healthcare provider.
+        </p>
+
+        <div class="search-wrapper">
+            <div class="input-group">
+                <span class="input-group-text bg-white">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <input type="text" id="toolSearch"
+                       class="form-control"
+                       placeholder="Search assessment tools...">
+
+                <button class="btn btn-primary-custom"
+                        type="button" id="clearSearch">
+                    Clear
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ASSESSMENT CATEGORIES -->
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <h2 class="section-title">Assessment Categories</h2>
+        <p class="section-subtitle">
+            Choose an assessment to review symptoms, health history,
+            and important risk factors.
+        </p>
+    </div>
+
+    <div class="row g-4" id="toolContainer">
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="ckd kidney disease risk assessment">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-activity"></i>
+                </div>
+                <h5>CKD Risk Assessment</h5>
+                <p>
+                    Review common risk factors associated with
+                    chronic kidney disease.
+                </p>
+                <a href="#ckd-risk" class="btn btn-outline-success btn-sm">
+                    Start Assessment
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="kidney symptoms symptom checker">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-heart-pulse"></i>
+                </div>
+                <h5>Kidney Health Symptom Checklist</h5>
+                <p>
+                    Record symptoms that may be important to discuss
+                    with a healthcare professional.
+                </p>
+                <a href="#kidney-symptoms" class="btn btn-outline-success btn-sm">
+                    Start Checklist
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="diabetes blood sugar risk assessment">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-droplet"></i>
+                </div>
+                <h5>Diabetes Risk Assessment</h5>
+                <p>
+                    Review common risk factors associated with
+                    type 2 diabetes.
+                </p>
+                <a href="#diabetes-risk" class="btn btn-outline-success btn-sm">
+                    Start Assessment
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="hypertension high blood pressure">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-heart"></i>
+                </div>
+                <h5>Hypertension Risk Assessment</h5>
+                <p>
+                    Review factors associated with high blood pressure
+                    and cardiovascular health.
+                </p>
+                <a href="#hypertension-risk" class="btn btn-outline-success btn-sm">
+                    Start Assessment
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="fluid retention edema swelling">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-moisture"></i>
+                </div>
+                <h5>Fluid Retention Assessment</h5>
+                <p>
+                    Record swelling, sudden weight changes,
+                    and other possible fluid-related symptoms.
+                </p>
+                <a href="#fluid-assessment" class="btn btn-outline-success btn-sm">
+                    Start Assessment
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="nutrition malnutrition appetite weight loss">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-apple"></i>
+                </div>
+                <h5>Nutrition Risk Screening</h5>
+                <p>
+                    Review appetite, weight changes, and food intake
+                    concerns.
+                </p>
+                <a href="#nutrition-risk" class="btn btn-outline-success btn-sm">
+                    Start Screening
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="urinary symptoms urine infection">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-droplet-half"></i>
+                </div>
+                <h5>Urinary Symptoms Assessment</h5>
+                <p>
+                    Record urinary symptoms that may require
+                    medical evaluation.
+                </p>
+                <a href="#urinary-assessment" class="btn btn-outline-success btn-sm">
+                    Start Assessment
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="medication safety medicine review">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-capsule"></i>
+                </div>
+                <h5>Medication Risk Review</h5>
+                <p>
+                    Prepare a checklist of medication safety
+                    concerns for your doctor or pharmacist.
+                </p>
+                <a href="#medication-review" class="btn btn-outline-success btn-sm">
+                    Start Review
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="cardiovascular heart disease risk">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-heart-pulse-fill"></i>
+                </div>
+                <h5>Cardiovascular Risk Factors</h5>
+                <p>
+                    Review health factors that may affect
+                    heart and blood vessel health.
+                </p>
+                <a href="#cardiovascular-risk" class="btn btn-outline-success btn-sm">
+                    Start Review
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-card"
+             data-search="general health wellness assessment">
+            <div class="tool-card">
+                <div class="tool-icon">
+                    <i class="bi bi-clipboard2-check"></i>
+                </div>
+                <h5>General Health Assessment</h5>
+                <p>
+                    Organize general health information and
+                    concerns for your next consultation.
+                </p>
+                <a href="#general-assessment" class="btn btn-outline-success btn-sm">
+                    Start Assessment
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="noResults" class="text-center py-5" style="display:none;">
+        <i class="bi bi-search fs-1 text-muted"></i>
+        <h5 class="mt-3">No assessments found</h5>
+        <p class="text-muted">Try another keyword.</p>
+    </div>
+
+</section>
+
+
+<!-- CKD RISK ASSESSMENT -->
+<section class="container pb-4" id="ckd-risk">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-activity me-2"></i>
+            CKD Risk Assessment
+        </h3>
+
+        <p class="text-muted">
+            Review common risk factors associated with chronic kidney disease.
+            This checklist does not calculate your actual risk or diagnose CKD.
+        </p>
+
+        <form id="ckdForm">
+
+            <div id="ckdQuestions"></div>
+
+            <button type="submit" class="btn btn-primary-custom mt-3">
+                Review My Answers
+            </button>
+
+            <button type="reset" class="btn btn-outline-secondary mt-3">
+                Reset
+            </button>
+
+        </form>
+
+        <div class="result-box" id="ckdResult"></div>
+
+        <div class="info-box mt-3">
+            People with diabetes, hypertension, cardiovascular disease,
+            a family history of kidney disease, or previous kidney injury
+            may benefit from discussing kidney screening with their doctor.
+            Blood and urine tests are needed to evaluate kidney health.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- KIDNEY SYMPTOMS -->
+<section class="container pb-4" id="kidney-symptoms">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-heart-pulse me-2"></i>
+            Kidney Health Symptom Checklist
+        </h3>
+
+        <p class="text-muted">
+            Select symptoms you currently experience or have recently noticed.
+            These symptoms can have many causes and are not specific to CKD.
+        </p>
+
+        <form id="symptomForm">
+
+            <div id="symptomQuestions"></div>
+
+            <button type="submit" class="btn btn-primary-custom mt-3">
+                Review Symptoms
+            </button>
+
+            <button type="reset" class="btn btn-outline-secondary mt-3">
+                Clear Selection
+            </button>
+
+        </form>
+
+        <div class="result-box" id="symptomResult"></div>
+
+        <div class="danger-box mt-3">
+            <strong>Seek urgent medical attention</strong> for severe
+            shortness of breath, chest pain, fainting, confusion,
+            severe weakness, or rapidly worsening symptoms.
+            Do not wait for this checklist result.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DIABETES RISK -->
+<section class="container pb-4" id="diabetes-risk">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-droplet me-2"></i>
+            Diabetes Risk Assessment
+        </h3>
+
+        <p class="text-muted">
+            This is a basic educational checklist of common type 2
+            diabetes risk factors. It is not a validated diagnostic
+            screening questionnaire.
+        </p>
+
+        <form id="diabetesForm">
+
+            <div id="diabetesQuestions"></div>
+
+            <button type="submit" class="btn btn-primary-custom mt-3">
+                Review Answers
+            </button>
+
+            <button type="reset" class="btn btn-outline-secondary mt-3">
+                Reset
+            </button>
+
+        </form>
+
+        <div class="result-box" id="diabetesResult"></div>
+
+        <div class="info-box mt-3">
+            Diabetes can be evaluated using laboratory tests such as
+            fasting plasma glucose, HbA1c, or an oral glucose tolerance test.
+            Your healthcare provider can determine which tests are appropriate.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HYPERTENSION -->
+<section class="container pb-4" id="hypertension-risk">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-heart me-2"></i>
+            Hypertension Risk Assessment
+        </h3>
+
+        <p class="text-muted">
+            Review common factors associated with high blood pressure.
+            This assessment does not diagnose hypertension.
+        </p>
+
+        <form id="hypertensionForm">
+
+            <div id="hypertensionQuestions"></div>
+
+            <button type="submit" class="btn btn-primary-custom mt-3">
+                Review Answers
+            </button>
+
+            <button type="reset" class="btn btn-outline-secondary mt-3">
+                Reset
+            </button>
+
+        </form>
+
+        <div class="result-box" id="hypertensionResult"></div>
+
+        <div class="warning-box mt-3">
+            A single blood pressure reading is not enough to establish
+            a diagnosis in most situations. Repeated properly taken
+            readings and clinical assessment are important.
+
+            If a reading is above 180 systolic and/or 120 diastolic,
+            repeat it after at least one minute. If it remains that high,
+            contact a healthcare professional immediately. If accompanied
+            by chest pain, difficulty breathing, weakness, numbness,
+            vision changes, or difficulty speaking, seek emergency care.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FLUID RETENTION -->
+<section class="container pb-4" id="fluid-assessment">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-moisture me-2"></i>
+            Fluid Retention Assessment
+        </h3>
+
+        <p class="text-muted">
+            Record possible signs of fluid retention. These symptoms
+            need clinical interpretation and may have causes other than CKD.
+        </p>
+
+        <form id="fluidForm">
+
+            <div id="fluidQuestions"></div>
+
+            <button type="submit" class="btn btn-primary-custom mt-3">
+                Review Answers
+            </button>
+
+            <button type="reset" class="btn btn-outline-secondary mt-3">
+                Reset
+            </button>
+
+        </form>
+
+        <div class="result-box" id="fluidAssessmentResult"></div>
+
+        <div class="danger-box mt-3">
+            New or worsening breathlessness, especially at rest or when
+            lying down, requires urgent medical assessment. Severe
+            breathing difficulty or chest pain is an emergency.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- NUTRITION RISK -->
+<section class="container pb-4" id="nutrition-risk">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-apple me-2"></i>
+            Nutrition Risk Screening
+        </h3>
+
+        <p class="text-muted">
+            Review eating patterns and possible nutrition concerns.
+            This is not a validated malnutrition screening tool.
+        </p>
+
+        <form id="nutritionForm">
+
+            <div id="nutritionQuestions"></div>
+
+            <button type="submit" class="btn btn-primary-custom mt-3">
+                Review Answers
+            </button>
+
+            <button type="reset" class="btn btn-outline-secondary mt-3">
+                Reset
+            </button>
+
+        </form>
+
+        <div class="result-box" id="nutritionResult"></div>
+
+        <div class="info-box mt-3">
+            Unintentional weight loss, poor appetite, and difficulty
+            eating enough should be discussed with a doctor or renal
+            dietitian. Do not start restrictive diets without guidance.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- URINARY ASSESSMENT -->
+<section class="container pb-4" id="urinary-assessment">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-droplet-half me-2"></i>
+            Urinary Symptoms Assessment
+        </h3>
+
+        <p class="text-muted">
+            Record urinary symptoms that may require medical evaluation.
+            This checklist cannot diagnose a urinary tract infection.
+        </p>
+
+        <form id="urinaryForm">
+
+            <div id="urinaryQuestions"></div>
+
+            <button type="submit" class="btn btn-primary-custom mt-3">
+                Review Symptoms
+            </button>
+
+            <button type="reset" class="btn btn-outline-secondary mt-3">
+                Reset
+            </button>
+
+        </form>
+
+        <div class="result-box" id="urinaryResult"></div>
+
+        <div class="danger-box mt-3">
+            Fever or chills together with flank/back pain, vomiting,
+            or feeling very unwell may indicate a serious infection.
+            Seek prompt medical care, especially if you have CKD.
+            Severe illness, confusion, or fainting warrants emergency care.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MEDICATION REVIEW -->
+<section class="container pb-4" id="medication-review">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-capsule me-2"></i>
+            Medication Risk Review Checklist
+        </h3>
+
+        <p class="text-muted">
+            Use this checklist to prepare for a medication review
+            with your doctor or pharmacist.
+        </p>
+
+        <form id="medicationForm">
+
+            <div id="medicationQuestions"></div>
+
+            <button type="submit" class="btn btn-primary-custom mt-3">
+                Review Checklist
+            </button>
+
+            <button type="reset" class="btn btn-outline-secondary mt-3">
+                Reset
+            </button>
+
+        </form>
+
+        <div class="result-box" id="medicationResult"></div>
+
+        <div class="warning-box mt-3">
+            Do not stop, start, or change prescribed medication based
+            on this checklist. People with CKD may need medication
+            dose adjustments. Ask a healthcare professional before
+            using over-the-counter medicines, herbal products,
+            or supplements.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CARDIOVASCULAR RISK -->
+<section class="container pb-4" id="cardiovascular-risk">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-heart-pulse-fill me-2"></i>
+            Cardiovascular Risk Factors Checklist
+        </h3>
+
+        <p class="text-muted">
+            Review common cardiovascular risk factors. This is not
+            a formal cardiovascular risk calculator.
+        </p>
+
+        <form id="cardiovascularForm">
+
+            <div id="cardiovascularQuestions"></div>
+
+            <button type="submit" class="btn btn-primary-custom mt-3">
+                Review Answers
+            </button>
+
+            <button type="reset" class="btn btn-outline-secondary mt-3">
+                Reset
+            </button>
+
+        </form>
+
+        <div class="result-box" id="cardiovascularResult"></div>
+
+        <div class="info-box mt-3">
+            CKD is associated with increased cardiovascular risk.
+            Discuss blood pressure, cholesterol, diabetes control,
+            smoking, physical activity, and other personal risk factors
+            with your healthcare team.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GENERAL ASSESSMENT -->
+<section class="container pb-4" id="general-assessment">
+
+    <div class="tool-section">
+
+        <h3 class="section-title">
+            <i class="bi bi-clipboard2-check me-2"></i>
+            General Health Assessment
+        </h3>
+
+        <p class="text-muted">
+            Use this form to organize information before a medical
+            appointment. The information is not saved to a database.
+        </p>
+
+        <form id="generalForm">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Age</label>
+                    <input type="number" class="form-control"
+                           id="generalAge" min="1" max="120"
+                           placeholder="Age in years">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Current Weight (kg)</label>
+                    <input type="number" class="form-control"
+                           id="generalWeight" min="1" step="0.1"
+                           placeholder="Weight in kg">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Known Medical Conditions</label>
+                    <textarea class="form-control" id="generalConditions"
+                              rows="3"
+                              placeholder="Example: CKD, diabetes, hypertension"></textarea>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Current Medications</label>
+                    <textarea class="form-control" id="generalMedications"
+                              rows="3"
+                              placeholder="List current medications"></textarea>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Recent Symptoms</label>
+                    <textarea class="form-control" id="generalSymptoms"
+                              rows="3"
+                              placeholder="Describe recent symptoms"></textarea>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Questions for Your Doctor</label>
+                    <textarea class="form-control" id="generalQuestions"
+                              rows="3"
+                              placeholder="Write questions you want to ask"></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary-custom mt-3">
+                Generate Appointment Summary
+            </button>
+
+            <button type="reset" class="btn btn-outline-secondary mt-3">
+                Clear Form
+            </button>
+
+        </form>
+
+        <div class="result-box" id="generalResult">
+
+            <h5>Appointment Preparation Summary</h5>
+
+            <div id="generalSummary" class="mt-3"></div>
+
+            <button class="btn btn-primary-custom mt-3"
+                    onclick="printSummary()">
+                <i class="bi bi-printer me-1"></i>
+                Print Summary
+            </button>
+
+        </div>
+
+        <div class="info-box mt-3">
+            This summary is generated in your browser only.
+            Review it before printing and avoid sharing it publicly
+            because it may contain personal health information.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DISCLAIMER -->
+<section class="container pb-5">
+
+    <div class="disclaimer">
+
+        <h5 class="fw-bold">
+            <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>
+            Medical Disclaimer
+        </h5>
+
+        <p class="mb-0">
+            The assessment tools on Life With Hope are intended for
+            educational and informational purposes only. They do not
+            diagnose CKD, diabetes, hypertension, infection, malnutrition,
+            or any other medical condition. Checklist results are not
+            validated clinical scores and cannot determine disease severity
+            or treatment. Always consult a qualified healthcare professional
+            for proper assessment, laboratory testing, diagnosis, and care.
+            Do not delay urgent medical care while completing an assessment.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <h5 class="fw-bold">
+                    <i class="bi bi-heart-pulse-fill me-2"></i>
+                    Life With Hope
+                </h5>
+
+                <p class="small mb-0">
+                    Knowledge, guidance, and support for people
+                    living with Chronic Kidney Disease and their caregivers.
+                </p>
+            </div>
+
+            <div class="col-md-3">
+                <h6 class="fw-bold">Quick Links</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="../learn.html">Learn About CKD</a></li>
+                    <li><a href="../food-guide.html">Food Guide</a></li>
+                    <li><a href="../recipes.html">Recipes</a></li>
+                    <li><a href="../tools.html">Health Tools</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3">
+                <h6 class="fw-bold">Support</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="../caregiver-center.html">Caregiver Center</a></li>
+                    <li><a href="../hope-support.html">Hope & Support</a></li>
+                    <li><a href="../my-account.html">My Account</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr class="border-light opacity-25">
+
+        <p class="text-center small mb-0">
+            &copy; <span id="currentYear"></span> Life With Hope.
+            All Rights Reserved.
+        </p>
+
+    </div>
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    // FOOTER YEAR
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+
+    // SEARCH FUNCTION
+    const toolSearch = document.getElementById("toolSearch");
+    const clearSearch = document.getElementById("clearSearch");
+    const searchableCards = document.querySelectorAll(".searchable-card");
+    const noResults = document.getElementById("noResults");
+
+    toolSearch.addEventListener("input", function () {
+
+        const searchValue = this.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        searchableCards.forEach(card => {
+
+            const text = (
+                card.innerText + " " +
+                (card.dataset.search || "")
+            ).toLowerCase();
+
+            const match = text.includes(searchValue);
+
+            card.classList.toggle("hidden-card", !match);
+
+            if (match) visibleCount++;
+
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    });
+
+    clearSearch.addEventListener("click", function () {
+
+        toolSearch.value = "";
+
+        searchableCards.forEach(card => {
+            card.classList.remove("hidden-card");
+        });
+
+        noResults.style.display = "none";
+
+    });
+
+
+    // REUSABLE CHECKLIST BUILDER
+    function createChecklist(containerId, questions) {
+
+        const container = document.getElementById(containerId);
+
+        questions.forEach((question, index) => {
+
+            const wrapper = document.createElement("div");
+            wrapper.className = "question-item";
+
+            const title = document.createElement("p");
+            title.textContent = (index + 1) + ". " + question;
+
+            const yesWrapper = document.createElement("div");
+            yesWrapper.className = "form-check";
+
+            const yesInput = document.createElement("input");
+            yesInput.type = "radio";
+            yesInput.className = "form-check-input";
+            yesInput.name = containerId + "_" + index;
+            yesInput.id = containerId + "_yes_" + index;
+            yesInput.value = "yes";
+            yesInput.required = true;
+
+            const yesLabel = document.createElement("label");
+            yesLabel.className = "form-check-label";
+            yesLabel.htmlFor = yesInput.id;
+            yesLabel.textContent = "Yes";
+
+            yesWrapper.append(yesInput, yesLabel);
+
+            const noWrapper = document.createElement("div");
+            noWrapper.className = "form-check";
+
+            const noInput = document.createElement("input");
+            noInput.type = "radio";
+            noInput.className = "form-check-input";
+            noInput.name = containerId + "_" + index;
+            noInput.id = containerId + "_no_" + index;
+            noInput.value = "no";
+            noInput.required = true;
+
+            const noLabel = document.createElement("label");
+            noLabel.className = "form-check-label";
+            noLabel.htmlFor = noInput.id;
+            noLabel.textContent = "No";
+
+            noWrapper.append(noInput, noLabel);
+
+            wrapper.append(title, yesWrapper, noWrapper);
+            container.appendChild(wrapper);
+
+        });
+
+    }
+
+
+    // CHECKLIST RESULT HANDLER
+    function handleChecklist(formId, resultId, title, message) {
+
+        const form = document.getElementById(formId);
+
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const inputs = Array.from(
+                form.querySelectorAll('input[type="radio"]:checked')
+            );
+
+            const totalQuestions = form.querySelectorAll(".question-item").length;
+
+            if (inputs.length !== totalQuestions) {
+                alert("Please answer all questions.");
+                return;
+            }
+
+            const yesCount = inputs.filter(
+                input => input.value === "yes"
+            ).length;
+
+            const noCount = totalQuestions - yesCount;
+
+            const result = document.getElementById(resultId);
+
+            result.innerHTML = "";
+
+            const heading = document.createElement("h5");
+            heading.textContent = title;
+
+            const score = document.createElement("div");
+            score.className = "score-number";
+            score.textContent = yesCount + " Yes / " + noCount + " No";
+
+            const explanation = document.createElement("p");
+            explanation.textContent =
+                message + " You selected Yes for " +
+                yesCount + " out of " + totalQuestions +
+                " questions. This count is not a clinical risk score.";
+
+            const note = document.createElement("p");
+            note.className = "mb-0";
+            note.textContent =
+                "Use your answers as a discussion guide with your healthcare provider.";
+
+            result.append(heading, score, explanation, note);
+            result.style.display = "block";
+
+        });
+
+        form.addEventListener("reset", function () {
+
+            document.getElementById(resultId).style.display = "none";
+
+        });
+
+    }
+
+
+    // CKD RISK ASSESSMENT
+    createChecklist("ckdQuestions", [
+        "Have you been diagnosed with diabetes?",
+        "Have you been diagnosed with high blood pressure?",
+        "Do you have cardiovascular or heart disease?",
+        "Does a close family member have kidney disease?",
+        "Have you previously experienced a serious kidney injury?",
+        "Have you been told that you have abnormal kidney blood or urine tests?",
+        "Do you have a history of recurrent kidney stones?",
+        "Have you been diagnosed with a kidney or urinary tract condition?"
+    ]);
+
+    handleChecklist(
+        "ckdForm",
+        "ckdResult",
+        "CKD Risk Factor Review",
+        "These are common kidney disease risk factors. A higher number of Yes answers does not diagnose CKD."
+    );
+
+
+    // KIDNEY SYMPTOMS
+    createChecklist("symptomQuestions", [
+        "Have you noticed swelling in your feet, ankles, legs, or face?",
+        "Have you noticed unusual changes in how often you urinate?",
+        "Have you noticed persistent foamy urine?",
+        "Have you noticed blood in your urine?",
+        "Have you experienced unusual tiredness or weakness?",
+        "Have you experienced persistent nausea or vomiting?",
+        "Have you experienced persistent itching?",
+        "Have you experienced reduced appetite?"
+    ]);
+
+    handleChecklist(
+        "symptomForm",
+        "symptomResult",
+        "Symptom Review",
+        "These symptoms can have many possible causes. Their presence or absence cannot confirm or exclude kidney disease."
+    );
+
+
+    // DIABETES RISK
+    createChecklist("diabetesQuestions", [
+        "Have you been told that your blood sugar is higher than normal?",
+        "Does a parent or sibling have diabetes?",
+        "Are you physically inactive most days?",
+        "Have you been diagnosed with high blood pressure?",
+        "Have you been told that you have abnormal cholesterol or triglycerides?",
+        "Have you previously been diagnosed with prediabetes?",
+        "Have you ever been diagnosed with gestational diabetes?"
+    ]);
+
+    handleChecklist(
+        "diabetesForm",
+        "diabetesResult",
+        "Diabetes Risk Factor Review",
+        "These factors may be associated with type 2 diabetes. This is not a validated diabetes risk score."
+    );
+
+
+    // HYPERTENSION RISK
+    createChecklist("hypertensionQuestions", [
+        "Have you previously been diagnosed with hypertension?",
+        "Does a close family member have hypertension?",
+        "Do you have diabetes?",
+        "Do you have CKD?",
+        "Have you been told that your cholesterol is high?",
+        "Do you frequently consume high-sodium processed foods?",
+        "Are you physically inactive most days?",
+        "Do you smoke or use tobacco products?"
+    ]);
+
+    handleChecklist(
+        "hypertensionForm",
+        "hypertensionResult",
+        "Hypertension Risk Factor Review",
+        "These factors may be associated with high blood pressure. Actual blood pressure measurements and clinical evaluation are necessary."
+    );
+
+
+    // FLUID RETENTION
+    createChecklist("fluidQuestions", [
+        "Have you noticed new or worsening swelling in your legs or ankles?",
+        "Have you noticed swelling around your eyes or face?",
+        "Has your body weight increased unexpectedly over a short period?",
+        "Have you noticed tighter shoes or rings?",
+        "Have you noticed reduced urine output?",
+        "Have you experienced new breathlessness when lying down?",
+        "Have you noticed increasing abdominal swelling?"
+    ]);
+
+    handleChecklist(
+        "fluidForm",
+        "fluidAssessmentResult",
+        "Fluid Retention Symptom Review",
+        "These symptoms may be associated with fluid retention but can also have other causes. A clinician needs to assess them."
+    );
+
+
+    // NUTRITION SCREENING
+    createChecklist("nutritionQuestions", [
+        "Have you experienced reduced appetite recently?",
+        "Have you unintentionally lost weight?",
+        "Do you frequently skip meals?",
+        "Do you have difficulty eating enough food?",
+        "Have you experienced persistent nausea or vomiting?",
+        "Do you have difficulty chewing or swallowing?",
+        "Have you noticed reduced muscle strength or physical function?",
+        "Do you follow a restrictive diet without professional guidance?"
+    ]);
+
+    handleChecklist(
+        "nutritionForm",
+        "nutritionResult",
+        "Nutrition Concern Review",
+        "These answers may help identify nutrition concerns that deserve discussion with a healthcare professional. This is not a malnutrition diagnosis."
+    );
+
+
+    // URINARY SYMPTOMS
+    createChecklist("urinaryQuestions", [
+        "Do you experience pain or burning when urinating?",
+        "Do you need to urinate more frequently than usual?",
+        "Do you experience a strong or sudden urge to urinate?",
+        "Have you noticed cloudy or unusual-smelling urine?",
+        "Have you noticed blood in your urine?",
+        "Do you experience pain in your lower abdomen or pelvis?",
+        "Do you experience pain in your side or back near the ribs?",
+        "Have you experienced fever or chills with urinary symptoms?"
+    ]);
+
+    handleChecklist(
+        "urinaryForm",
+        "urinaryResult",
+        "Urinary Symptom Review",
+        "Urinary symptoms can have several causes. A urine test and medical assessment may be needed."
+    );
+
+
+    // MEDICATION REVIEW
+    createChecklist("medicationQuestions", [
+        "Do you take prescription medicines from more than one doctor?",
+        "Do you also take over-the-counter medicines?",
+        "Do you use herbal products, vitamins, or supplements?",
+        "Have you experienced possible medication side effects?",
+        "Are you unsure about the correct timing of any medicine?",
+        "Have you recently started or stopped a medicine?",
+        "Have you checked whether your medicines need adjustment for kidney function?",
+        "Do you have an updated list of all medicines and doses?"
+    ]);
+
+    handleChecklist(
+        "medicationForm",
+        "medicationResult",
+        "Medication Review Summary",
+        "Use these answers to prepare for a medication review. The checklist does not identify drug interactions or determine whether a dose is appropriate."
+    );
+
+
+    // CARDIOVASCULAR RISK
+    createChecklist("cardiovascularQuestions", [
+        "Have you been diagnosed with heart disease?",
+        "Have you been diagnosed with hypertension?",
+        "Do you have diabetes?",
+        "Have you been told that you have high cholesterol?",
+        "Do you smoke or use tobacco?",
+        "Are you physically inactive most days?",
+        "Have you been diagnosed with CKD?",
+        "Does a close family member have a history of early heart disease?"
+    ]);
+
+    handleChecklist(
+        "cardiovascularForm",
+        "cardiovascularResult",
+        "Cardiovascular Risk Factor Review",
+        "These are common cardiovascular risk factors. This checklist is not a formal cardiovascular risk calculation."
+    );
+
+
+    // GENERAL HEALTH ASSESSMENT
+    let printContent = "";
+
+    document.getElementById("generalForm").addEventListener(
+        "submit",
+        function (event) {
+
+            event.preventDefault();
+
+            const age = document.getElementById("generalAge").value;
+            const weight = document.getElementById("generalWeight").value;
+
+            if (
+                age && (!Number.isFinite(Number(age)) ||
+                Number(age) < 1 || Number(age) > 120)
+            ) {
+                alert("Please enter a valid age.");
+                return;
+            }
+
+            if (
+                weight && (!Number.isFinite(Number(weight)) ||
+                Number(weight) <= 0)
+            ) {
+                alert("Please enter a valid weight.");
+                return;
+            }
+
+            const details = [
+                ["Age", age ? age + " years" : "Not provided"],
+                ["Weight", weight ? weight + " kg" : "Not provided"],
+                ["Medical Conditions", document.getElementById("generalConditions").value],
+                ["Current Medications", document.getElementById("generalMedications").value],
+                ["Recent Symptoms", document.getElementById("generalSymptoms").value],
+                ["Questions for Doctor", document.getElementById("generalQuestions").value]
+            ];
+
+            const summary = document.getElementById("generalSummary");
+            summary.innerHTML = "";
+
+            details.forEach(([label, value]) => {
+
+                const section = document.createElement("div");
+                section.className = "mb-3";
+
+                const heading = document.createElement("strong");
+                heading.textContent = label;
+
+                const paragraph = document.createElement("p");
+                paragraph.className = "mb-0";
+                paragraph.style.whiteSpace = "pre-wrap";
+                paragraph.textContent = value || "Not provided";
+
+                section.append(heading, paragraph);
+                summary.appendChild(section);
+
+            });
+
+            printContent = summary.innerHTML;
+
+            document.getElementById("generalResult").style.display = "block";
+
+        }
+    );
+
+    document.getElementById("generalForm").addEventListener(
+        "reset",
+        function () {
+            document.getElementById("generalResult").style.display = "none";
+            printContent = "";
+        }
+    );
+
+
+    // PRINT GENERAL HEALTH SUMMARY
+    function printSummary() {
+
+        if (!printContent) {
+            alert("Please generate your appointment summary first.");
+            return;
+        }
+
+        const printWindow = window.open("", "_blank");
+
+        if (!printWindow) {
+            alert("Please allow pop-ups to print the summary.");
+            return;
+        }
+
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <title>Health Appointment Summary</title>
+                <style>
+                    body {
+                        font-family: Arial, sans-serif;
+                        padding: 30px;
+                        color: #333;
+                    }
+                    h2 {
+                        color: #247a70;
+                    }
+                    .section {
+                        margin-bottom: 18px;
+                    }
+                </style>
+            </head>
+            <body>
+                <h2>Life With Hope</h2>
+                <h3>Health Appointment Preparation Summary</h3>
+                <p>Prepared on: ${new Date().toLocaleDateString()}</p>
+                ${printContent}
+                <hr>
+                <p>
+                    This document is for appointment preparation only.
+                    It is not a medical diagnosis.
+                </p>
+            </body>
+            </html>
+        `);
+
+        printWindow.document.close();
+        printWindow.focus();
+        printWindow.print();
+
+    }
+
+</script>
+
+</body>
+</html>

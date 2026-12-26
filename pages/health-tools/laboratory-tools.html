@@ -1,0 +1,2432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medical Laboratory Tools | Life With Hope</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="../../assets/css/style.css">
+
+    <style>
+        :root {
+            --primary: #168b83;
+            --primary-dark: #106d67;
+            --primary-light: #e8f6f4;
+            --secondary: #f3f8f7;
+            --text-dark: #263b3a;
+            --text-muted: #6c7c7b;
+            --border: #dce9e7;
+            --warning-light: #fff7e6;
+            --danger-light: #fff0ef;
+        }
+
+        body {
+            background: #f8fbfa;
+            color: var(--text-dark);
+            font-family: Arial, sans-serif;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            color: var(--primary) !important;
+            font-weight: 700;
+        }
+
+        .navbar .nav-link {
+            color: #425553;
+            font-weight: 500;
+            padding: 10px 12px !important;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: var(--primary) !important;
+        }
+
+        /* HERO */
+
+        .hero-section {
+            background: linear-gradient(135deg, #e8f7f4, #f5fbfa);
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            color: var(--primary-dark);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .hero-section p {
+            max-width: 850px;
+            margin: auto;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .hero-icon {
+            font-size: 45px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* PAGE CONTENT */
+
+        .page-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 45px 18px;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .section-heading p {
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        /* SEARCH */
+
+        .search-wrapper {
+            max-width: 750px;
+            margin: 0 auto 35px;
+        }
+
+        .search-wrapper .form-control {
+            padding: 13px 15px;
+            border-radius: 10px;
+        }
+
+        /* TOOL CARDS */
+
+        .tool-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            height: 100%;
+            transition: 0.2s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+
+        .tool-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 23px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .tool-card h5 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tool-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            min-height: 42px;
+        }
+
+        .tool-card a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* CALCULATOR */
+
+        .calculator-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+            scroll-margin-top: 100px;
+        }
+
+        .calculator-card h4 {
+            color: var(--primary-dark);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .calculator-card .description {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-control,
+        .form-select {
+            border-color: #d7e3e1;
+            padding: 10px 12px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(22,139,131,0.12);
+        }
+
+        .btn-primary-custom {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        .btn-outline-custom {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: white;
+            padding: 9px 18px;
+            border-radius: 8px;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+
+        .result-box {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+        }
+
+        .result-box.warning {
+            background: var(--warning-light);
+            border-left-color: #d99a20;
+        }
+
+        .result-box.danger {
+            background: var(--danger-light);
+            border-left-color: #dc3545;
+        }
+
+        .result-value {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .result-box p {
+            margin-bottom: 5px;
+        }
+
+        .formula-note {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 12px;
+        }
+
+        /* REFERENCE TABLE */
+
+        .reference-section {
+            margin-top: 55px;
+            scroll-margin-top: 100px;
+        }
+
+        .reference-table-wrapper {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .reference-table {
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        .reference-table thead th {
+            background: var(--primary);
+            color: white;
+            padding: 14px;
+            white-space: nowrap;
+        }
+
+        .reference-table td {
+            padding: 13px;
+            vertical-align: middle;
+        }
+
+        .reference-table tbody tr:hover {
+            background: #f3faf8;
+        }
+
+        .category-label {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* INFORMATION BOXES */
+
+        .info-box {
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            background: #edf7ff;
+            border-left: 4px solid #438bc7;
+        }
+
+        .warning-box {
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            background: var(--warning-light);
+            border-left: 4px solid #d99a20;
+        }
+
+        .disclaimer {
+            background: #fff7e6;
+            border: 1px solid #f0d9a8;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 45px;
+        }
+
+        .disclaimer h5 {
+            color: #93640e;
+            font-weight: 700;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+        }
+
+        footer {
+            background: #eaf4f2;
+            padding: 25px 15px;
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 45px 18px;
+            }
+
+            .hero-section h1 {
+                font-size: 30px;
+            }
+
+            .calculator-card {
+                padding: 18px;
+            }
+
+            .page-container {
+                padding: 30px 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-xl navbar-light bg-white shadow-sm sticky-top">
+    <div class="container-fluid px-lg-4">
+
+        <a class="navbar-brand" href="../../index.html">
+            <i class="bi bi-heart-pulse-fill me-2"></i>
+            Life With Hope
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../learn.html">Learn</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../food-guide.html">Food Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../recipes.html">Recipes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../portion-guide.html">Portion Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../meal-planner.html">Meal Planner</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="../tools.html">Health Tools</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../caregiver-center.html">Caregiver Center</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../hope-support.html">Hope &amp; Support</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../my-account.html">My Account</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+
+    <div class="hero-icon">
+        <i class="bi bi-clipboard2-pulse"></i>
+    </div>
+
+    <h1>Medical Laboratory Tools</h1>
+
+    <p>
+        Understand common laboratory tests, learn what your blood and urine
+        results mean, and use educational calculators to explore important
+        health measurements related to kidney function, blood chemistry,
+        diabetes, and cardiovascular health.
+    </p>
+
+</section>
+
+
+<main class="page-container">
+
+    <!-- SEARCH -->
+    <div class="search-wrapper">
+
+        <div class="input-group">
+            <span class="input-group-text bg-white">
+                <i class="bi bi-search"></i>
+            </span>
+
+            <input type="text"
+                   id="labSearch"
+                   class="form-control"
+                   placeholder="Search laboratory tests or calculators...">
+
+            <button class="btn btn-outline-secondary"
+                    type="button"
+                    id="clearSearch">
+                Clear
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- QUICK NAVIGATION -->
+    <section class="mb-5">
+
+        <div class="section-heading">
+            <h2>Laboratory Tool Categories</h2>
+            <p>Choose a category to explore its calculators and references.</p>
+        </div>
+
+        <div class="row g-3" id="categoryContainer">
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="kidney renal egfr creatinine clearance bun uacr upcr">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-droplet-half"></i></div>
+                    <h5>Kidney Function</h5>
+                    <p>Explore kidney filtration estimates, creatinine, and urine protein measurements.</p>
+                    <a href="#kidney-calculators">View Tools <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="blood chemistry electrolytes sodium calcium anion gap osmolality">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-eyedropper"></i></div>
+                    <h5>Blood Chemistry</h5>
+                    <p>Calculate selected electrolyte, calcium, and serum chemistry measurements.</p>
+                    <a href="#chemistry-calculators">View Tools <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="diabetes glucose hba1c average blood sugar">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-activity"></i></div>
+                    <h5>Diabetes &amp; Glucose</h5>
+                    <p>Convert HbA1c values into estimated average glucose.</p>
+                    <a href="#diabetes-calculators">View Tools <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="lipid cholesterol ldl hdl triglycerides">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-heart-pulse"></i></div>
+                    <h5>Lipid Profile</h5>
+                    <p>Calculate estimated LDL cholesterol using a traditional formula.</p>
+                    <a href="#lipid-calculators">View Tools <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="liver ast alt sgpt sgot ratio">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-hospital"></i></div>
+                    <h5>Liver Enzymes</h5>
+                    <p>Explore the AST/ALT ratio from laboratory results.</p>
+                    <a href="#liver-calculators">View Tools <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 searchable-item"
+                 data-search="laboratory reference ranges normal values blood urine tests">
+                <div class="tool-card">
+                    <div class="tool-icon"><i class="bi bi-journal-medical"></i></div>
+                    <h5>Laboratory Reference Guide</h5>
+                    <p>Review common laboratory tests, their purpose, and example reference ranges.</p>
+                    <a href="#laboratory-reference">View Guide <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- KIDNEY CALCULATORS -->
+    <section id="kidney-calculators" class="mb-5">
+
+        <div class="section-heading">
+            <h2><i class="bi bi-droplet-half me-2"></i>Kidney Function Calculators</h2>
+            <p>Educational tools for understanding kidney filtration and urine protein measurements.</p>
+        </div>
+
+
+        <!-- eGFR -->
+        <div class="calculator-card searchable-item"
+             id="egfr-calculator"
+             data-search="egfr estimated glomerular filtration rate kidney function creatinine ckd epi">
+
+            <h4>1. eGFR Calculator</h4>
+
+            <p class="description">
+                Estimates kidney filtration using the 2021 CKD-EPI creatinine equation.
+                This equation uses serum creatinine, age, and sex.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Age (years)</label>
+                    <input type="number" id="egfrAge" class="form-control"
+                           min="18" max="120" placeholder="e.g. 67">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Sex used by the equation</label>
+                    <select id="egfrSex" class="form-select">
+                        <option value="">Select</option>
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Serum Creatinine</label>
+                    <input type="number" id="egfrCreatinine" class="form-control"
+                           min="0.01" step="0.01" placeholder="e.g. 1.5">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Creatinine Unit</label>
+                    <select id="egfrUnit" class="form-select">
+                        <option value="mgdl">mg/dL</option>
+                        <option value="umol">µmol/L</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-primary-custom" onclick="calculateEGFR()">
+                    Calculate eGFR
+                </button>
+
+                <button class="btn btn-outline-custom ms-2" onclick="resetCalculator('egfr')">
+                    Reset
+                </button>
+            </div>
+
+            <div id="egfrResult" class="result-box"></div>
+
+            <p class="formula-note">
+                Formula: 2021 CKD-EPI creatinine equation, without race coefficient.
+                Units: mL/min/1.73 m².
+            </p>
+
+        </div>
+
+
+        <!-- CREATININE CLEARANCE -->
+        <div class="calculator-card searchable-item"
+             id="creatinine-clearance"
+             data-search="creatinine clearance crcl cockcroft gault kidney medication">
+
+            <h4>2. Creatinine Clearance (Cockcroft-Gault)</h4>
+
+            <p class="description">
+                Estimates creatinine clearance using age, body weight, serum creatinine,
+                and the sex coefficient used by the equation.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Age (years)</label>
+                    <input type="number" id="crclAge" class="form-control"
+                           min="18" max="120" placeholder="e.g. 67">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Sex used by the equation</label>
+                    <select id="crclSex" class="form-select">
+                        <option value="">Select</option>
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Body Weight (kg)</label>
+                    <input type="number" id="crclWeight" class="form-control"
+                           min="1" step="0.1" placeholder="e.g. 60">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Serum Creatinine (mg/dL)</label>
+                    <input type="number" id="crclCreatinine" class="form-control"
+                           min="0.01" step="0.01" placeholder="e.g. 1.5">
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-primary-custom" onclick="calculateCrCl()">
+                    Calculate CrCl
+                </button>
+
+                <button class="btn btn-outline-custom ms-2" onclick="resetCalculator('crcl')">
+                    Reset
+                </button>
+            </div>
+
+            <div id="crclResult" class="result-box"></div>
+
+            <p class="formula-note">
+                Formula: [(140 − age) × weight] ÷ (72 × serum creatinine).
+                Multiply by 0.85 for the female coefficient.
+                Result: mL/min.
+            </p>
+
+        </div>
+
+
+        <!-- BUN CREATININE RATIO -->
+        <div class="calculator-card searchable-item"
+             id="bun-creatinine"
+             data-search="bun creatinine ratio blood urea nitrogen kidney">
+
+            <h4>3. BUN / Creatinine Ratio</h4>
+
+            <p class="description">
+                Calculates the ratio between blood urea nitrogen and serum creatinine.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">BUN (mg/dL)</label>
+                    <input type="number" id="bunValue" class="form-control"
+                           min="0" step="0.1" placeholder="e.g. 30">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Creatinine (mg/dL)</label>
+                    <input type="number" id="bunCreatinine" class="form-control"
+                           min="0.01" step="0.01" placeholder="e.g. 1.5">
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-primary-custom" onclick="calculateBUNRatio()">
+                    Calculate Ratio
+                </button>
+
+                <button class="btn btn-outline-custom ms-2" onclick="resetCalculator('bun')">
+                    Reset
+                </button>
+            </div>
+
+            <div id="bunResult" class="result-box"></div>
+
+            <p class="formula-note">
+                Formula: BUN ÷ Creatinine. Interpretation depends on clinical context
+                and is not a standalone kidney diagnosis.
+            </p>
+
+        </div>
+
+
+        <!-- UACR -->
+        <div class="calculator-card searchable-item"
+             id="uacr-calculator"
+             data-search="uacr urine albumin creatinine ratio microalbumin kidney urine">
+
+            <h4>4. Urine Albumin-to-Creatinine Ratio (UACR)</h4>
+
+            <p class="description">
+                Calculates urine albumin relative to urine creatinine.
+                This is commonly used to assess albumin in urine.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Urine Albumin (mg/L)</label>
+                    <input type="number" id="uacrAlbumin" class="form-control"
+                           min="0" step="0.01" placeholder="e.g. 30">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Urine Creatinine (mg/dL)</label>
+                    <input type="number" id="uacrCreatinine" class="form-control"
+                           min="0.01" step="0.01" placeholder="e.g. 100">
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-primary-custom" onclick="calculateUACR()">
+                    Calculate UACR
+                </button>
+
+                <button class="btn btn-outline-custom ms-2" onclick="resetCalculator('uacr')">
+                    Reset
+                </button>
+            </div>
+
+            <div id="uacrResult" class="result-box"></div>
+
+            <p class="formula-note">
+                Formula: Urine albumin (mg/L) ÷ urine creatinine (g/L).
+                Result: mg/g.
+            </p>
+
+        </div>
+
+
+        <!-- UPCR -->
+        <div class="calculator-card searchable-item"
+             id="upcr-calculator"
+             data-search="upcr urine protein creatinine ratio proteinuria">
+
+            <h4>5. Urine Protein-to-Creatinine Ratio (UPCR)</h4>
+
+            <p class="description">
+                Estimates urine protein relative to urine creatinine.
+                The units entered below are mg/L and mg/dL.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Urine Protein (mg/L)</label>
+                    <input type="number" id="upcrProtein" class="form-control"
+                           min="0" step="0.01" placeholder="e.g. 150">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Urine Creatinine (mg/dL)</label>
+                    <input type="number" id="upcrCreatinine" class="form-control"
+                           min="0.01" step="0.01" placeholder="e.g. 100">
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-primary-custom" onclick="calculateUPCR()">
+                    Calculate UPCR
+                </button>
+
+                <button class="btn btn-outline-custom ms-2" onclick="resetCalculator('upcr')">
+                    Reset
+                </button>
+            </div>
+
+            <div id="upcrResult" class="result-box"></div>
+
+            <p class="formula-note">
+                Formula: Urine protein (mg/L) ÷ urine creatinine (g/L).
+                Result: mg/g.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- BLOOD CHEMISTRY -->
+    <section id="chemistry-calculators" class="mb-5">
+
+        <div class="section-heading">
+            <h2><i class="bi bi-eyedropper me-2"></i>Blood Chemistry Calculators</h2>
+            <p>Calculate selected electrolyte and blood chemistry measurements.</p>
+        </div>
+
+
+        <!-- ANION GAP -->
+        <div class="calculator-card searchable-item"
+             id="anion-gap"
+             data-search="anion gap sodium chloride bicarbonate electrolytes metabolic acidosis">
+
+            <h4>6. Anion Gap Calculator</h4>
+
+            <p class="description">
+                Calculates the anion gap using sodium, chloride, and bicarbonate.
+                Potassium is excluded in this version.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">Sodium (Na) mmol/L</label>
+                    <input type="number" id="agSodium" class="form-control" step="0.1">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Chloride (Cl) mmol/L</label>
+                    <input type="number" id="agChloride" class="form-control" step="0.1">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Bicarbonate (HCO₃) mmol/L</label>
+                    <input type="number" id="agBicarbonate" class="form-control" step="0.1">
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-primary-custom" onclick="calculateAnionGap()">
+                    Calculate Anion Gap
+                </button>
+
+                <button class="btn btn-outline-custom ms-2" onclick="resetCalculator('ag')">
+                    Reset
+                </button>
+            </div>
+
+            <div id="agResult" class="result-box"></div>
+
+            <p class="formula-note">
+                Formula: Na − (Cl + HCO₃). Reference ranges depend on the laboratory
+                and whether potassium is included.
+            </p>
+
+        </div>
+
+
+        <!-- CORRECTED CALCIUM -->
+        <div class="calculator-card searchable-item"
+             id="corrected-calcium"
+             data-search="corrected calcium albumin serum calcium">
+
+            <h4>7. Corrected Calcium Calculator</h4>
+
+            <p class="description">
+                Estimates calcium adjusted for albumin using a commonly used formula.
+                This estimate may be inaccurate in advanced CKD and critical illness.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Measured Calcium (mg/dL)</label>
+                    <input type="number" id="calciumValue" class="form-control"
+                           min="0" step="0.1">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Albumin (g/dL)</label>
+                    <input type="number" id="calciumAlbumin" class="form-control"
+                           min="0" step="0.1">
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-primary-custom" onclick="calculateCorrectedCalcium()">
+                    Calculate Corrected Calcium
+                </button>
+
+                <button class="btn btn-outline-custom ms-2" onclick="resetCalculator('calcium')">
+                    Reset
+                </button>
+            </div>
+
+            <div id="calciumResult" class="result-box"></div>
+
+            <p class="formula-note">
+                Formula: Corrected calcium = measured calcium + 0.8 × (4 − albumin).
+                Result: mg/dL.
+            </p>
+
+        </div>
+
+
+        <!-- CORRECTED SODIUM -->
+        <div class="calculator-card searchable-item"
+             id="corrected-sodium"
+             data-search="corrected sodium glucose hyperglycemia serum sodium">
+
+            <h4>8. Corrected Sodium Calculator</h4>
+
+            <p class="description">
+                Estimates sodium corrected for elevated blood glucose using
+                the traditional 1.6 correction factor.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Measured Sodium (mmol/L)</label>
+                    <input type="number" id="sodiumValue" class="form-control"
+                           min="1" step="0.1">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Glucose (mg/dL)</label>
+                    <input type="number" id="sodiumGlucose" class="form-control"
+                           min="0" step="1">
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-primary-custom" onclick="calculateCorrectedSodium()">
+                    Calculate Corrected Sodium
+                </button>
+
+                <button class="btn btn-outline-custom ms-2" onclick="resetCalculator('sodium')">
+                    Reset
+                </button>
+            </div>
+
+            <div id="sodiumResult" class="result-box"></div>
+
+            <p class="formula-note">
+                Formula: Na + 1.6 × [(glucose − 100) ÷ 100], when glucose is above
+                100 mg/dL. Different correction factors may be used clinically.
+            </p>
+
+        </div>
+
+
+        <!-- OSMOLALITY -->
+        <div class="calculator-card searchable-item"
+             id="osmolality"
+             data-search="serum osmolality osmolarity bun sodium glucose">
+
+            <h4>9. Calculated Serum Osmolality</h4>
+
+            <p class="description">
+                Estimates serum osmolality using sodium, glucose, and BUN.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">Sodium (mmol/L)</label>
+                    <input type="number" id="osmSodium" class="form-control"
+                           min="1" step="0.1">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Glucose (mg/dL)</label>
+                    <input type="number" id="osmGlucose" class="form-control"
+                           min="0" step="0.1">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">BUN (mg/dL)</label>
+                    <input type="number" id="osmBUN" class="form-control"
+                           min="0" step="0.1">
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-primary-custom" onclick="calculateOsmolality()">
+                    Calculate Osmolality
+                </button>
+
+                <button class="btn btn-outline-custom ms-2" onclick="resetCalculator('osm')">
+                    Reset
+                </button>
+            </div>
+
+            <div id="osmResult" class="result-box"></div>
+
+            <p class="formula-note">
+                Formula: 2 × Na + (glucose ÷ 18) + (BUN ÷ 2.8).
+                Result: mOsm/kg. This is a calculated estimate, not a measured result.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- DIABETES -->
+    <section id="diabetes-calculators" class="mb-5">
+
+        <div class="section-heading">
+            <h2><i class="bi bi-activity me-2"></i>Diabetes &amp; Glucose Calculators</h2>
+            <p>Understand the relationship between HbA1c and estimated average glucose.</p>
+        </div>
+
+        <div class="calculator-card searchable-item"
+             id="hba1c-calculator"
+             data-search="hba1c estimated average glucose eag diabetes blood sugar">
+
+            <h4>10. HbA1c to Estimated Average Glucose (eAG)</h4>
+
+            <p class="description">
+                Converts HbA1c into estimated average glucose in mg/dL and mmol/L.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">HbA1c (%)</label>
+                    <input type="number" id="hba1cValue" class="form-control"
+                           min="0" max="30" step="0.1" placeholder="e.g. 7.0">
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-primary-custom" onclick="calculateHbA1c()">
+                    Convert HbA1c
+                </button>
+
+                <button class="btn btn-outline-custom ms-2" onclick="resetCalculator('hba1c')">
+                    Reset
+                </button>
+            </div>
+
+            <div id="hba1cResult" class="result-box"></div>
+
+            <p class="formula-note">
+                Formula: eAG (mg/dL) = 28.7 × HbA1c − 46.7.
+                HbA1c may be less reliable in some people with CKD, anemia,
+                altered red blood cell lifespan, or erythropoietin treatment.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- LIPID PROFILE -->
+    <section id="lipid-calculators" class="mb-5">
+
+        <div class="section-heading">
+            <h2><i class="bi bi-heart-pulse me-2"></i>Lipid Profile Calculators</h2>
+            <p>Calculate estimated LDL cholesterol using a traditional formula.</p>
+        </div>
+
+        <div class="calculator-card searchable-item"
+             id="ldl-calculator"
+             data-search="ldl cholesterol hdl triglycerides total cholesterol lipid profile">
+
+            <h4>11. Estimated LDL Cholesterol (Friedewald Formula)</h4>
+
+            <p class="description">
+                Estimates LDL cholesterol using total cholesterol, HDL, and triglycerides.
+                All values must be in mg/dL.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Total Cholesterol (mg/dL)</label>
+                    <input type="number" id="ldlTotal" class="form-control"
+                           min="0" step="0.1">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">HDL Cholesterol (mg/dL)</label>
+                    <input type="number" id="ldlHDL" class="form-control"
+                           min="0" step="0.1">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Triglycerides (mg/dL)</label>
+                    <input type="number" id="ldlTG" class="form-control"
+                           min="0" step="0.1">
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-primary-custom" onclick="calculateLDL()">
+                    Calculate LDL
+                </button>
+
+                <button class="btn btn-outline-custom ms-2" onclick="resetCalculator('ldl')">
+                    Reset
+                </button>
+            </div>
+
+            <div id="ldlResult" class="result-box"></div>
+
+            <p class="formula-note">
+                Formula: LDL = Total Cholesterol − HDL − (Triglycerides ÷ 5).
+                This traditional formula is generally not appropriate when triglycerides
+                are 400 mg/dL or higher and may be less accurate in other situations.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- LIVER ENZYMES -->
+    <section id="liver-calculators" class="mb-5">
+
+        <div class="section-heading">
+            <h2><i class="bi bi-hospital me-2"></i>Liver Enzyme Calculator</h2>
+            <p>Calculate the AST-to-ALT ratio from laboratory values.</p>
+        </div>
+
+        <div class="calculator-card searchable-item"
+             id="ast-alt-calculator"
+             data-search="ast alt ratio sgot sgpt liver enzymes">
+
+            <h4>12. AST / ALT Ratio</h4>
+
+            <p class="description">
+                Calculates the ratio of AST to ALT enzyme values.
+                The ratio alone cannot diagnose liver disease.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">AST / SGOT (U/L)</label>
+                    <input type="number" id="astValue" class="form-control"
+                           min="0" step="0.1">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">ALT / SGPT (U/L)</label>
+                    <input type="number" id="altValue" class="form-control"
+                           min="0.01" step="0.1">
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-primary-custom" onclick="calculateASTALT()">
+                    Calculate AST/ALT Ratio
+                </button>
+
+                <button class="btn btn-outline-custom ms-2" onclick="resetCalculator('ast')">
+                    Reset
+                </button>
+            </div>
+
+            <div id="astResult" class="result-box"></div>
+
+            <p class="formula-note">
+                Formula: AST ÷ ALT. Interpretation requires the actual enzyme levels,
+                medical history, medications, and other relevant tests.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- LABORATORY REFERENCE GUIDE -->
+    <section id="laboratory-reference" class="reference-section">
+
+        <div class="section-heading">
+            <h2><i class="bi bi-journal-medical me-2"></i>Laboratory Reference Guide</h2>
+            <p>
+                Common laboratory tests, their purpose, and example reference ranges.
+                Always prioritize the reference interval printed on the patient's laboratory report.
+            </p>
+        </div>
+
+
+        <div class="warning-box">
+            <strong><i class="bi bi-exclamation-triangle me-2"></i>Important:</strong>
+            Laboratory reference ranges vary by laboratory, testing method, age,
+            sex, pregnancy status, and other factors. The values below are general
+            examples for adults and are not universal diagnostic cutoffs.
+        </div>
+
+
+        <!-- SEARCHABLE TABLE -->
+        <div class="mb-3">
+            <input type="text"
+                   id="referenceSearch"
+                   class="form-control"
+                   placeholder="Search laboratory test, purpose, or category...">
+        </div>
+
+
+        <div class="reference-table-wrapper table-responsive">
+
+            <table class="table table-striped reference-table" id="referenceTable">
+
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Laboratory Test</th>
+                        <th>Purpose</th>
+                        <th>Example Adult Reference Range</th>
+                        <th>Unit</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <!-- KIDNEY FUNCTION -->
+
+                    <tr>
+                        <td><span class="category-label">Kidney</span></td>
+                        <td>Serum Creatinine</td>
+                        <td>Helps assess kidney filtration and muscle metabolism.</td>
+                        <td>Approximately 0.6–1.3</td>
+                        <td>mg/dL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Kidney</span></td>
+                        <td>BUN</td>
+                        <td>Measures nitrogen from urea in the blood.</td>
+                        <td>Approximately 7–20</td>
+                        <td>mg/dL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Kidney</span></td>
+                        <td>eGFR</td>
+                        <td>Estimates the kidney's filtration function.</td>
+                        <td>90 or higher is generally considered normal or high.</td>
+                        <td>mL/min/1.73 m²</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Kidney</span></td>
+                        <td>UACR</td>
+                        <td>Measures urine albumin relative to creatinine.</td>
+                        <td>A1: below 30</td>
+                        <td>mg/g</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Kidney</span></td>
+                        <td>Urine Protein</td>
+                        <td>Checks for protein in urine.</td>
+                        <td>Depends on collection method and laboratory.</td>
+                        <td>mg/dL or mg/24 h</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Kidney</span></td>
+                        <td>Uric Acid</td>
+                        <td>Measures uric acid in the blood.</td>
+                        <td>Female: approximately 2.4–6.0; Male: 3.4–7.0</td>
+                        <td>mg/dL</td>
+                    </tr>
+
+
+                    <!-- ELECTROLYTES -->
+
+                    <tr>
+                        <td><span class="category-label">Electrolytes</span></td>
+                        <td>Sodium (Na)</td>
+                        <td>Helps regulate fluid balance and nerve function.</td>
+                        <td>135–145</td>
+                        <td>mmol/L</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Electrolytes</span></td>
+                        <td>Potassium (K)</td>
+                        <td>Important for muscles and heart electrical activity.</td>
+                        <td>3.5–5.0</td>
+                        <td>mmol/L</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Electrolytes</span></td>
+                        <td>Chloride (Cl)</td>
+                        <td>Helps maintain fluid and acid-base balance.</td>
+                        <td>98–107</td>
+                        <td>mmol/L</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Electrolytes</span></td>
+                        <td>Bicarbonate (HCO₃)</td>
+                        <td>Helps assess acid-base balance.</td>
+                        <td>22–29</td>
+                        <td>mmol/L</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Electrolytes</span></td>
+                        <td>Calcium (Total)</td>
+                        <td>Important for bones, muscles, and nerves.</td>
+                        <td>8.5–10.5</td>
+                        <td>mg/dL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Electrolytes</span></td>
+                        <td>Ionized Calcium</td>
+                        <td>Measures the biologically active calcium.</td>
+                        <td>Approximately 4.5–5.6</td>
+                        <td>mg/dL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Electrolytes</span></td>
+                        <td>Magnesium</td>
+                        <td>Supports nerve, muscle, and heart function.</td>
+                        <td>1.7–2.2</td>
+                        <td>mg/dL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Electrolytes</span></td>
+                        <td>Phosphorus</td>
+                        <td>Important for bones, energy, and cell function.</td>
+                        <td>2.5–4.5</td>
+                        <td>mg/dL</td>
+                    </tr>
+
+
+                    <!-- DIABETES -->
+
+                    <tr>
+                        <td><span class="category-label">Diabetes</span></td>
+                        <td>Fasting Blood Glucose</td>
+                        <td>Measures blood sugar after fasting.</td>
+                        <td>70–99</td>
+                        <td>mg/dL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Diabetes</span></td>
+                        <td>HbA1c</td>
+                        <td>Reflects average blood glucose over approximately 2–3 months.</td>
+                        <td>Below 5.7% is generally normal.</td>
+                        <td>%</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Diabetes</span></td>
+                        <td>Random Blood Glucose</td>
+                        <td>Measures blood glucose at any time.</td>
+                        <td>Depends on meal timing and clinical context.</td>
+                        <td>mg/dL</td>
+                    </tr>
+
+
+                    <!-- LIPID PROFILE -->
+
+                    <tr>
+                        <td><span class="category-label">Lipid</span></td>
+                        <td>Total Cholesterol</td>
+                        <td>Measures total cholesterol in the blood.</td>
+                        <td>Desirable: below 200</td>
+                        <td>mg/dL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Lipid</span></td>
+                        <td>LDL Cholesterol</td>
+                        <td>Helps assess cardiovascular risk.</td>
+                        <td>Below 100 is often considered optimal for lower-risk adults.</td>
+                        <td>mg/dL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Lipid</span></td>
+                        <td>HDL Cholesterol</td>
+                        <td>High-density lipoprotein cholesterol.</td>
+                        <td>Generally above 40 in men and 50 in women.</td>
+                        <td>mg/dL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Lipid</span></td>
+                        <td>Triglycerides</td>
+                        <td>Measures a type of fat in the blood.</td>
+                        <td>Below 150</td>
+                        <td>mg/dL</td>
+                    </tr>
+
+
+                    <!-- LIVER FUNCTION -->
+
+                    <tr>
+                        <td><span class="category-label">Liver</span></td>
+                        <td>AST / SGOT</td>
+                        <td>Enzyme found in liver, muscle, and other tissues.</td>
+                        <td>Approximately 10–40</td>
+                        <td>U/L</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Liver</span></td>
+                        <td>ALT / SGPT</td>
+                        <td>Enzyme commonly used to assess liver cell injury.</td>
+                        <td>Approximately 7–56</td>
+                        <td>U/L</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Liver</span></td>
+                        <td>ALP</td>
+                        <td>Enzyme associated with liver and bone conditions.</td>
+                        <td>Approximately 44–147</td>
+                        <td>U/L</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Liver</span></td>
+                        <td>Total Bilirubin</td>
+                        <td>Measures bilirubin from red blood cell breakdown.</td>
+                        <td>Approximately 0.1–1.2</td>
+                        <td>mg/dL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Liver</span></td>
+                        <td>Albumin</td>
+                        <td>Measures a major protein produced by the liver.</td>
+                        <td>3.5–5.0</td>
+                        <td>g/dL</td>
+                    </tr>
+
+
+                    <!-- CBC -->
+
+                    <tr>
+                        <td><span class="category-label">CBC</span></td>
+                        <td>Hemoglobin (Female)</td>
+                        <td>Measures oxygen-carrying protein in red blood cells.</td>
+                        <td>Approximately 12.0–15.5</td>
+                        <td>g/dL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">CBC</span></td>
+                        <td>Hemoglobin (Male)</td>
+                        <td>Measures oxygen-carrying protein in red blood cells.</td>
+                        <td>Approximately 13.5–17.5</td>
+                        <td>g/dL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">CBC</span></td>
+                        <td>Hematocrit (Female)</td>
+                        <td>Percentage of blood volume made up of red blood cells.</td>
+                        <td>Approximately 36–46</td>
+                        <td>%</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">CBC</span></td>
+                        <td>Hematocrit (Male)</td>
+                        <td>Percentage of blood volume made up of red blood cells.</td>
+                        <td>Approximately 41–53</td>
+                        <td>%</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">CBC</span></td>
+                        <td>WBC</td>
+                        <td>Measures white blood cells involved in immune defense.</td>
+                        <td>4,000–11,000</td>
+                        <td>cells/µL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">CBC</span></td>
+                        <td>Platelets</td>
+                        <td>Helps assess blood clotting capacity.</td>
+                        <td>150,000–450,000</td>
+                        <td>cells/µL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">CBC</span></td>
+                        <td>MCV</td>
+                        <td>Average size of red blood cells.</td>
+                        <td>80–100</td>
+                        <td>fL</td>
+                    </tr>
+
+
+                    <!-- IRON STUDIES -->
+
+                    <tr>
+                        <td><span class="category-label">Iron</span></td>
+                        <td>Ferritin</td>
+                        <td>Reflects stored iron, but also rises with inflammation.</td>
+                        <td>Varies by sex and laboratory.</td>
+                        <td>ng/mL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Iron</span></td>
+                        <td>Serum Iron</td>
+                        <td>Measures circulating iron.</td>
+                        <td>Approximately 60–170</td>
+                        <td>µg/dL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Iron</span></td>
+                        <td>TIBC</td>
+                        <td>Measures the blood's capacity to bind iron.</td>
+                        <td>Approximately 240–450</td>
+                        <td>µg/dL</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Iron</span></td>
+                        <td>Transferrin Saturation (TSAT)</td>
+                        <td>Estimates the percentage of transferrin carrying iron.</td>
+                        <td>Approximately 20–50%</td>
+                        <td>%</td>
+                    </tr>
+
+
+                    <!-- THYROID -->
+
+                    <tr>
+                        <td><span class="category-label">Thyroid</span></td>
+                        <td>TSH</td>
+                        <td>Helps evaluate thyroid regulation.</td>
+                        <td>Approximately 0.4–4.0</td>
+                        <td>mIU/L</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Thyroid</span></td>
+                        <td>Free T4</td>
+                        <td>Measures free thyroxine hormone.</td>
+                        <td>Approximately 0.8–1.8</td>
+                        <td>ng/dL</td>
+                    </tr>
+
+
+                    <!-- URINALYSIS -->
+
+                    <tr>
+                        <td><span class="category-label">Urinalysis</span></td>
+                        <td>Urine Specific Gravity</td>
+                        <td>Measures urine concentration.</td>
+                        <td>Approximately 1.005–1.030</td>
+                        <td>Unitless</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Urinalysis</span></td>
+                        <td>Urine pH</td>
+                        <td>Measures urine acidity or alkalinity.</td>
+                        <td>Approximately 4.5–8.0</td>
+                        <td>pH</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Urinalysis</span></td>
+                        <td>Urine Protein</td>
+                        <td>Checks for protein in urine.</td>
+                        <td>Usually negative or trace on dipstick.</td>
+                        <td>Qualitative</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Urinalysis</span></td>
+                        <td>Urine Glucose</td>
+                        <td>Checks for glucose in urine.</td>
+                        <td>Usually negative</td>
+                        <td>Qualitative</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Urinalysis</span></td>
+                        <td>Urine RBC</td>
+                        <td>Checks for red blood cells in urine.</td>
+                        <td>Often 0–2</td>
+                        <td>cells/HPF</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="category-label">Urinalysis</span></td>
+                        <td>Urine WBC</td>
+                        <td>Checks for white blood cells in urine.</td>
+                        <td>Often 0–5</td>
+                        <td>cells/HPF</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="formula-note mt-3">
+            HPF means high-power field. Reference ranges shown are examples only.
+            Some tests require different units or interpretation methods.
+        </p>
+
+    </section>
+
+
+    <!-- IMPORTANT INFORMATION -->
+    <section class="mt-5">
+
+        <div class="section-heading">
+            <h2>Understanding Your Laboratory Results</h2>
+            <p>Important reminders when reviewing laboratory reports.</p>
+        </div>
+
+        <div class="info-box">
+
+            <h5><i class="bi bi-info-circle me-2"></i>Laboratory results should be interpreted together</h5>
+
+            <p class="mb-0">
+                A single laboratory value does not always show the complete health
+                picture. Doctors consider symptoms, medical history, medications,
+                physical examination, and other laboratory results.
+            </p>
+
+        </div>
+
+        <div class="warning-box">
+
+            <h5><i class="bi bi-exclamation-triangle me-2"></i>Special reminder for people with CKD</h5>
+
+            <p class="mb-0">
+                Kidney function, electrolytes, hemoglobin, calcium, phosphorus,
+                albumin, and urine albumin may need regular monitoring.
+                The appropriate monitoring schedule and treatment targets should
+                be determined by the healthcare team.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- DISCLAIMER -->
+    <section class="disclaimer">
+
+        <h5>
+            <i class="bi bi-shield-exclamation me-2"></i>
+            Medical Disclaimer
+        </h5>
+
+        <p class="mb-0">
+            The calculators and laboratory reference values on this page are
+            intended for educational and informational purposes only.
+            They are not a substitute for professional medical advice,
+            diagnosis, or treatment. Calculated values are estimates and may
+            not be appropriate for every patient. Always consult a qualified
+            healthcare professional when interpreting laboratory results
+            or making healthcare decisions.
+        </p>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+    <p class="mb-1">
+        <strong>Life With Hope</strong>
+    </p>
+
+    <p class="mb-1">
+        Supporting individuals and families living with Chronic Kidney Disease.
+    </p>
+
+    <small>
+        &copy; <span id="currentYear"></span> Life With Hope. All rights reserved.
+    </small>
+</footer>
+
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+
+    // ==========================================
+    // GENERAL FUNCTIONS
+    // ==========================================
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+
+    function getNumber(id) {
+        const value = document.getElementById(id).value.trim();
+
+        if (value === "") {
+            return NaN;
+        }
+
+        return Number(value);
+    }
+
+
+    function showResult(id, html, type = "") {
+        const box = document.getElementById(id);
+
+        box.style.display = "block";
+        box.className = "result-box";
+
+        if (type) {
+            box.classList.add(type);
+        }
+
+        box.innerHTML = html;
+    }
+
+
+    function showInputError(id, message) {
+        showResult(
+            id,
+            `<strong>Unable to calculate.</strong><p>${message}</p>`,
+            "danger"
+        );
+    }
+
+
+    function resetCalculator(prefix) {
+
+        const result = document.getElementById(prefix + "Result");
+
+        if (result) {
+            result.style.display = "none";
+            result.innerHTML = "";
+        }
+
+        const card = result ? result.closest(".calculator-card") : null;
+
+        if (card) {
+            card.querySelectorAll("input").forEach(input => {
+                input.value = "";
+            });
+
+            card.querySelectorAll("select").forEach(select => {
+                select.selectedIndex = 0;
+            });
+        }
+    }
+
+
+    // ==========================================
+    // 1. eGFR - CKD-EPI 2021
+    // ==========================================
+
+    function calculateEGFR() {
+
+        const age = getNumber("egfrAge");
+        const sex = document.getElementById("egfrSex").value;
+        let creatinine = getNumber("egfrCreatinine");
+        const unit = document.getElementById("egfrUnit").value;
+
+        if (!Number.isFinite(age) || age < 18 || age > 120 ||
+            !Number.isFinite(creatinine) || creatinine <= 0 ||
+            !sex) {
+
+            return showInputError(
+                "egfrResult",
+                "Enter a valid age, sex, and serum creatinine."
+            );
+        }
+
+        if (unit === "umol") {
+            creatinine = creatinine / 88.4;
+        }
+
+        const k = sex === "female" ? 0.7 : 0.9;
+        const alpha = sex === "female" ? -0.241 : -0.302;
+        const femaleFactor = sex === "female" ? 1.012 : 1;
+
+        const ratio = creatinine / k;
+
+        const egfr =
+            142 *
+            Math.pow(Math.min(ratio, 1), alpha) *
+            Math.pow(Math.max(ratio, 1), -1.200) *
+            Math.pow(0.9938, age) *
+            femaleFactor;
+
+        let category = "";
+        let type = "";
+
+        if (egfr >= 90) {
+            category = "G1 - Normal or high";
+        } else if (egfr >= 60) {
+            category = "G2 - Mildly decreased";
+        } else if (egfr >= 45) {
+            category = "G3a - Mildly to moderately decreased";
+        } else if (egfr >= 30) {
+            category = "G3b - Moderately to severely decreased";
+        } else if (egfr >= 15) {
+            category = "G4 - Severely decreased";
+            type = "warning";
+        } else {
+            category = "G5 - Kidney failure range";
+            type = "danger";
+        }
+
+        showResult(
+            "egfrResult",
+            `
+                <p>Estimated eGFR</p>
+                <div class="result-value">${egfr.toFixed(1)}
+                <small>mL/min/1.73 m²</small></div>
+                <p><strong>eGFR category:</strong> ${category}</p>
+                <p class="small mb-0">
+                    This is an estimate. CKD classification requires evidence
+                    of kidney abnormalities lasting at least 3 months.
+                    Albuminuria and other clinical findings also matter.
+                </p>
+            `,
+            type
+        );
+    }
+
+
+    // ==========================================
+    // 2. CREATININE CLEARANCE
+    // ==========================================
+
+    function calculateCrCl() {
+
+        const age = getNumber("crclAge");
+        const weight = getNumber("crclWeight");
+        const creatinine = getNumber("crclCreatinine");
+        const sex = document.getElementById("crclSex").value;
+
+        if (!Number.isFinite(age) || age < 18 || age > 120 ||
+            !Number.isFinite(weight) || weight <= 0 ||
+            !Number.isFinite(creatinine) || creatinine <= 0 ||
+            !sex) {
+
+            return showInputError(
+                "crclResult",
+                "Enter valid age, weight, serum creatinine, and sex."
+            );
+        }
+
+        let crcl =
+            ((140 - age) * weight) /
+            (72 * creatinine);
+
+        if (sex === "female") {
+            crcl = crcl * 0.85;
+        }
+
+        showResult(
+            "crclResult",
+            `
+                <p>Estimated Creatinine Clearance</p>
+                <div class="result-value">${crcl.toFixed(1)}
+                <small>mL/min</small></div>
+                <p class="small mb-0">
+                    Cockcroft-Gault is an estimate and uses body weight.
+                    The appropriate weight selection may vary, especially
+                    in people with obesity, low muscle mass, or fluid retention.
+                </p>
+            `
+        );
+    }
+
+
+    // ==========================================
+    // 3. BUN / CREATININE RATIO
+    // ==========================================
+
+    function calculateBUNRatio() {
+
+        const bun = getNumber("bunValue");
+        const creatinine = getNumber("bunCreatinine");
+
+        if (!Number.isFinite(bun) || bun < 0 ||
+            !Number.isFinite(creatinine) || creatinine <= 0) {
+
+            return showInputError(
+                "bunResult",
+                "Enter a valid BUN and creatinine value."
+            );
+        }
+
+        const ratio = bun / creatinine;
+
+        showResult(
+            "bunResult",
+            `
+                <p>BUN / Creatinine Ratio</p>
+                <div class="result-value">${ratio.toFixed(2)} : 1</div>
+                <p class="small mb-0">
+                    The ratio can be influenced by hydration, protein intake,
+                    gastrointestinal bleeding, medications, and other conditions.
+                    It cannot determine kidney function by itself.
+                </p>
+            `
+        );
+    }
+
+
+    // ==========================================
+    // 4. UACR
+    // ==========================================
+
+    function calculateUACR() {
+
+        const albumin = getNumber("uacrAlbumin");
+        const creatinine = getNumber("uacrCreatinine");
+
+        if (!Number.isFinite(albumin) || albumin < 0 ||
+            !Number.isFinite(creatinine) || creatinine <= 0) {
+
+            return showInputError(
+                "uacrResult",
+                "Enter valid urine albumin and urine creatinine values."
+            );
+        }
+
+        // mg/dL to g/L = multiply by 0.01
+        const creatinineGL = creatinine * 0.01;
+
+        const uacr = albumin / creatinineGL;
+
+        let category = "";
+        let type = "";
+
+        if (uacr < 30) {
+            category = "A1 - Normal to mildly increased";
+        } else if (uacr <= 300) {
+            category = "A2 - Moderately increased";
+            type = "warning";
+        } else {
+            category = "A3 - Severely increased";
+            type = "danger";
+        }
+
+        showResult(
+            "uacrResult",
+            `
+                <p>Urine Albumin-to-Creatinine Ratio</p>
+                <div class="result-value">${uacr.toFixed(1)}
+                <small>mg/g</small></div>
+                <p><strong>Albuminuria category:</strong> ${category}</p>
+                <p class="small mb-0">
+                    An abnormal result should be confirmed and interpreted
+                    with other kidney findings. Persistent albuminuria over
+                    at least 3 months may indicate chronic kidney damage.
+                </p>
+            `,
+            type
+        );
+    }
+
+
+    // ==========================================
+    // 5. UPCR
+    // ==========================================
+
+    function calculateUPCR() {
+
+        const protein = getNumber("upcrProtein");
+        const creatinine = getNumber("upcrCreatinine");
+
+        if (!Number.isFinite(protein) || protein < 0 ||
+            !Number.isFinite(creatinine) || creatinine <= 0) {
+
+            return showInputError(
+                "upcrResult",
+                "Enter valid urine protein and urine creatinine values."
+            );
+        }
+
+        const creatinineGL = creatinine * 0.01;
+        const upcr = protein / creatinineGL;
+
+        showResult(
+            "upcrResult",
+            `
+                <p>Urine Protein-to-Creatinine Ratio</p>
+                <div class="result-value">${upcr.toFixed(1)}
+                <small>mg/g</small></div>
+                <p class="small mb-0">
+                    Interpretation depends on the laboratory method,
+                    collection type, and clinical situation. A UPCR result
+                    is not interchangeable with UACR.
+                </p>
+            `
+        );
+    }
+
+
+    // ==========================================
+    // 6. ANION GAP
+    // ==========================================
+
+    function calculateAnionGap() {
+
+        const sodium = getNumber("agSodium");
+        const chloride = getNumber("agChloride");
+        const bicarbonate = getNumber("agBicarbonate");
+
+        if (![sodium, chloride, bicarbonate].every(Number.isFinite) ||
+            sodium <= 0 || chloride < 0 || bicarbonate < 0) {
+
+            return showInputError(
+                "agResult",
+                "Enter valid sodium, chloride, and bicarbonate values."
+            );
+        }
+
+        const gap = sodium - (chloride + bicarbonate);
+
+        showResult(
+            "agResult",
+            `
+                <p>Calculated Anion Gap</p>
+                <div class="result-value">${gap.toFixed(1)}
+                <small>mmol/L</small></div>
+                <p class="small mb-0">
+                    The result must be interpreted using the laboratory's
+                    reference interval and albumin level. Low albumin can
+                    lower the measured anion gap.
+                </p>
+            `
+        );
+    }
+
+
+    // ==========================================
+    // 7. CORRECTED CALCIUM
+    // ==========================================
+
+    function calculateCorrectedCalcium() {
+
+        const calcium = getNumber("calciumValue");
+        const albumin = getNumber("calciumAlbumin");
+
+        if (!Number.isFinite(calcium) || calcium <= 0 ||
+            !Number.isFinite(albumin) || albumin <= 0) {
+
+            return showInputError(
+                "calciumResult",
+                "Enter valid calcium and albumin values."
+            );
+        }
+
+        const corrected = calcium + (0.8 * (4 - albumin));
+
+        showResult(
+            "calciumResult",
+            `
+                <p>Estimated Corrected Calcium</p>
+                <div class="result-value">${corrected.toFixed(2)}
+                <small>mg/dL</small></div>
+                <p class="small mb-0">
+                    Albumin-correction formulas may be inaccurate, especially
+                    in advanced CKD or serious illness. Ionized calcium may
+                    be more useful when accurate calcium assessment is needed.
+                </p>
+            `
+        );
+    }
+
+
+    // ==========================================
+    // 8. CORRECTED SODIUM
+    // ==========================================
+
+    function calculateCorrectedSodium() {
+
+        const sodium = getNumber("sodiumValue");
+        const glucose = getNumber("sodiumGlucose");
+
+        if (!Number.isFinite(sodium) || sodium <= 0 ||
+            !Number.isFinite(glucose) || glucose < 0) {
+
+            return showInputError(
+                "sodiumResult",
+                "Enter valid sodium and glucose values."
+            );
+        }
+
+        const correction = glucose > 100
+            ? 1.6 * ((glucose - 100) / 100)
+            : 0;
+
+        const corrected = sodium + correction;
+
+        showResult(
+            "sodiumResult",
+            `
+                <p>Estimated Corrected Sodium</p>
+                <div class="result-value">${corrected.toFixed(1)}
+                <small>mmol/L</small></div>
+                <p>Correction applied: ${correction.toFixed(2)} mmol/L</p>
+                <p class="small mb-0">
+                    This is an estimate. Other correction factors may be used
+                    depending on the glucose level and clinical context.
+                </p>
+            `
+        );
+    }
+
+
+    // ==========================================
+    // 9. SERUM OSMOLALITY
+    // ==========================================
+
+    function calculateOsmolality() {
+
+        const sodium = getNumber("osmSodium");
+        const glucose = getNumber("osmGlucose");
+        const bun = getNumber("osmBUN");
+
+        if (![sodium, glucose, bun].every(Number.isFinite) ||
+            sodium <= 0 || glucose < 0 || bun < 0) {
+
+            return showInputError(
+                "osmResult",
+                "Enter valid sodium, glucose, and BUN values."
+            );
+        }
+
+        const osm =
+            (2 * sodium) +
+            (glucose / 18) +
+            (bun / 2.8);
+
+        showResult(
+            "osmResult",
+            `
+                <p>Calculated Serum Osmolality</p>
+                <div class="result-value">${osm.toFixed(1)}
+                <small>mOsm/kg</small></div>
+                <p class="small mb-0">
+                    This is calculated osmolality, not measured osmolality.
+                    A clinician may compare it with a measured result
+                    when evaluating an osmolar gap.
+                </p>
+            `
+        );
+    }
+
+
+    // ==========================================
+    // 10. HbA1c TO eAG
+    // ==========================================
+
+    function calculateHbA1c() {
+
+        const hba1c = getNumber("hba1cValue");
+
+        if (!Number.isFinite(hba1c) || hba1c <= 0 || hba1c > 30) {
+
+            return showInputError(
+                "hba1cResult",
+                "Enter a valid HbA1c percentage."
+            );
+        }
+
+        const eag = (28.7 * hba1c) - 46.7;
+        const mmol = eag / 18;
+
+        showResult(
+            "hba1cResult",
+            `
+                <p>Estimated Average Glucose</p>
+                <div class="result-value">${eag.toFixed(1)}
+                <small>mg/dL</small></div>
+                <p><strong>Equivalent:</strong> ${mmol.toFixed(2)} mmol/L</p>
+                <p class="small mb-0">
+                    This is an estimated average, not a current blood glucose
+                    measurement. HbA1c may be less reliable in some people
+                    with advanced CKD, anemia, or erythropoietin treatment.
+                </p>
+            `
+        );
+    }
+
+
+    // ==========================================
+    // 11. LDL - FRIEDEWALD
+    // ==========================================
+
+    function calculateLDL() {
+
+        const total = getNumber("ldlTotal");
+        const hdl = getNumber("ldlHDL");
+        const tg = getNumber("ldlTG");
+
+        if (![total, hdl, tg].every(Number.isFinite) ||
+            total < 0 || hdl < 0 || tg < 0 || hdl > total) {
+
+            return showInputError(
+                "ldlResult",
+                "Enter valid lipid values. HDL should not exceed total cholesterol."
+            );
+        }
+
+        if (tg >= 400) {
+            return showInputError(
+                "ldlResult",
+                "The Friedewald formula is not recommended when triglycerides are 400 mg/dL or higher. Use a laboratory-reported or clinician-selected LDL method."
+            );
+        }
+
+        const ldl = total - hdl - (tg / 5);
+
+        if (ldl < 0) {
+            return showInputError(
+                "ldlResult",
+                "These values produce a negative estimated LDL. Check the laboratory values."
+            );
+        }
+
+        showResult(
+            "ldlResult",
+            `
+                <p>Estimated LDL Cholesterol</p>
+                <div class="result-value">${ldl.toFixed(1)}
+                <small>mg/dL</small></div>
+                <p class="small mb-0">
+                    This is an estimate using the Friedewald formula.
+                    LDL treatment goals depend on individual cardiovascular
+                    risk and should be discussed with a healthcare professional.
+                </p>
+            `
+        );
+    }
+
+
+    // ==========================================
+    // 12. AST / ALT RATIO
+    // ==========================================
+
+    function calculateASTALT() {
+
+        const ast = getNumber("astValue");
+        const alt = getNumber("altValue");
+
+        if (!Number.isFinite(ast) || ast < 0 ||
+            !Number.isFinite(alt) || alt <= 0) {
+
+            return showInputError(
+                "astResult",
+                "Enter valid AST and ALT values. ALT must be greater than zero."
+            );
+        }
+
+        const ratio = ast / alt;
+
+        showResult(
+            "astResult",
+            `
+                <p>AST / ALT Ratio</p>
+                <div class="result-value">${ratio.toFixed(2)}</div>
+                <p class="small mb-0">
+                    The ratio is only one part of liver enzyme interpretation.
+                    Consider the actual AST and ALT values, other liver tests,
+                    medications, alcohol exposure, and clinical history.
+                </p>
+            `
+        );
+    }
+
+
+    // ==========================================
+    // MAIN TOOL SEARCH
+    // ==========================================
+
+    const labSearch = document.getElementById("labSearch");
+    const clearSearch = document.getElementById("clearSearch");
+
+    labSearch.addEventListener("input", function() {
+
+        const query = this.value.toLowerCase().trim();
+
+        const items = document.querySelectorAll(
+            "#categoryContainer .searchable-item, .calculator-card.searchable-item"
+        );
+
+        let visibleCount = 0;
+
+        items.forEach(item => {
+
+            const text = (
+                item.innerText + " " +
+                (item.dataset.search || "")
+            ).toLowerCase();
+
+            const matches = text.includes(query);
+
+            item.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visibleCount++;
+            }
+        });
+
+        const noResults = document.getElementById("noToolResults");
+
+        if (noResults) {
+            noResults.style.display = visibleCount === 0 ? "block" : "none";
+        }
+    });
+
+
+    clearSearch.addEventListener("click", function() {
+
+        labSearch.value = "";
+
+        document.querySelectorAll(
+            "#categoryContainer .searchable-item, .calculator-card.searchable-item"
+        ).forEach(item => {
+            item.style.display = "";
+        });
+
+        const noResults = document.getElementById("noToolResults");
+
+        if (noResults) {
+            noResults.style.display = "none";
+        }
+    });
+
+
+    // ==========================================
+    // LABORATORY REFERENCE SEARCH
+    // ==========================================
+
+    const referenceSearch = document.getElementById("referenceSearch");
+
+    referenceSearch.addEventListener("input", function() {
+
+        const query = this.value.toLowerCase().trim();
+
+        const rows = document.querySelectorAll(
+            "#referenceTable tbody tr"
+        );
+
+        rows.forEach(row => {
+
+            const text = row.innerText.toLowerCase();
+
+            row.style.display = text.includes(query) ? "" : "none";
+        });
+    });
+
+</script>
+
+</body>
+</html>

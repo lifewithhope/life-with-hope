@@ -1,0 +1,1650 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Health Calculators | Life With Hope</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Main Website CSS -->
+    <link href="../../assets/css/style.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #168b83;
+            --primary-dark: #106c66;
+            --light: #eaf7f5;
+            --background: #f7fafc;
+            --text: #263238;
+            --muted: #6c757d;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            color: var(--primary) !important;
+            font-weight: 700;
+        }
+
+        .navbar .nav-link {
+            color: #374151;
+            font-weight: 500;
+            padding: 10px 12px !important;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: var(--primary) !important;
+        }
+
+        /* HERO */
+
+        .page-hero {
+            background: linear-gradient(135deg, #e8f7f5, #f5fbff);
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        .page-hero .hero-icon {
+            font-size: 45px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .page-hero h1 {
+            color: var(--primary-dark);
+            font-weight: 800;
+        }
+
+        .page-hero p {
+            max-width: 750px;
+            margin: 12px auto 0;
+            color: #5c6b73;
+            line-height: 1.7;
+        }
+
+        /* BREADCRUMB */
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* CALCULATOR CARDS */
+
+        .calculator-card {
+            background: white;
+            border: 1px solid #e5eeee;
+            border-radius: 15px;
+            padding: 25px;
+            height: 100%;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+        }
+
+        .calculator-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 20px;
+        }
+
+        .calculator-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light);
+            color: var(--primary);
+            border-radius: 12px;
+            font-size: 23px;
+        }
+
+        .calculator-heading h4 {
+            font-size: 19px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .calculator-heading small {
+            color: var(--muted);
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-control,
+        .form-select {
+            min-height: 44px;
+            border-color: #dce5e5;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(22,139,131,0.12);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .calculate-btn:hover {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        .result-box {
+            display: none;
+            background: var(--light);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 18px;
+        }
+
+        .result-value {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .result-description {
+            font-size: 14px;
+            color: #52636a;
+            margin-top: 5px;
+        }
+
+        .result-error {
+            display: none;
+            color: #b02a37;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        /* INFORMATION BOXES */
+
+        .info-box {
+            background: white;
+            border: 1px solid #e5eeee;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .info-box h5 {
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .info-box p,
+        .info-box li {
+            color: #5c6b73;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .warning-box {
+            background: #fff8e6;
+            border-left: 5px solid #e6ad35;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .warning-box h6 {
+            color: #8a6414;
+            font-weight: 700;
+        }
+
+        .warning-box p {
+            color: #6c5a35;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* FOOTER */
+
+        .page-footer {
+            background: #173b42;
+            color: white;
+            padding: 30px 15px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .page-footer p {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .page-hero {
+                padding: 45px 15px;
+            }
+
+            .page-hero h1 {
+                font-size: 29px;
+            }
+
+            .calculator-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION BAR
+========================= -->
+
+<nav class="navbar navbar-expand-xl navbar-light bg-white shadow-sm sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="../../index.html">
+            <i class="bi bi-heart-pulse-fill me-2"></i>
+            Life With Hope
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-xl-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../learn.html">Learn</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../food-guide.html">Food Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../recipes.html">Recipes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../portion-guide.html">Portion Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../meal-planner.html">Meal Planner</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="../tools.html">Health Tools</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../caregiver-center.html">Caregiver Center</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../hope-support.html">Hope &amp; Support</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../my-account.html">My Account</a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- =========================
+     HERO SECTION
+========================= -->
+
+<section class="page-hero">
+
+    <div class="container">
+
+        <div class="hero-icon">
+            <i class="bi bi-calculator"></i>
+        </div>
+
+        <h1>Health Calculators</h1>
+
+        <p>
+            Use these calculators to estimate selected health measurements
+            and understand common health-related calculations.
+            Enter your information to see the calculated results.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main class="container py-4">
+
+    <!-- BREADCRUMB -->
+
+    <nav aria-label="breadcrumb" class="mb-4">
+
+        <ol class="breadcrumb">
+
+            <li class="breadcrumb-item">
+                <a href="../tools.html">Health Tools</a>
+            </li>
+
+            <li class="breadcrumb-item active" aria-current="page">
+                Health Calculators
+            </li>
+
+        </ol>
+
+    </nav>
+
+
+    <!-- INTRODUCTION -->
+
+    <div class="info-box">
+
+        <h5>
+            <i class="bi bi-info-circle me-2"></i>
+            About Health Calculators
+        </h5>
+
+        <p class="mb-0">
+            Health calculators use mathematical formulas to estimate
+            selected health measurements. Results may vary depending
+            on the formula used, individual characteristics, and
+            medical conditions. These calculators are intended for
+            educational purposes and should not replace professional
+            medical evaluation.
+        </p>
+
+    </div>
+
+
+    <!-- =================================
+         1. BMI CALCULATOR
+    ================================== -->
+
+    <section class="mb-4" id="bmi-calculator">
+
+        <div class="calculator-card">
+
+            <div class="calculator-heading">
+
+                <div class="calculator-icon">
+                    <i class="bi bi-person-standing"></i>
+                </div>
+
+                <div>
+                    <h4>BMI Calculator</h4>
+                    <small>Body Mass Index</small>
+                </div>
+
+            </div>
+
+            <p class="text-muted small">
+                Estimates body mass index using weight and height.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="bmiWeight">
+                        Weight (kg)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="bmiWeight"
+                           min="1"
+                           max="500"
+                           step="0.1"
+                           placeholder="Example: 60">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="bmiHeight">
+                        Height (cm)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="bmiHeight"
+                           min="50"
+                           max="250"
+                           step="0.1"
+                           placeholder="Example: 165">
+
+                </div>
+
+            </div>
+
+            <button class="calculate-btn" onclick="calculateBMI()">
+                Calculate BMI
+            </button>
+
+            <div class="result-error" id="bmiError"></div>
+
+            <div class="result-box" id="bmiResult">
+
+                <div class="small text-muted">Your BMI</div>
+
+                <div class="result-value" id="bmiValue"></div>
+
+                <div class="result-description" id="bmiCategory"></div>
+
+                <div class="result-description" id="bmiExplanation"></div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                Adult BMI categories are screening references and may
+                not be appropriate for children, pregnancy, or all
+                populations. BMI does not directly measure body fat
+                or nutritional status.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         2. IDEAL BODY WEIGHT
+    ================================== -->
+
+    <section class="mb-4" id="ibw-calculator">
+
+        <div class="calculator-card">
+
+            <div class="calculator-heading">
+
+                <div class="calculator-icon">
+                    <i class="bi bi-person-check"></i>
+                </div>
+
+                <div>
+                    <h4>Ideal Body Weight Calculator</h4>
+                    <small>Devine Formula</small>
+                </div>
+
+            </div>
+
+            <p class="text-muted small">
+                Estimates ideal body weight using the Devine formula.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="ibwSex">
+                        Formula reference
+                    </label>
+
+                    <select class="form-select" id="ibwSex">
+
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="ibwHeight">
+                        Height (cm)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="ibwHeight"
+                           min="100"
+                           max="250"
+                           step="0.1"
+                           placeholder="Example: 165">
+
+                </div>
+
+            </div>
+
+            <button class="calculate-btn" onclick="calculateIBW()">
+                Calculate Ideal Body Weight
+            </button>
+
+            <div class="result-error" id="ibwError"></div>
+
+            <div class="result-box" id="ibwResult">
+
+                <div class="small text-muted">
+                    Estimated Ideal Body Weight
+                </div>
+
+                <div class="result-value" id="ibwValue"></div>
+
+                <div class="result-description" id="ibwExplanation"></div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                This is a formula-based reference, not a required
+                personal weight target. It does not account for
+                body composition, age, or individual medical needs.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         3. BMR CALCULATOR
+    ================================== -->
+
+    <section class="mb-4" id="bmr-calculator">
+
+        <div class="calculator-card">
+
+            <div class="calculator-heading">
+
+                <div class="calculator-icon">
+                    <i class="bi bi-fire"></i>
+                </div>
+
+                <div>
+                    <h4>BMR Calculator</h4>
+                    <small>Basal Metabolic Rate</small>
+                </div>
+
+            </div>
+
+            <p class="text-muted small">
+                Estimates resting energy expenditure using the
+                Mifflin-St Jeor equation.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="bmrSex">
+                        Formula reference
+                    </label>
+
+                    <select class="form-select" id="bmrSex">
+
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="bmrAge">
+                        Age (years)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="bmrAge"
+                           min="18"
+                           max="120"
+                           placeholder="Example: 28">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="bmrWeight">
+                        Weight (kg)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="bmrWeight"
+                           min="1"
+                           max="500"
+                           step="0.1"
+                           placeholder="Example: 60">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="bmrHeight">
+                        Height (cm)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="bmrHeight"
+                           min="100"
+                           max="250"
+                           step="0.1"
+                           placeholder="Example: 165">
+
+                </div>
+
+            </div>
+
+            <button class="calculate-btn" onclick="calculateBMR()">
+                Calculate BMR
+            </button>
+
+            <div class="result-error" id="bmrError"></div>
+
+            <div class="result-box" id="bmrResult">
+
+                <div class="small text-muted">
+                    Estimated BMR
+                </div>
+
+                <div class="result-value" id="bmrValue"></div>
+
+                <div class="result-description" id="bmrExplanation"></div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                BMR is an estimate of energy used at rest. It is not
+                a prescribed calorie intake.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         4. TDEE CALCULATOR
+    ================================== -->
+
+    <section class="mb-4" id="tdee-calculator">
+
+        <div class="calculator-card">
+
+            <div class="calculator-heading">
+
+                <div class="calculator-icon">
+                    <i class="bi bi-activity"></i>
+                </div>
+
+                <div>
+                    <h4>TDEE Calculator</h4>
+                    <small>Total Daily Energy Expenditure</small>
+                </div>
+
+            </div>
+
+            <p class="text-muted small">
+                Estimates daily energy expenditure by multiplying
+                estimated BMR by an activity factor.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="tdeeSex">
+                        Formula reference
+                    </label>
+
+                    <select class="form-select" id="tdeeSex">
+
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="tdeeAge">
+                        Age (years)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="tdeeAge"
+                           min="18"
+                           max="120"
+                           placeholder="Example: 28">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="tdeeWeight">
+                        Weight (kg)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="tdeeWeight"
+                           min="1"
+                           max="500"
+                           step="0.1"
+                           placeholder="Example: 60">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="tdeeHeight">
+                        Height (cm)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="tdeeHeight"
+                           min="100"
+                           max="250"
+                           step="0.1"
+                           placeholder="Example: 165">
+
+                </div>
+
+                <div class="col-12">
+
+                    <label class="form-label" for="activityLevel">
+                        Activity Level
+                    </label>
+
+                    <select class="form-select" id="activityLevel">
+
+                        <option value="1.2">
+                            Sedentary – Little or no exercise
+                        </option>
+
+                        <option value="1.375">
+                            Lightly active – Light exercise 1–3 days/week
+                        </option>
+
+                        <option value="1.55">
+                            Moderately active – Moderate exercise 3–5 days/week
+                        </option>
+
+                        <option value="1.725">
+                            Very active – Hard exercise 6–7 days/week
+                        </option>
+
+                        <option value="1.9">
+                            Extra active – Very hard activity or physical job
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button class="calculate-btn" onclick="calculateTDEE()">
+                Calculate TDEE
+            </button>
+
+            <div class="result-error" id="tdeeError"></div>
+
+            <div class="result-box" id="tdeeResult">
+
+                <div class="small text-muted">
+                    Estimated Daily Energy Expenditure
+                </div>
+
+                <div class="result-value" id="tdeeValue"></div>
+
+                <div class="result-description" id="tdeeExplanation"></div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                Activity multipliers are rough estimates. Actual energy
+                needs may differ, especially in people with chronic
+                illness or altered nutritional needs.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         5. BSA CALCULATOR
+    ================================== -->
+
+    <section class="mb-4" id="bsa-calculator">
+
+        <div class="calculator-card">
+
+            <div class="calculator-heading">
+
+                <div class="calculator-icon">
+                    <i class="bi bi-rulers"></i>
+                </div>
+
+                <div>
+                    <h4>BSA Calculator</h4>
+                    <small>Body Surface Area – Mosteller Formula</small>
+                </div>
+
+            </div>
+
+            <p class="text-muted small">
+                Estimates body surface area using height and weight.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="bsaHeight">
+                        Height (cm)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="bsaHeight"
+                           min="50"
+                           max="250"
+                           step="0.1"
+                           placeholder="Example: 165">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="bsaWeight">
+                        Weight (kg)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="bsaWeight"
+                           min="1"
+                           max="500"
+                           step="0.1"
+                           placeholder="Example: 60">
+
+                </div>
+
+            </div>
+
+            <button class="calculate-btn" onclick="calculateBSA()">
+                Calculate BSA
+            </button>
+
+            <div class="result-error" id="bsaError"></div>
+
+            <div class="result-box" id="bsaResult">
+
+                <div class="small text-muted">
+                    Estimated Body Surface Area
+                </div>
+
+                <div class="result-value" id="bsaValue"></div>
+
+                <div class="result-description" id="bsaExplanation"></div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                BSA is used in selected clinical calculations.
+                It should not be used independently to determine
+                medication doses.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         6. WAIST-TO-HEIGHT RATIO
+    ================================== -->
+
+    <section class="mb-4" id="waist-height-calculator">
+
+        <div class="calculator-card">
+
+            <div class="calculator-heading">
+
+                <div class="calculator-icon">
+                    <i class="bi bi-rulers"></i>
+                </div>
+
+                <div>
+                    <h4>Waist-to-Height Ratio</h4>
+                    <small>WHtR Calculator</small>
+                </div>
+
+            </div>
+
+            <p class="text-muted small">
+                Calculates the ratio between waist circumference
+                and height using the same unit.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="waist">
+                        Waist Circumference (cm)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="waist"
+                           min="20"
+                           max="250"
+                           step="0.1"
+                           placeholder="Example: 80">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="waistHeight">
+                        Height (cm)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="waistHeight"
+                           min="50"
+                           max="250"
+                           step="0.1"
+                           placeholder="Example: 165">
+
+                </div>
+
+            </div>
+
+            <button class="calculate-btn" onclick="calculateWHtR()">
+                Calculate Ratio
+            </button>
+
+            <div class="result-error" id="whtrError"></div>
+
+            <div class="result-box" id="whtrResult">
+
+                <div class="small text-muted">
+                    Waist-to-Height Ratio
+                </div>
+
+                <div class="result-value" id="whtrValue"></div>
+
+                <div class="result-description" id="whtrCategory"></div>
+
+                <div class="result-description" id="whtrExplanation"></div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                Common adult screening guidance uses a waist-to-height
+                ratio below 0.5 as a general reference. This is not
+                a diagnosis and may not apply to every population.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         7. GENERAL WATER INTAKE ESTIMATE
+    ================================== -->
+
+    <section class="mb-4" id="water-calculator">
+
+        <div class="calculator-card">
+
+            <div class="calculator-heading">
+
+                <div class="calculator-icon">
+                    <i class="bi bi-droplet-half"></i>
+                </div>
+
+                <div>
+                    <h4>General Water Intake Reference</h4>
+                    <small>Weight-based educational estimate</small>
+                </div>
+
+            </div>
+
+            <div class="warning-box mb-3">
+
+                <h6>
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    Important for CKD Patients
+                </h6>
+
+                <p>
+                    This general estimate is NOT a recommended fluid
+                    target for people with chronic kidney disease.
+                    People with CKD, dialysis, heart failure, swelling,
+                    or reduced urine output may need an individualized
+                    fluid plan from their healthcare professional.
+                </p>
+
+            </div>
+
+            <p class="text-muted small">
+                For educational reference only, this calculator shows
+                the arithmetic result of 30–35 mL per kilogram of
+                body weight. It does not determine how much a person
+                should drink.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="waterWeight">
+                        Weight (kg)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="waterWeight"
+                           min="1"
+                           max="500"
+                           step="0.1"
+                           placeholder="Example: 60">
+
+                </div>
+
+            </div>
+
+            <button class="calculate-btn" onclick="calculateWater()">
+                Calculate Educational Estimate
+            </button>
+
+            <div class="result-error" id="waterError"></div>
+
+            <div class="result-box" id="waterResult">
+
+                <div class="small text-muted">
+                    Mathematical estimate only
+                </div>
+
+                <div class="result-value" id="waterValue"></div>
+
+                <div class="result-description" id="waterExplanation"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         MEDICAL INFORMATION
+    ================================== -->
+
+    <section class="mt-5">
+
+        <div class="info-box">
+
+            <h5>
+                <i class="bi bi-journal-medical me-2"></i>
+                Understanding the Formulas
+            </h5>
+
+            <ul class="mb-0">
+
+                <li>
+                    <strong>BMI:</strong>
+                    Weight in kilograms divided by height in meters squared.
+                </li>
+
+                <li>
+                    <strong>IBW:</strong>
+                    Devine formula, based on height and a sex-specific
+                    reference equation.
+                </li>
+
+                <li>
+                    <strong>BMR:</strong>
+                    Mifflin-St Jeor equation, using weight, height,
+                    age, and sex-specific equation constants.
+                </li>
+
+                <li>
+                    <strong>TDEE:</strong>
+                    Estimated BMR multiplied by an activity factor.
+                </li>
+
+                <li>
+                    <strong>BSA:</strong>
+                    Mosteller formula, using height and weight.
+                </li>
+
+                <li>
+                    <strong>Waist-to-Height Ratio:</strong>
+                    Waist circumference divided by height.
+                </li>
+
+                <li>
+                    <strong>Water Intake Reference:</strong>
+                    An arithmetic range based on body weight, not
+                    an individualized fluid prescription.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="warning-box">
+
+            <h6>
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                Medical Disclaimer
+            </h6>
+
+            <p>
+                All results are estimates for educational purposes only.
+                They do not diagnose a disease or replace medical advice.
+                People with CKD may have different nutritional, fluid,
+                and energy requirements depending on kidney function,
+                laboratory results, medications, dialysis status,
+                and other medical conditions. Consult a physician
+                or registered dietitian before making changes to
+                your diet, fluid intake, or treatment plan.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="page-footer">
+
+    <div class="container">
+
+        <p>
+            <strong>Life With Hope</strong>
+        </p>
+
+        <p>
+            Education, awareness, and support for every kidney health journey.
+        </p>
+
+        <p class="mt-3">
+            &copy; <span id="currentYear"></span>
+            Life With Hope. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    // CURRENT YEAR
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+
+    // COMMON HELPER FUNCTIONS
+
+    function getNumber(id) {
+        return Number(document.getElementById(id).value);
+    }
+
+    function validNumber(value, min, max) {
+        return Number.isFinite(value) &&
+               value >= min &&
+               value <= max;
+    }
+
+    function showError(id, message) {
+        const error = document.getElementById(id);
+        error.textContent = message;
+        error.style.display = "block";
+    }
+
+    function clearError(id) {
+        const error = document.getElementById(id);
+        error.textContent = "";
+        error.style.display = "none";
+    }
+
+    function showResult(id) {
+        document.getElementById(id).style.display = "block";
+    }
+
+    function hideResult(id) {
+        document.getElementById(id).style.display = "none";
+    }
+
+
+    // =================================
+    // 1. BMI CALCULATOR
+    // Formula: weight / height²
+    // =================================
+
+    function calculateBMI() {
+
+        clearError("bmiError");
+        hideResult("bmiResult");
+
+        const weight = getNumber("bmiWeight");
+        const heightCm = getNumber("bmiHeight");
+
+        if (!validNumber(weight, 1, 500) ||
+            !validNumber(heightCm, 50, 250)) {
+
+            showError(
+                "bmiError",
+                "Please enter a valid weight and height."
+            );
+
+            return;
+        }
+
+        const height = heightCm / 100;
+
+        const bmi = weight / (height * height);
+
+        let category = "";
+
+        if (bmi < 18.5) {
+            category = "Below the commonly used adult BMI reference range.";
+        } else if (bmi < 25) {
+            category = "Within the commonly used adult BMI reference range.";
+        } else if (bmi < 30) {
+            category = "Above the commonly used adult BMI reference range.";
+        } else {
+            category = "In the obesity BMI category under commonly used adult classifications.";
+        }
+
+        document.getElementById("bmiValue").textContent =
+            bmi.toFixed(2);
+
+        document.getElementById("bmiCategory").textContent =
+            category;
+
+        document.getElementById("bmiExplanation").textContent =
+            "BMI is a screening measure, not a direct measurement of body fat.";
+
+        showResult("bmiResult");
+    }
+
+
+    // =================================
+    // 2. IDEAL BODY WEIGHT
+    // Devine Formula
+    // =================================
+
+    function calculateIBW() {
+
+        clearError("ibwError");
+        hideResult("ibwResult");
+
+        const sex = document.getElementById("ibwSex").value;
+        const heightCm = getNumber("ibwHeight");
+
+        if (!validNumber(heightCm, 100, 250)) {
+
+            showError(
+                "ibwError",
+                "Please enter a valid height between 100 and 250 cm."
+            );
+
+            return;
+        }
+
+        const heightInches = heightCm / 2.54;
+
+        const inchesOverFiveFeet = heightInches - 60;
+
+        let ibw;
+
+        if (sex === "male") {
+            ibw = 50 + (2.3 * inchesOverFiveFeet);
+        } else {
+            ibw = 45.5 + (2.3 * inchesOverFiveFeet);
+        }
+
+        document.getElementById("ibwValue").textContent =
+            ibw.toFixed(1) + " kg";
+
+        document.getElementById("ibwExplanation").textContent =
+            "Estimated using the Devine formula. This is a reference value, not a personal weight goal.";
+
+        showResult("ibwResult");
+    }
+
+
+    // =================================
+    // 3. BMR CALCULATOR
+    // Mifflin-St Jeor Formula
+    // =================================
+
+    function calculateBMR() {
+
+        clearError("bmrError");
+        hideResult("bmrResult");
+
+        const sex = document.getElementById("bmrSex").value;
+        const age = getNumber("bmrAge");
+        const weight = getNumber("bmrWeight");
+        const height = getNumber("bmrHeight");
+
+        if (!validNumber(age, 18, 120) ||
+            !validNumber(weight, 1, 500) ||
+            !validNumber(height, 100, 250)) {
+
+            showError(
+                "bmrError",
+                "Please enter valid age, weight, and height."
+            );
+
+            return;
+        }
+
+        let bmr;
+
+        if (sex === "male") {
+
+            bmr =
+                (10 * weight) +
+                (6.25 * height) -
+                (5 * age) +
+                5;
+
+        } else {
+
+            bmr =
+                (10 * weight) +
+                (6.25 * height) -
+                (5 * age) -
+                161;
+
+        }
+
+        document.getElementById("bmrValue").textContent =
+            Math.round(bmr) + " kcal/day";
+
+        document.getElementById("bmrExplanation").textContent =
+            "Estimated resting energy expenditure using Mifflin-St Jeor.";
+
+        showResult("bmrResult");
+    }
+
+
+    // =================================
+    // 4. TDEE CALCULATOR
+    // TDEE = BMR x Activity Factor
+    // =================================
+
+    function calculateTDEE() {
+
+        clearError("tdeeError");
+        hideResult("tdeeResult");
+
+        const sex = document.getElementById("tdeeSex").value;
+        const age = getNumber("tdeeAge");
+        const weight = getNumber("tdeeWeight");
+        const height = getNumber("tdeeHeight");
+
+        const activity =
+            getNumber("activityLevel");
+
+        if (!validNumber(age, 18, 120) ||
+            !validNumber(weight, 1, 500) ||
+            !validNumber(height, 100, 250)) {
+
+            showError(
+                "tdeeError",
+                "Please enter valid age, weight, and height."
+            );
+
+            return;
+        }
+
+        let bmr;
+
+        if (sex === "male") {
+
+            bmr =
+                (10 * weight) +
+                (6.25 * height) -
+                (5 * age) +
+                5;
+
+        } else {
+
+            bmr =
+                (10 * weight) +
+                (6.25 * height) -
+                (5 * age) -
+                161;
+
+        }
+
+        const tdee = bmr * activity;
+
+        document.getElementById("tdeeValue").textContent =
+            Math.round(tdee) + " kcal/day";
+
+        document.getElementById("tdeeExplanation").textContent =
+            "Estimated daily energy expenditure. This is not a prescribed calorie target.";
+
+        showResult("tdeeResult");
+    }
+
+
+    // =================================
+    // 5. BSA CALCULATOR
+    // Mosteller Formula
+    // BSA = sqrt(height x weight / 3600)
+    // =================================
+
+    function calculateBSA() {
+
+        clearError("bsaError");
+        hideResult("bsaResult");
+
+        const height = getNumber("bsaHeight");
+        const weight = getNumber("bsaWeight");
+
+        if (!validNumber(height, 50, 250) ||
+            !validNumber(weight, 1, 500)) {
+
+            showError(
+                "bsaError",
+                "Please enter a valid height and weight."
+            );
+
+            return;
+        }
+
+        const bsa = Math.sqrt(
+            (height * weight) / 3600
+        );
+
+        document.getElementById("bsaValue").textContent =
+            bsa.toFixed(2) + " m²";
+
+        document.getElementById("bsaExplanation").textContent =
+            "Estimated using the Mosteller formula.";
+
+        showResult("bsaResult");
+    }
+
+
+    // =================================
+    // 6. WAIST-TO-HEIGHT RATIO
+    // Waist / Height
+    // =================================
+
+    function calculateWHtR() {
+
+        clearError("whtrError");
+        hideResult("whtrResult");
+
+        const waist = getNumber("waist");
+        const height = getNumber("waistHeight");
+
+        if (!validNumber(waist, 20, 250) ||
+            !validNumber(height, 50, 250) ||
+            waist >= height * 2) {
+
+            showError(
+                "whtrError",
+                "Please enter valid waist and height measurements."
+            );
+
+            return;
+        }
+
+        const ratio = waist / height;
+
+        let category;
+
+        if (ratio < 0.4) {
+
+            category = "Below the commonly used 0.4–0.5 reference band.";
+
+        } else if (ratio < 0.5) {
+
+            category = "Below the commonly used 0.5 screening threshold.";
+
+        } else if (ratio < 0.6) {
+
+            category = "At or above the commonly used 0.5 screening threshold.";
+
+        } else {
+
+            category = "Above the commonly used 0.6 screening threshold.";
+
+        }
+
+        document.getElementById("whtrValue").textContent =
+            ratio.toFixed(2);
+
+        document.getElementById("whtrCategory").textContent =
+            category;
+
+        document.getElementById("whtrExplanation").textContent =
+            "This ratio is a screening reference, not a diagnosis.";
+
+        showResult("whtrResult");
+    }
+
+
+    // =================================
+    // 7. GENERAL WATER INTAKE REFERENCE
+    // 30–35 mL/kg arithmetic estimate
+    // =================================
+
+    function calculateWater() {
+
+        clearError("waterError");
+        hideResult("waterResult");
+
+        const weight = getNumber("waterWeight");
+
+        if (!validNumber(weight, 1, 500)) {
+
+            showError(
+                "waterError",
+                "Please enter a valid weight."
+            );
+
+            return;
+        }
+
+        const minimum = weight * 30;
+        const maximum = weight * 35;
+
+        const minimumLiters = minimum / 1000;
+        const maximumLiters = maximum / 1000;
+
+        document.getElementById("waterValue").textContent =
+            minimumLiters.toFixed(2) +
+            " – " +
+            maximumLiters.toFixed(2) +
+            " L/day";
+
+        document.getElementById("waterExplanation").textContent =
+            "Arithmetic result of 30–35 mL/kg only. This is NOT a drinking recommendation or CKD fluid target.";
+
+        showResult("waterResult");
+    }
+
+</script>
+
+</body>
+</html>

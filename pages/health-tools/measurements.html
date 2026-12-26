@@ -1,0 +1,2198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Health Measurements | Life With Hope</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Main Website CSS -->
+    <link href="../../assets/css/style.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #168b83;
+            --primary-dark: #106c66;
+            --light: #eaf7f5;
+            --background: #f7fafc;
+            --text: #263238;
+            --muted: #6c757d;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            color: var(--primary) !important;
+            font-weight: 700;
+        }
+
+        .navbar .nav-link {
+            color: #374151;
+            font-weight: 500;
+            padding: 10px 12px !important;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: var(--primary) !important;
+        }
+
+        /* HERO */
+
+        .page-hero {
+            background: linear-gradient(135deg, #e8f7f5, #f5fbff);
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        .page-hero .hero-icon {
+            font-size: 45px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .page-hero h1 {
+            color: var(--primary-dark);
+            font-weight: 800;
+        }
+
+        .page-hero p {
+            max-width: 750px;
+            margin: 12px auto 0;
+            color: #5c6b73;
+            line-height: 1.7;
+        }
+
+        /* BREADCRUMB */
+
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* SECTION */
+
+        .section-title {
+            font-weight: 750;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        /* CARDS */
+
+        .measurement-card {
+            background: white;
+            border: 1px solid #e5eeee;
+            border-radius: 15px;
+            padding: 25px;
+            height: 100%;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+        }
+
+        .measurement-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 20px;
+        }
+
+        .measurement-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light);
+            color: var(--primary);
+            border-radius: 12px;
+            font-size: 23px;
+        }
+
+        .measurement-heading h4 {
+            font-size: 19px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .measurement-heading small {
+            color: var(--muted);
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-control,
+        .form-select {
+            min-height: 44px;
+            border-color: #dce5e5;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(22,139,131,0.12);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .calculate-btn:hover {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        /* RESULTS */
+
+        .result-box {
+            display: none;
+            background: var(--light);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 18px;
+        }
+
+        .result-value {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .result-description {
+            font-size: 14px;
+            color: #52636a;
+            margin-top: 5px;
+            line-height: 1.6;
+        }
+
+        .result-error {
+            display: none;
+            color: #b02a37;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .result-warning {
+            background: #fff3cd;
+            border-left: 4px solid #e6ad35;
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 12px;
+            color: #664d03;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .result-danger {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 12px;
+            color: #842029;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .result-success {
+            background: #d1e7dd;
+            border-left: 4px solid #198754;
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 12px;
+            color: #0f5132;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* REFERENCE TABLE */
+
+        .reference-table th {
+            background: var(--light);
+            color: var(--primary-dark);
+        }
+
+        .reference-table td,
+        .reference-table th {
+            padding: 12px;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        /* INFO AND DISCLAIMER */
+
+        .info-box {
+            background: white;
+            border: 1px solid #e5eeee;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .info-box h5 {
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .info-box p,
+        .info-box li {
+            color: #5c6b73;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .warning-box {
+            background: #fff8e6;
+            border-left: 5px solid #e6ad35;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .warning-box h6 {
+            color: #8a6414;
+            font-weight: 700;
+        }
+
+        .warning-box p {
+            color: #6c5a35;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* FOOTER */
+
+        .page-footer {
+            background: #173b42;
+            color: white;
+            padding: 30px 15px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .page-footer p {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .page-hero {
+                padding: 45px 15px;
+            }
+
+            .page-hero h1 {
+                font-size: 29px;
+            }
+
+            .measurement-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION BAR
+========================= -->
+
+<nav class="navbar navbar-expand-xl navbar-light bg-white shadow-sm sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="../../index.html">
+            <i class="bi bi-heart-pulse-fill me-2"></i>
+            Life With Hope
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-xl-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../learn.html">Learn</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../food-guide.html">Food Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../recipes.html">Recipes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../portion-guide.html">Portion Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../meal-planner.html">Meal Planner</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="../tools.html">Health Tools</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../caregiver-center.html">Caregiver Center</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../hope-support.html">Hope &amp; Support</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../my-account.html">My Account</a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- =========================
+     HERO SECTION
+========================= -->
+
+<section class="page-hero">
+
+    <div class="container">
+
+        <div class="hero-icon">
+            <i class="bi bi-heart-pulse"></i>
+        </div>
+
+        <h1>Health Measurements</h1>
+
+        <p>
+            Understand important health measurements such as blood
+            pressure, heart rate, body temperature, oxygen saturation,
+            blood glucose, and other vital signs.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<main class="container py-4">
+
+    <!-- BREADCRUMB -->
+
+    <nav aria-label="breadcrumb" class="mb-4">
+
+        <ol class="breadcrumb">
+
+            <li class="breadcrumb-item">
+                <a href="../tools.html">Health Tools</a>
+            </li>
+
+            <li class="breadcrumb-item active" aria-current="page">
+                Health Measurements
+            </li>
+
+        </ol>
+
+    </nav>
+
+
+    <!-- INTRODUCTION -->
+
+    <div class="info-box">
+
+        <h5>
+            <i class="bi bi-info-circle me-2"></i>
+            About Health Measurements
+        </h5>
+
+        <p class="mb-0">
+            Health measurements help monitor different aspects of
+            the body's condition. These include cardiovascular
+            measurements, vital signs, blood glucose, and body
+            measurements. Results should be interpreted together
+            with symptoms, medical history, and professional
+            healthcare assessment.
+        </p>
+
+    </div>
+
+
+    <!-- =================================
+         1. BLOOD PRESSURE CHECKER
+    ================================== -->
+
+    <section class="mb-5" id="blood-pressure">
+
+        <h2 class="section-title">Cardiovascular Measurements</h2>
+
+        <p class="section-description">
+            Tools for understanding blood pressure and related measurements.
+        </p>
+
+        <div class="measurement-card">
+
+            <div class="measurement-heading">
+
+                <div class="measurement-icon">
+                    <i class="bi bi-heart-pulse"></i>
+                </div>
+
+                <div>
+                    <h4>Blood Pressure Checker</h4>
+                    <small>Systolic and Diastolic Blood Pressure</small>
+                </div>
+
+            </div>
+
+            <p class="text-muted small">
+                Enter your blood pressure reading to see its
+                commonly used adult category.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="bpSystolic">
+                        Systolic Pressure (mmHg)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="bpSystolic"
+                           min="50"
+                           max="300"
+                           placeholder="Example: 120">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="bpDiastolic">
+                        Diastolic Pressure (mmHg)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="bpDiastolic"
+                           min="20"
+                           max="200"
+                           placeholder="Example: 80">
+
+                </div>
+
+            </div>
+
+            <button class="calculate-btn" onclick="checkBloodPressure()">
+                Check Blood Pressure
+            </button>
+
+            <div class="result-error" id="bpError"></div>
+
+            <div class="result-box" id="bpResult">
+
+                <div class="small text-muted">Blood Pressure Reading</div>
+
+                <div class="result-value" id="bpValue"></div>
+
+                <div class="result-description" id="bpCategory"></div>
+
+                <div class="result-description" id="bpExplanation"></div>
+
+                <div id="bpAdvice"></div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                Adult categories are based on commonly used American
+                Heart Association classifications. Diagnosis requires
+                appropriate clinical assessment and usually repeated
+                measurements.
+            </p>
+
+        </div>
+
+
+        <!-- BLOOD PRESSURE REFERENCE TABLE -->
+
+        <div class="info-box mt-4">
+
+            <h5>Adult Blood Pressure Reference</h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered reference-table mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Systolic</th>
+                            <th>Diastolic</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Normal</td>
+                            <td>Below 120</td>
+                            <td>Below 80</td>
+                        </tr>
+
+                        <tr>
+                            <td>Elevated</td>
+                            <td>120–129</td>
+                            <td>Below 80</td>
+                        </tr>
+
+                        <tr>
+                            <td>Stage 1 Hypertension</td>
+                            <td>130–139</td>
+                            <td>80–89</td>
+                        </tr>
+
+                        <tr>
+                            <td>Stage 2 Hypertension</td>
+                            <td>140 or higher</td>
+                            <td>90 or higher</td>
+                        </tr>
+
+                        <tr>
+                            <td>Severely Elevated</td>
+                            <td>Higher than 180</td>
+                            <td>And/or higher than 120</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="small text-muted mt-3 mb-0">
+                When systolic and diastolic readings fall into different
+                categories, the higher category generally applies.
+                A reading above 180 systolic and/or 120 diastolic
+                requires prompt attention and repeat measurement.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         2. MAP CALCULATOR
+    ================================== -->
+
+    <section class="mb-4" id="map-calculator">
+
+        <div class="measurement-card">
+
+            <div class="measurement-heading">
+
+                <div class="measurement-icon">
+                    <i class="bi bi-activity"></i>
+                </div>
+
+                <div>
+                    <h4>MAP Calculator</h4>
+                    <small>Mean Arterial Pressure</small>
+                </div>
+
+            </div>
+
+            <p class="text-muted small">
+                Estimates mean arterial pressure using systolic
+                and diastolic blood pressure.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="mapSystolic">
+                        Systolic Pressure (mmHg)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="mapSystolic"
+                           min="50"
+                           max="300"
+                           placeholder="Example: 120">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="mapDiastolic">
+                        Diastolic Pressure (mmHg)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="mapDiastolic"
+                           min="20"
+                           max="200"
+                           placeholder="Example: 80">
+
+                </div>
+
+            </div>
+
+            <button class="calculate-btn" onclick="calculateMAP()">
+                Calculate MAP
+            </button>
+
+            <div class="result-error" id="mapError"></div>
+
+            <div class="result-box" id="mapResult">
+
+                <div class="small text-muted">Estimated MAP</div>
+
+                <div class="result-value" id="mapValue"></div>
+
+                <div class="result-description" id="mapExplanation"></div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                Formula: MAP = DBP + (SBP - DBP) / 3.
+                This is an approximation and may be less accurate
+                in certain heart rhythms or clinical conditions.
+                MAP should not be used alone to assess circulation.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         3. PULSE PRESSURE
+    ================================== -->
+
+    <section class="mb-5" id="pulse-pressure">
+
+        <div class="measurement-card">
+
+            <div class="measurement-heading">
+
+                <div class="measurement-icon">
+                    <i class="bi bi-heart"></i>
+                </div>
+
+                <div>
+                    <h4>Pulse Pressure Calculator</h4>
+                    <small>Difference between systolic and diastolic pressure</small>
+                </div>
+
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="ppSystolic">
+                        Systolic Pressure (mmHg)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="ppSystolic"
+                           min="50"
+                           max="300"
+                           placeholder="Example: 120">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="ppDiastolic">
+                        Diastolic Pressure (mmHg)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="ppDiastolic"
+                           min="20"
+                           max="200"
+                           placeholder="Example: 80">
+
+                </div>
+
+            </div>
+
+            <button class="calculate-btn" onclick="calculatePP()">
+                Calculate Pulse Pressure
+            </button>
+
+            <div class="result-error" id="ppError"></div>
+
+            <div class="result-box" id="ppResult">
+
+                <div class="small text-muted">Pulse Pressure</div>
+
+                <div class="result-value" id="ppValue"></div>
+
+                <div class="result-description" id="ppExplanation"></div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                Formula: Systolic pressure minus diastolic pressure.
+                A commonly observed adult reference is around 40 mmHg,
+                but interpretation depends on the overall clinical picture.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         4. HEART RATE CHECKER
+    ================================== -->
+
+    <section class="mb-5" id="heart-rate">
+
+        <h2 class="section-title">Vital Signs</h2>
+
+        <p class="section-description">
+            Check common vital sign measurements and understand
+            their general adult reference ranges.
+        </p>
+
+        <div class="measurement-card">
+
+            <div class="measurement-heading">
+
+                <div class="measurement-icon">
+                    <i class="bi bi-heart-pulse-fill"></i>
+                </div>
+
+                <div>
+                    <h4>Heart Rate Checker</h4>
+                    <small>Beats Per Minute (BPM)</small>
+                </div>
+
+            </div>
+
+            <label class="form-label" for="heartRate">
+                Heart Rate (BPM)
+            </label>
+
+            <input type="number"
+                   class="form-control"
+                   id="heartRate"
+                   min="1"
+                   max="300"
+                   placeholder="Example: 75">
+
+            <button class="calculate-btn" onclick="checkHeartRate()">
+                Check Heart Rate
+            </button>
+
+            <div class="result-error" id="hrError"></div>
+
+            <div class="result-box" id="hrResult">
+
+                <div class="small text-muted">Your Heart Rate</div>
+
+                <div class="result-value" id="hrValue"></div>
+
+                <div class="result-description" id="hrCategory"></div>
+
+                <div class="result-description" id="hrExplanation"></div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                A commonly used resting adult reference is 60–100 BPM.
+                Athletes and some individuals may have lower resting
+                heart rates. Symptoms and individual medical conditions
+                matter.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         5. TEMPERATURE CONVERTER
+    ================================== -->
+
+    <section class="mb-5" id="temperature">
+
+        <div class="measurement-card">
+
+            <div class="measurement-heading">
+
+                <div class="measurement-icon">
+                    <i class="bi bi-thermometer-half"></i>
+                </div>
+
+                <div>
+                    <h4>Body Temperature Converter</h4>
+                    <small>Celsius and Fahrenheit</small>
+                </div>
+
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="temperatureValue">
+                        Temperature
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="temperatureValue"
+                           step="0.1"
+                           placeholder="Example: 37">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="temperatureUnit">
+                        Input Unit
+                    </label>
+
+                    <select class="form-select" id="temperatureUnit">
+
+                        <option value="C">Celsius (°C)</option>
+                        <option value="F">Fahrenheit (°F)</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button class="calculate-btn" onclick="convertTemperature()">
+                Convert Temperature
+            </button>
+
+            <div class="result-error" id="tempError"></div>
+
+            <div class="result-box" id="tempResult">
+
+                <div class="small text-muted">Converted Temperature</div>
+
+                <div class="result-value" id="tempValue"></div>
+
+                <div class="result-description" id="tempCategory"></div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                Fever is commonly defined as a body temperature
+                of 38°C (100.4°F) or higher, although interpretation
+                depends on measurement site, age, and clinical context.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         6. SPO2 REFERENCE
+    ================================== -->
+
+    <section class="mb-5" id="spo2">
+
+        <div class="measurement-card">
+
+            <div class="measurement-heading">
+
+                <div class="measurement-icon">
+                    <i class="bi bi-lungs"></i>
+                </div>
+
+                <div>
+                    <h4>SpO₂ Checker</h4>
+                    <small>Peripheral Oxygen Saturation</small>
+                </div>
+
+            </div>
+
+            <p class="text-muted small">
+                Enter the oxygen saturation reading from a pulse oximeter.
+            </p>
+
+            <label class="form-label" for="spo2ValueInput">
+                Oxygen Saturation (%)
+            </label>
+
+            <input type="number"
+                   class="form-control"
+                   id="spo2ValueInput"
+                   min="1"
+                   max="100"
+                   placeholder="Example: 98">
+
+            <button class="calculate-btn" onclick="checkSpO2()">
+                Check SpO₂
+            </button>
+
+            <div class="result-error" id="spo2Error"></div>
+
+            <div class="result-box" id="spo2Result">
+
+                <div class="small text-muted">Oxygen Saturation</div>
+
+                <div class="result-value" id="spo2Value"></div>
+
+                <div class="result-description" id="spo2Category"></div>
+
+                <div id="spo2Advice"></div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                Many healthy adults at sea level have readings around
+                95–100%. People with chronic lung disease or other
+                conditions may have different prescribed targets.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         7. BLOOD GLUCOSE CONVERTER
+    ================================== -->
+
+    <section class="mb-5" id="blood-glucose">
+
+        <div class="measurement-card">
+
+            <div class="measurement-heading">
+
+                <div class="measurement-icon">
+                    <i class="bi bi-droplet-half"></i>
+                </div>
+
+                <div>
+                    <h4>Blood Glucose Converter</h4>
+                    <small>mg/dL and mmol/L</small>
+                </div>
+
+            </div>
+
+            <p class="text-muted small">
+                Convert blood glucose values between commonly used units.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="glucoseValue">
+                        Blood Glucose Value
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="glucoseValue"
+                           min="0.1"
+                           max="3000"
+                           step="0.1"
+                           placeholder="Example: 100">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="glucoseUnit">
+                        Input Unit
+                    </label>
+
+                    <select class="form-select" id="glucoseUnit">
+
+                        <option value="mg">mg/dL</option>
+                        <option value="mmol">mmol/L</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button class="calculate-btn" onclick="convertGlucose()">
+                Convert Blood Glucose
+            </button>
+
+            <div class="result-error" id="glucoseError"></div>
+
+            <div class="result-box" id="glucoseResult">
+
+                <div class="small text-muted">Converted Value</div>
+
+                <div class="result-value" id="glucoseConverted"></div>
+
+                <div class="result-description">
+                    Conversion uses the approximate factor of 18.
+                </div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                Formula: mg/dL ÷ 18 = mmol/L.
+                This tool converts units only. It does not diagnose
+                diabetes or determine whether a glucose result is normal.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         8. RESPIRATORY RATE
+    ================================== -->
+
+    <section class="mb-5" id="respiratory-rate">
+
+        <div class="measurement-card">
+
+            <div class="measurement-heading">
+
+                <div class="measurement-icon">
+                    <i class="bi bi-lungs"></i>
+                </div>
+
+                <div>
+                    <h4>Respiratory Rate Checker</h4>
+                    <small>Breaths Per Minute</small>
+                </div>
+
+            </div>
+
+            <label class="form-label" for="respiratoryRate">
+                Respiratory Rate (breaths/minute)
+            </label>
+
+            <input type="number"
+                   class="form-control"
+                   id="respiratoryRate"
+                   min="1"
+                   max="100"
+                   placeholder="Example: 16">
+
+            <button class="calculate-btn" onclick="checkRespiratoryRate()">
+                Check Respiratory Rate
+            </button>
+
+            <div class="result-error" id="rrError"></div>
+
+            <div class="result-box" id="rrResult">
+
+                <div class="small text-muted">Respiratory Rate</div>
+
+                <div class="result-value" id="rrValue"></div>
+
+                <div class="result-description" id="rrCategory"></div>
+
+                <div class="result-description" id="rrExplanation"></div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                A commonly used resting adult reference is 12–20
+                breaths per minute. This range does not apply to
+                infants and children.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         9. WAIST CIRCUMFERENCE
+    ================================== -->
+
+    <section class="mb-5" id="waist-circumference">
+
+        <h2 class="section-title">Body Measurements</h2>
+
+        <p class="section-description">
+            Understand selected body measurements used in health screening.
+        </p>
+
+        <div class="measurement-card">
+
+            <div class="measurement-heading">
+
+                <div class="measurement-icon">
+                    <i class="bi bi-rulers"></i>
+                </div>
+
+                <div>
+                    <h4>Waist Circumference Reference</h4>
+                    <small>Abdominal measurement</small>
+                </div>
+
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="waistSex">
+                        Reference Group
+                    </label>
+
+                    <select class="form-select" id="waistSex">
+
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="waistValue">
+                        Waist Circumference (cm)
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="waistValue"
+                           min="20"
+                           max="250"
+                           step="0.1"
+                           placeholder="Example: 80">
+
+                </div>
+
+            </div>
+
+            <button class="calculate-btn" onclick="checkWaist()">
+                Check Waist Measurement
+            </button>
+
+            <div class="result-error" id="waistError"></div>
+
+            <div class="result-box" id="waistResult">
+
+                <div class="small text-muted">Waist Circumference</div>
+
+                <div class="result-value" id="waistResultValue"></div>
+
+                <div class="result-description" id="waistCategory"></div>
+
+                <div class="result-description" id="waistExplanation"></div>
+
+            </div>
+
+            <p class="text-muted small mt-3 mb-0">
+                The thresholds shown are commonly used screening
+                references for some populations. Waist risk cutoffs
+                vary by ethnicity, population, and clinical guideline.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         10. UNIT CONVERTER
+    ================================== -->
+
+    <section class="mb-5" id="unit-converter">
+
+        <h2 class="section-title">Unit Conversion</h2>
+
+        <p class="section-description">
+            Convert common measurements used in health records.
+        </p>
+
+        <div class="measurement-card">
+
+            <div class="measurement-heading">
+
+                <div class="measurement-icon">
+                    <i class="bi bi-arrow-left-right"></i>
+                </div>
+
+                <div>
+                    <h4>Health Unit Converter</h4>
+                    <small>Weight, height, and temperature</small>
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label" for="conversionType">
+                    Select Conversion Type
+                </label>
+
+                <select class="form-select" id="conversionType">
+
+                    <option value="weight">Kilograms and Pounds</option>
+                    <option value="height">Centimeters and Inches</option>
+                    <option value="temperature">Celsius and Fahrenheit</option>
+
+                </select>
+
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="conversionValue">
+                        Enter Value
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           id="conversionValue"
+                           step="0.1"
+                           placeholder="Enter a value">
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="form-label" for="conversionDirection">
+                        Conversion Direction
+                    </label>
+
+                    <select class="form-select" id="conversionDirection">
+
+                        <option value="forward">First unit to second unit</option>
+                        <option value="reverse">Second unit to first unit</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <button class="calculate-btn" onclick="convertUnit()">
+                Convert Unit
+            </button>
+
+            <div class="result-error" id="unitError"></div>
+
+            <div class="result-box" id="unitResult">
+
+                <div class="small text-muted">Converted Result</div>
+
+                <div class="result-value" id="unitValue"></div>
+
+                <div class="result-description" id="unitExplanation"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         MEDICAL DISCLAIMER
+    ================================== -->
+
+    <section class="mt-5">
+
+        <div class="info-box">
+
+            <h5>
+                <i class="bi bi-journal-medical me-2"></i>
+                Important Measurement Guidelines
+            </h5>
+
+            <ul class="mb-0">
+
+                <li>
+                    Measure blood pressure after sitting quietly
+                    for several minutes. Use an appropriately sized
+                    cuff and keep the arm supported at heart level.
+                </li>
+
+                <li>
+                    Measure resting heart rate when calm and not
+                    immediately after exercise.
+                </li>
+
+                <li>
+                    Follow the thermometer manufacturer's instructions
+                    for accurate temperature measurement.
+                </li>
+
+                <li>
+                    For pulse oximeter readings, warm the hand,
+                    keep still, and wait for a stable reading.
+                </li>
+
+                <li>
+                    Blood glucose interpretation depends on whether
+                    the test was fasting, after meals, or random.
+                </li>
+
+                <li>
+                    Record measurements with their date, time,
+                    and relevant symptoms for healthcare review.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="warning-box">
+
+            <h6>
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                Medical Disclaimer
+            </h6>
+
+            <p>
+                The tools and reference values on this page are for
+                educational purposes only. They are not intended
+                to diagnose or treat any medical condition.
+                Reference ranges may vary according to age,
+                health conditions, measurement methods, and
+                individual medical circumstances.
+
+                Seek professional medical advice when measurements
+                are abnormal or symptoms are present. Do not delay
+                emergency care because of a calculator result.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="page-footer">
+
+    <div class="container">
+
+        <p>
+            <strong>Life With Hope</strong>
+        </p>
+
+        <p>
+            Education, awareness, and support for every kidney health journey.
+        </p>
+
+        <p class="mt-3">
+            &copy; <span id="currentYear"></span>
+            Life With Hope. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    // CURRENT YEAR
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+
+    // COMMON HELPER FUNCTIONS
+
+    function getNumber(id) {
+        return Number(document.getElementById(id).value);
+    }
+
+    function validNumber(value, min, max) {
+        return Number.isFinite(value) &&
+               value >= min &&
+               value <= max;
+    }
+
+    function showError(id, message) {
+        const error = document.getElementById(id);
+        error.textContent = message;
+        error.style.display = "block";
+    }
+
+    function clearError(id) {
+        const error = document.getElementById(id);
+        error.textContent = "";
+        error.style.display = "none";
+    }
+
+    function showResult(id) {
+        document.getElementById(id).style.display = "block";
+    }
+
+    function hideResult(id) {
+        document.getElementById(id).style.display = "none";
+    }
+
+
+    // =================================
+    // 1. BLOOD PRESSURE CHECKER
+    // =================================
+
+    function checkBloodPressure() {
+
+        clearError("bpError");
+        hideResult("bpResult");
+
+        const systolic = getNumber("bpSystolic");
+        const diastolic = getNumber("bpDiastolic");
+
+        if (!validNumber(systolic, 50, 300) ||
+            !validNumber(diastolic, 20, 200) ||
+            systolic <= diastolic) {
+
+            showError(
+                "bpError",
+                "Please enter valid readings. Systolic pressure must be higher than diastolic pressure."
+            );
+
+            return;
+        }
+
+        let category = "";
+        let explanation = "";
+        let advice = "";
+        let adviceClass = "";
+
+        if (systolic > 180 || diastolic > 120) {
+
+            category = "Severely Elevated Blood Pressure";
+
+            explanation =
+                "Your reading is above the 180 systolic and/or 120 diastolic threshold.";
+
+            advice =
+                "Wait at least one minute and measure again. If the reading remains this high, contact a healthcare professional immediately. If you have chest pain, shortness of breath, weakness, numbness, vision changes, or difficulty speaking, seek emergency care now.";
+
+            adviceClass = "result-danger";
+
+        } else if (systolic >= 140 || diastolic >= 90) {
+
+            category = "Stage 2 Hypertension Category";
+
+            explanation =
+                "This reading falls within the commonly used adult Stage 2 category.";
+
+            advice =
+                "Arrange medical evaluation. A single reading does not establish a diagnosis.";
+
+            adviceClass = "result-warning";
+
+        } else if (systolic >= 130 || diastolic >= 80) {
+
+            category = "Stage 1 Hypertension Category";
+
+            explanation =
+                "This reading falls within the commonly used adult Stage 1 category.";
+
+            advice =
+                "Record repeated readings and discuss them with your healthcare professional.";
+
+            adviceClass = "result-warning";
+
+        } else if (systolic >= 120 && diastolic < 80) {
+
+            category = "Elevated Blood Pressure Category";
+
+            explanation =
+                "Systolic pressure is 120–129 mmHg and diastolic pressure is below 80 mmHg.";
+
+            advice =
+                "Continue monitoring and discuss your readings with your healthcare professional.";
+
+            adviceClass = "result-warning";
+
+        } else if (systolic < 120 && diastolic < 80) {
+
+            category = "Normal Blood Pressure Category";
+
+            explanation =
+                "Both readings are below the commonly used 120/80 mmHg thresholds.";
+
+            advice =
+                "Continue regular monitoring as recommended by your healthcare professional.";
+
+            adviceClass = "result-success";
+
+        } else {
+
+            category = "Blood Pressure Reading";
+
+            explanation =
+                "This reading needs clinical interpretation.";
+
+            advice =
+                "Repeat the measurement correctly and discuss the result with a healthcare professional.";
+
+            adviceClass = "result-warning";
+
+        }
+
+        document.getElementById("bpValue").textContent =
+            systolic + " / " + diastolic + " mmHg";
+
+        document.getElementById("bpCategory").textContent =
+            category;
+
+        document.getElementById("bpExplanation").textContent =
+            explanation;
+
+        document.getElementById("bpAdvice").innerHTML =
+            '<div class="' + adviceClass + ' mt-3">' +
+            advice +
+            '</div>';
+
+        showResult("bpResult");
+    }
+
+
+    // =================================
+    // 2. MAP CALCULATOR
+    // MAP = DBP + (SBP - DBP) / 3
+    // =================================
+
+    function calculateMAP() {
+
+        clearError("mapError");
+        hideResult("mapResult");
+
+        const systolic = getNumber("mapSystolic");
+        const diastolic = getNumber("mapDiastolic");
+
+        if (!validNumber(systolic, 50, 300) ||
+            !validNumber(diastolic, 20, 200) ||
+            systolic <= diastolic) {
+
+            showError(
+                "mapError",
+                "Please enter valid blood pressure readings."
+            );
+
+            return;
+        }
+
+        const map = diastolic +
+            ((systolic - diastolic) / 3);
+
+        document.getElementById("mapValue").textContent =
+            map.toFixed(1) + " mmHg";
+
+        document.getElementById("mapExplanation").textContent =
+            "Estimated using the formula: DBP + (SBP - DBP) / 3. This value must be interpreted in clinical context.";
+
+        showResult("mapResult");
+    }
+
+
+    // =================================
+    // 3. PULSE PRESSURE
+    // PP = SBP - DBP
+    // =================================
+
+    function calculatePP() {
+
+        clearError("ppError");
+        hideResult("ppResult");
+
+        const systolic = getNumber("ppSystolic");
+        const diastolic = getNumber("ppDiastolic");
+
+        if (!validNumber(systolic, 50, 300) ||
+            !validNumber(diastolic, 20, 200) ||
+            systolic <= diastolic) {
+
+            showError(
+                "ppError",
+                "Please enter valid blood pressure readings."
+            );
+
+            return;
+        }
+
+        const pp = systolic - diastolic;
+
+        document.getElementById("ppValue").textContent =
+            pp + " mmHg";
+
+        document.getElementById("ppExplanation").textContent =
+            "Calculated by subtracting diastolic pressure from systolic pressure. A commonly observed adult value is around 40 mmHg, but individual interpretation varies.";
+
+        showResult("ppResult");
+    }
+
+
+    // =================================
+    // 4. HEART RATE CHECKER
+    // =================================
+
+    function checkHeartRate() {
+
+        clearError("hrError");
+        hideResult("hrResult");
+
+        const hr = getNumber("heartRate");
+
+        if (!validNumber(hr, 1, 300)) {
+
+            showError(
+                "hrError",
+                "Please enter a valid heart rate."
+            );
+
+            return;
+        }
+
+        let category = "";
+
+        let explanation = "";
+
+        if (hr < 60) {
+
+            category = "Below the common resting adult reference range.";
+
+            explanation =
+                "A low resting heart rate may be normal in trained athletes or during sleep, but symptoms such as fainting or dizziness need medical assessment.";
+
+        } else if (hr <= 100) {
+
+            category = "Within the common resting adult reference range.";
+
+            explanation =
+                "A resting adult heart rate of 60–100 BPM is commonly used as a reference.";
+
+        } else {
+
+            category = "Above the common resting adult reference range.";
+
+            explanation =
+                "A fast heart rate may occur with exercise, fever, dehydration, stress, medications, or medical conditions. Persistent or symptomatic elevation needs assessment.";
+
+        }
+
+        document.getElementById("hrValue").textContent =
+            hr + " BPM";
+
+        document.getElementById("hrCategory").textContent =
+            category;
+
+        document.getElementById("hrExplanation").textContent =
+            explanation;
+
+        showResult("hrResult");
+    }
+
+
+    // =================================
+    // 5. TEMPERATURE CONVERTER
+    // =================================
+
+    function convertTemperature() {
+
+        clearError("tempError");
+        hideResult("tempResult");
+
+        const value = getNumber("temperatureValue");
+
+        const unit =
+            document.getElementById("temperatureUnit").value;
+
+        if (!Number.isFinite(value) ||
+            (unit === "C" && (value < 25 || value > 45)) ||
+            (unit === "F" && (value < 77 || value > 113))) {
+
+            showError(
+                "tempError",
+                "Please enter a valid body temperature."
+            );
+
+            return;
+        }
+
+        let celsius;
+        let fahrenheit;
+
+        if (unit === "C") {
+
+            celsius = value;
+            fahrenheit = (value * 9 / 5) + 32;
+
+        } else {
+
+            fahrenheit = value;
+            celsius = (value - 32) * 5 / 9;
+
+        }
+
+        let category;
+
+        if (celsius >= 38) {
+
+            category =
+                "This is within the commonly used fever range.";
+
+        } else if (celsius < 35) {
+
+            category =
+                "This is below the usual body temperature range and needs prompt medical assessment.";
+
+        } else {
+
+            category =
+                "This is below the commonly used 38°C fever threshold.";
+
+        }
+
+        document.getElementById("tempValue").textContent =
+            celsius.toFixed(1) + " °C / " +
+            fahrenheit.toFixed(1) + " °F";
+
+        document.getElementById("tempCategory").textContent =
+            category;
+
+        showResult("tempResult");
+    }
+
+
+    // =================================
+    // 6. SPO2 CHECKER
+    // =================================
+
+    function checkSpO2() {
+
+        clearError("spo2Error");
+        hideResult("spo2Result");
+
+        const spo2 = getNumber("spo2ValueInput");
+
+        if (!validNumber(spo2, 1, 100)) {
+
+            showError(
+                "spo2Error",
+                "Please enter a valid SpO2 percentage."
+            );
+
+            return;
+        }
+
+        let category = "";
+        let advice = "";
+        let adviceClass = "";
+
+        if (spo2 >= 95) {
+
+            category =
+                "Within the commonly used reference range for many healthy adults at sea level.";
+
+            advice =
+                "Consider symptoms and your usual baseline. A normal reading does not rule out every health problem.";
+
+            adviceClass = "result-success";
+
+        } else if (spo2 >= 92) {
+
+            category =
+                "Below the commonly used reference range.";
+
+            advice =
+                "Repeat the measurement correctly. If the reading remains low or you have symptoms, contact a healthcare professional promptly.";
+
+            adviceClass = "result-warning";
+
+        } else {
+
+            category =
+                "Significantly low oxygen saturation.";
+
+            advice =
+                "Seek urgent medical assessment. If there is severe breathing difficulty, blue lips, confusion, or chest pain, seek emergency care immediately.";
+
+            adviceClass = "result-danger";
+
+        }
+
+        document.getElementById("spo2Value").textContent =
+            spo2 + "%";
+
+        document.getElementById("spo2Category").textContent =
+            category;
+
+        document.getElementById("spo2Advice").innerHTML =
+            '<div class="' + adviceClass + ' mt-3">' +
+            advice +
+            '</div>';
+
+        showResult("spo2Result");
+    }
+
+
+    // =================================
+    // 7. BLOOD GLUCOSE CONVERTER
+    // =================================
+
+    function convertGlucose() {
+
+        clearError("glucoseError");
+        hideResult("glucoseResult");
+
+        const value = getNumber("glucoseValue");
+
+        const unit =
+            document.getElementById("glucoseUnit").value;
+
+        if (!validNumber(value, 0.1, 3000)) {
+
+            showError(
+                "glucoseError",
+                "Please enter a valid blood glucose value."
+            );
+
+            return;
+        }
+
+        let converted;
+
+        if (unit === "mg") {
+
+            converted = value / 18;
+
+            document.getElementById("glucoseConverted").textContent =
+                converted.toFixed(2) + " mmol/L";
+
+        } else {
+
+            converted = value * 18;
+
+            document.getElementById("glucoseConverted").textContent =
+                converted.toFixed(1) + " mg/dL";
+
+        }
+
+        showResult("glucoseResult");
+    }
+
+
+    // =================================
+    // 8. RESPIRATORY RATE
+    // =================================
+
+    function checkRespiratoryRate() {
+
+        clearError("rrError");
+        hideResult("rrResult");
+
+        const rate = getNumber("respiratoryRate");
+
+        if (!validNumber(rate, 1, 100)) {
+
+            showError(
+                "rrError",
+                "Please enter a valid respiratory rate."
+            );
+
+            return;
+        }
+
+        let category;
+        let explanation;
+
+        if (rate < 12) {
+
+            category =
+                "Below the common resting adult reference range.";
+
+            explanation =
+                "A low respiratory rate may be associated with medications, sleep, or medical conditions. Seek assessment if unusual or accompanied by symptoms.";
+
+        } else if (rate <= 20) {
+
+            category =
+                "Within the common resting adult reference range.";
+
+            explanation =
+                "The commonly used resting adult reference is 12–20 breaths per minute.";
+
+        } else {
+
+            category =
+                "Above the common resting adult reference range.";
+
+            explanation =
+                "A faster breathing rate may occur with fever, pain, anxiety, lung conditions, or other illness. Seek medical assessment if persistent.";
+
+        }
+
+        document.getElementById("rrValue").textContent =
+            rate + " breaths/minute";
+
+        document.getElementById("rrCategory").textContent =
+            category;
+
+        document.getElementById("rrExplanation").textContent =
+            explanation;
+
+        showResult("rrResult");
+    }
+
+
+    // =================================
+    // 9. WAIST CIRCUMFERENCE
+    // Common screening cutoffs
+    // =================================
+
+    function checkWaist() {
+
+        clearError("waistError");
+        hideResult("waistResult");
+
+        const waist = getNumber("waistValue");
+
+        const sex =
+            document.getElementById("waistSex").value;
+
+        if (!validNumber(waist, 20, 250)) {
+
+            showError(
+                "waistError",
+                "Please enter a valid waist circumference."
+            );
+
+            return;
+        }
+
+        let threshold;
+        let category;
+
+        if (sex === "male") {
+
+            threshold = 102;
+
+        } else {
+
+            threshold = 88;
+
+        }
+
+        if (waist >= threshold) {
+
+            category =
+                "At or above a commonly used increased-risk screening threshold.";
+
+        } else {
+
+            category =
+                "Below the selected commonly used screening threshold.";
+
+        }
+
+        document.getElementById("waistResultValue").textContent =
+            waist.toFixed(1) + " cm";
+
+        document.getElementById("waistCategory").textContent =
+            category;
+
+        document.getElementById("waistExplanation").textContent =
+            "Selected reference threshold: " + threshold +
+            " cm. These cutoffs vary by ethnicity and population.";
+
+        showResult("waistResult");
+    }
+
+
+    // =================================
+    // 10. UNIT CONVERTER
+    // =================================
+
+    function convertUnit() {
+
+        clearError("unitError");
+        hideResult("unitResult");
+
+        const value = getNumber("conversionValue");
+
+        const type =
+            document.getElementById("conversionType").value;
+
+        const direction =
+            document.getElementById("conversionDirection").value;
+
+        if (!Number.isFinite(value)) {
+
+            showError(
+                "unitError",
+                "Please enter a valid number."
+            );
+
+            return;
+        }
+
+        let converted;
+        let resultUnit;
+        let formula;
+
+        if (type === "weight") {
+
+            if (value < 0 || value > 1000) {
+
+                showError("unitError", "Please enter a valid weight.");
+                return;
+
+            }
+
+            if (direction === "forward") {
+
+                converted = value * 2.20462;
+                resultUnit = "lb";
+                formula = "kg × 2.20462";
+
+            } else {
+
+                converted = value / 2.20462;
+                resultUnit = "kg";
+                formula = "lb ÷ 2.20462";
+
+            }
+
+        } else if (type === "height") {
+
+            if (value < 0 || value > 300) {
+
+                showError("unitError", "Please enter a valid length.");
+                return;
+
+            }
+
+            if (direction === "forward") {
+
+                converted = value / 2.54;
+                resultUnit = "inches";
+                formula = "cm ÷ 2.54";
+
+            } else {
+
+                converted = value * 2.54;
+                resultUnit = "cm";
+                formula = "inches × 2.54";
+
+            }
+
+        } else {
+
+            if (value < -100 || value > 500) {
+
+                showError("unitError", "Please enter a valid temperature.");
+                return;
+
+            }
+
+            if (direction === "forward") {
+
+                converted = (value * 9 / 5) + 32;
+                resultUnit = "°F";
+                formula = "(°C × 9/5) + 32";
+
+            } else {
+
+                converted = (value - 32) * 5 / 9;
+                resultUnit = "°C";
+                formula = "(°F - 32) × 5/9";
+
+            }
+
+        }
+
+        document.getElementById("unitValue").textContent =
+            converted.toFixed(2) + " " + resultUnit;
+
+        document.getElementById("unitExplanation").textContent =
+            "Conversion formula: " + formula;
+
+        showResult("unitResult");
+    }
+
+</script>
+
+</body>
+</html>

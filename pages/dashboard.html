@@ -1,0 +1,1351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Health Dashboard | Life With Hope</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        body {
+            background: #f7faf8;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .dashboard-hero {
+            background: linear-gradient(135deg, #e4f5ec, #f4faf6);
+            padding: 40px 20px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-card {
+            background: #fff;
+            border: 1px solid #e3ece6;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.04);
+        }
+
+        .dashboard-card h2,
+        .dashboard-card h3 {
+            color: #246b4a;
+        }
+
+        .record-card {
+            background: #fbfdfb;
+            border: 1px solid #e0ebe3;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .record-value {
+            display: block;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .record-date {
+            color: #6c757d;
+            font-size: .85rem;
+            margin-top: 5px;
+        }
+
+        .record-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .empty-message {
+            background: #f8faf9;
+            border: 1px dashed #ccd9d0;
+            color: #6c757d;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .profile-item {
+            background: #f8fbf9;
+            padding: 12px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .meal-dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .meal-summary-card {
+            border: 1px solid #e0ebe3;
+            background: #fbfdfb;
+            border-radius: 10px;
+            padding: 15px;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .meal-summary-card h4 {
+            color: #246b4a;
+            font-size: 1rem;
+        }
+
+        .meal-summary-value {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #246b4a;
+        }
+
+        .section-subtitle {
+            color: #6c757d;
+            font-size: .9rem;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .dashboard-nav-links a {
+            text-decoration: none;
+        }
+
+        .print-header {
+            display: none;
+        }
+
+        .print-hidden {
+            display: none !important;
+        }
+
+        @media print {
+            body {
+                background: #fff !important;
+                font-size: 11px;
+            }
+
+            nav,
+            footer,
+            .no-print,
+            form,
+            button,
+            .record-actions,
+            .dashboard-nav-links {
+                display: none !important;
+            }
+
+            .print-header {
+                display: block !important;
+                margin-bottom: 20px;
+                border-bottom: 2px solid #246b4a;
+                padding-bottom: 12px;
+            }
+
+            .dashboard-card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .record-card,
+            .meal-summary-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .print-hidden {
+                display: none !important;
+            }
+
+            a {
+                color: #000 !important;
+                text-decoration: none !important;
+            }
+
+            .container {
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-xl navbar-light bg-white shadow-sm sticky-top no-print">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold text-success" href="../index.html">
+            Life With Hope
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-xl-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="learn.html">Learn</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="food-guide.html">Food Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="recipes.html">Recipes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="portion-guide.html">Portion Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="meal-planner.html">Meal Planner</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="tools.html">Health Tools</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="caregivers.html">Caregiver Center</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="support.html">Hope &amp; Support</a>
+                </li>
+
+                <!-- MY ACCOUNT DROPDOWN -->
+                <li class="nav-item dropdown" id="accountNavItem">
+
+                    <a class="nav-link dropdown-toggle fw-semibold"
+                       href="#"
+                       id="accountDropdown"
+                       role="button"
+                       data-bs-toggle="dropdown"
+                       aria-expanded="false">
+
+                        My Account
+
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end"
+                        aria-labelledby="accountDropdown">
+
+                        <li>
+                            <a class="dropdown-item active"
+                               href="dashboard.html"
+                               aria-current="page">
+
+                                My Health Dashboard
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <button class="dropdown-item text-danger"
+                                    id="logoutButton"
+                                    type="button">
+
+                                Log out
+
+                            </button>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+
+    <!-- PRINT HEADER -->
+    <div class="print-header">
+
+        <h1 class="text-success">Life With Hope</h1>
+
+        <h2>My Health Dashboard Report</h2>
+
+        <p id="printDate"></p>
+
+        <p id="printRange"></p>
+
+        <p class="small">
+            This report contains records saved in the Life With Hope website.
+            Please consult your healthcare professional for medical interpretation.
+        </p>
+
+    </div>
+
+    <!-- HERO -->
+    <section class="dashboard-hero">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+            <div>
+
+                <h1 class="text-success fw-bold">
+                    My Health Dashboard
+                </h1>
+
+                <p class="mb-1">
+                    Your health records, meal plans, and daily wellness information
+                    in one place.
+                </p>
+
+                <div class="small text-muted">
+                    Signed in as: <strong id="userEmail"></strong>
+                </div>
+
+            </div>
+
+            <div class="no-print">
+
+                <button class="btn btn-outline-success"
+                        id="refreshDashboard"
+                        type="button">
+
+                    Refresh Dashboard
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div id="statusMessage" class="alert d-none" role="alert"></div>
+
+    <!-- QUICK LINKS -->
+    <section class="dashboard-card no-print">
+
+        <h3>Quick Access</h3>
+
+        <div class="dashboard-nav-links">
+
+            <a href="meal-planner.html" class="btn btn-success btn-sm">
+                Open Meal Planner
+            </a>
+
+            <a href="tools.html" class="btn btn-outline-success btn-sm">
+                Health Tools
+            </a>
+
+            <a href="food-guide.html" class="btn btn-outline-success btn-sm">
+                Food Guide
+            </a>
+
+            <a href="recipes.html" class="btn btn-outline-success btn-sm">
+                Recipes
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- DATE FILTER -->
+    <section class="dashboard-card no-print">
+
+        <h3>Dashboard Date Filter</h3>
+
+        <div class="row g-3 align-items-end">
+
+            <div class="col-md-4">
+
+                <label for="dateFilter" class="form-label">
+                    Show records
+                </label>
+
+                <select id="dateFilter" class="form-select">
+
+                    <option value="today">Today</option>
+                    <option value="all">All Dates</option>
+                    <option value="specific">Specific Date</option>
+
+                </select>
+
+            </div>
+
+            <div class="col-md-4" id="specificDateWrapper" hidden>
+
+                <label for="specificDate" class="form-label">
+                    Select Date
+                </label>
+
+                <input type="date"
+                       id="specificDate"
+                       class="form-control">
+
+            </div>
+
+        </div>
+
+        <p id="filterDescription" class="small text-muted mt-3 mb-0">
+            Showing records for today.
+        </p>
+
+    </section>
+
+    <!-- PRINT CONTROLS -->
+    <section class="dashboard-card no-print">
+
+        <h3>Print Health Dashboard</h3>
+
+        <p class="section-subtitle">
+            Select the sections you want to include in your report.
+        </p>
+
+        <div class="row g-2">
+
+            <div class="col-md-4">
+                <label class="form-check">
+                    <input class="form-check-input print-check"
+                           type="checkbox"
+                           value="patientInfoSection"
+                           checked>
+                    <span class="form-check-label">Personal Information</span>
+                </label>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-check">
+                    <input class="form-check-input print-check"
+                           type="checkbox"
+                           value="medicalRecordsSection"
+                           checked>
+                    <span class="form-check-label">Medical Records</span>
+                </label>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-check">
+                    <input class="form-check-input print-check"
+                           type="checkbox"
+                           value="bloodPressureSection"
+                           checked>
+                    <span class="form-check-label">Blood Pressure</span>
+                </label>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-check">
+                    <input class="form-check-input print-check"
+                           type="checkbox"
+                           value="bloodGlucoseSection"
+                           checked>
+                    <span class="form-check-label">Blood Glucose</span>
+                </label>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-check">
+                    <input class="form-check-input print-check"
+                           type="checkbox"
+                           value="weightSection"
+                           checked>
+                    <span class="form-check-label">Weight and BMI</span>
+                </label>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-check">
+                    <input class="form-check-input print-check"
+                           type="checkbox"
+                           value="foodIntakeSection"
+                           checked>
+                    <span class="form-check-label">Food Intake and Meal History</span>
+                </label>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-check">
+                    <input class="form-check-input print-check"
+                           type="checkbox"
+                           value="medicationSection"
+                           checked>
+                    <span class="form-check-label">Medication</span>
+                </label>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-check">
+                    <input class="form-check-input print-check"
+                           type="checkbox"
+                           value="fluidSection"
+                           checked>
+                    <span class="form-check-label">Fluid Intake</span>
+                </label>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-check">
+                    <input class="form-check-input print-check"
+                           type="checkbox"
+                           value="laboratorySection"
+                           checked>
+                    <span class="form-check-label">Laboratory Results</span>
+                </label>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-check">
+                    <input class="form-check-input print-check"
+                           type="checkbox"
+                           value="notesSection"
+                           checked>
+                    <span class="form-check-label">Health Notes</span>
+                </label>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-check">
+                    <input class="form-check-input print-check"
+                           type="checkbox"
+                           value="allRecordsSection"
+                           checked>
+                    <span class="form-check-label">All Health Records</span>
+                </label>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-check">
+                    <input class="form-check-input print-check"
+                           type="checkbox"
+                           value="mealPlannerSection"
+                           checked>
+                    <span class="form-check-label">Meal Planner Overview</span>
+                </label>
+            </div>
+
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+
+            <button class="btn btn-success"
+                    id="printSelected"
+                    type="button">
+
+                Print Selected Sections
+
+            </button>
+
+            <button class="btn btn-outline-success"
+                    id="printEverything"
+                    type="button">
+
+                Print Everything
+
+            </button>
+
+            <button class="btn btn-outline-secondary"
+                    id="selectAllPrint"
+                    type="button">
+
+                Select All
+
+            </button>
+
+            <button class="btn btn-outline-secondary"
+                    id="clearPrint"
+                    type="button">
+
+                Clear Selection
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- PERSONAL INFORMATION -->
+    <section class="dashboard-card" id="patientInfoSection">
+
+        <h2>Personal Information</h2>
+
+        <div id="patientPersonalInfo"></div>
+
+        <div class="no-print mt-3">
+
+            <button class="btn btn-outline-success"
+                    id="toggleProfileForm"
+                    type="button">
+
+                Edit / Add Personal Information
+
+            </button>
+
+        </div>
+
+        <form id="profileForm" hidden class="no-print mt-3">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label" for="fullName">Full Name</label>
+                    <input class="form-control" id="fullName" name="fullName">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="dateOfBirth">Date of Birth</label>
+                    <input type="date" class="form-control" id="dateOfBirth" name="dateOfBirth">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="profileAge">Age</label>
+                    <input class="form-control" id="profileAge" name="age" readonly>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="gender">Gender</label>
+                    <select class="form-select" id="gender" name="gender">
+                        <option value="">Select</option>
+                        <option>Female</option>
+                        <option>Male</option>
+                        <option>Prefer not to say</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="nationality">Nationality</label>
+                    <input class="form-control" id="nationality" name="nationality">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="civilStatus">Civil Status</label>
+                    <input class="form-control" id="civilStatus" name="civilStatus">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="contactNumber">Contact Number</label>
+                    <input class="form-control" id="contactNumber" name="contactNumber">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="profileEmail">Email Address</label>
+                    <input type="email" class="form-control" id="profileEmail" name="profileEmail">
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label" for="address">Address</label>
+                    <textarea class="form-control" id="address" name="address" rows="2"></textarea>
+                </div>
+
+                <hr>
+
+                <h5>Emergency Contact</h5>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="emergencyName">Contact Name</label>
+                    <input class="form-control" id="emergencyName" name="emergencyName">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="emergencyRelationship">Relationship</label>
+                    <input class="form-control" id="emergencyRelationship" name="emergencyRelationship">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="emergencyPhone">Contact Number</label>
+                    <input class="form-control" id="emergencyPhone" name="emergencyPhone">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="emergencyAltPhone">Alternative Number</label>
+                    <input class="form-control" id="emergencyAltPhone" name="emergencyAltPhone">
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label" for="emergencyAddress">Emergency Contact Address</label>
+                    <textarea class="form-control" id="emergencyAddress" name="emergencyAddress" rows="2"></textarea>
+                </div>
+
+                <hr>
+
+                <h5>Medical Information</h5>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="primaryDiagnosis">Primary Diagnosis</label>
+                    <input class="form-control" id="primaryDiagnosis" name="primaryDiagnosis">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="otherConditions">Other Medical Conditions</label>
+                    <input class="form-control" id="otherConditions" name="otherConditions">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="allergies">Allergies</label>
+                    <input class="form-control" id="allergies" name="allergies">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="physician">Attending Physician</label>
+                    <input class="form-control" id="physician" name="physician">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="hospital">Hospital / Clinic</label>
+                    <input class="form-control" id="hospital" name="hospital">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="philhealthNumber">PhilHealth Number</label>
+                    <input class="form-control" id="philhealthNumber" name="philhealthNumber">
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label" for="medicalNotes">Additional Medical Information</label>
+                    <textarea class="form-control" id="medicalNotes" name="medicalNotes" rows="3"></textarea>
+                </div>
+
+            </div>
+
+            <div class="d-flex gap-2 mt-3">
+
+                <button class="btn btn-success" type="submit">
+                    Save Information
+                </button>
+
+                <button class="btn btn-outline-secondary"
+                        id="cancelProfileEdit"
+                        type="button">
+
+                    Cancel
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- MEDICAL RECORDS -->
+    <section class="dashboard-card" id="medicalRecordsSection">
+
+        <h2>Medical Records</h2>
+
+        <p class="section-subtitle">
+            Medical consultations, procedures, admissions, and documents.
+        </p>
+
+        <div id="medicalRecordsList"></div>
+
+        <details class="no-print mt-3">
+
+            <summary class="btn btn-outline-success">
+                Add Medical Record
+            </summary>
+
+            <form id="medicalRecordForm" class="mt-3">
+
+                <input type="hidden" id="medicalRecordId">
+
+                <div class="mb-3">
+                    <label class="form-label" for="medicalTitle">Record Title</label>
+                    <input class="form-control" id="medicalTitle" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="medicalDate">Date</label>
+                    <input type="date" class="form-control" id="medicalDate" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="medicalDetails">Details</label>
+                    <textarea class="form-control" id="medicalDetails" rows="3"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="medicalFile">Attachment</label>
+
+                    <input type="file"
+                           class="form-control"
+                           id="medicalFile"
+                           accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.doc,.docx">
+
+                    <div id="medicalCurrentFile" class="small text-muted mt-1"></div>
+                </div>
+
+                <button class="btn btn-success" type="submit">
+                    Save Medical Record
+                </button>
+
+                <button class="btn btn-outline-secondary"
+                        id="cancelMedicalEdit"
+                        type="button">
+
+                    Cancel
+
+                </button>
+
+            </form>
+
+        </details>
+
+    </section>
+
+    <!-- BLOOD PRESSURE -->
+    <section class="dashboard-card" id="bloodPressureSection">
+
+        <h2>Blood Pressure Records</h2>
+
+        <div id="bloodPressureRecords"></div>
+
+    </section>
+
+    <!-- BLOOD GLUCOSE -->
+    <section class="dashboard-card" id="bloodGlucoseSection">
+
+        <h2>Blood Glucose Records</h2>
+
+        <div id="bloodGlucoseRecords"></div>
+
+    </section>
+
+    <!-- WEIGHT -->
+    <section class="dashboard-card" id="weightSection">
+
+        <h2>Weight and BMI Records</h2>
+
+        <div id="weightRecords"></div>
+
+    </section>
+
+    <!-- FOOD INTAKE -->
+    <section class="dashboard-card" id="foodIntakeSection">
+
+        <h2>Food Intake and Meal History</h2>
+
+        <p class="section-subtitle">
+            Planned meals and food intake records from your Meal Planner.
+        </p>
+
+        <div id="foodIntakeRecords"></div>
+
+    </section>
+
+    <!-- MEDICATION -->
+    <section class="dashboard-card" id="medicationSection">
+
+        <h2>Medication Records</h2>
+
+        <p class="section-subtitle">
+            This section is reserved for medication records and medication tracking.
+        </p>
+
+        <div id="medicationRecords">
+
+            <div class="empty-message">
+                No medication records available.
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FLUID INTAKE -->
+    <section class="dashboard-card" id="fluidSection">
+
+        <h2>Fluid Intake Records</h2>
+
+        <div id="fluidRecords"></div>
+
+    </section>
+
+    <!-- LABORATORY -->
+    <section class="dashboard-card" id="laboratorySection">
+
+        <h2>Laboratory Results</h2>
+
+        <div id="laboratoryRecords"></div>
+
+        <details class="no-print mt-3">
+
+            <summary class="btn btn-outline-success">
+                Add Laboratory Result
+            </summary>
+
+            <form id="laboratoryForm" class="mt-3">
+
+                <input type="hidden" id="laboratoryRecordId">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="labTestName">Test Name</label>
+                        <input class="form-control" id="labTestName" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="labDate">Test Date</label>
+                        <input type="date" class="form-control" id="labDate" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label" for="labResult">Result</label>
+                        <input class="form-control" id="labResult" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label" for="labUnit">Unit</label>
+                        <input class="form-control" id="labUnit">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label" for="labReference">Reference Range</label>
+                        <input class="form-control" id="labReference">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label" for="labNotes">Notes</label>
+                        <textarea class="form-control" id="labNotes" rows="3"></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label" for="labFile">Attachment</label>
+
+                        <input type="file"
+                               class="form-control"
+                               id="labFile"
+                               accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.doc,.docx">
+
+                        <div id="labCurrentFile" class="small text-muted mt-1"></div>
+                    </div>
+
+                </div>
+
+                <div class="mt-3">
+
+                    <button class="btn btn-success" type="submit">
+                        Save Laboratory Result
+                    </button>
+
+                    <button class="btn btn-outline-secondary"
+                            id="cancelLabEdit"
+                            type="button">
+
+                        Cancel
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </details>
+
+    </section>
+
+    <!-- HEALTH NOTES -->
+    <section class="dashboard-card" id="notesSection">
+
+        <h2>Health Notes</h2>
+
+        <div id="healthNotesRecords"></div>
+
+    </section>
+
+    <!-- ALL RECORDS -->
+    <section class="dashboard-card" id="allRecordsSection">
+
+        <h2>All Health Records</h2>
+
+        <p class="section-subtitle">
+            Combined view of available health records from supported sources.
+        </p>
+
+        <div id="healthEntries"></div>
+
+    </section>
+
+    <!-- MEAL PLANNER OVERVIEW -->
+    <section class="dashboard-card" id="mealPlannerSection">
+
+        <h2>Meal Planner Overview</h2>
+
+        <p class="section-subtitle">
+            Summary of information saved in your Meal Planner.
+        </p>
+
+        <div class="meal-dashboard-grid mb-4">
+
+            <div class="meal-summary-card">
+
+                <h4>Planned Meals</h4>
+
+                <div class="meal-summary-value" id="dashboardMealCount">0</div>
+
+                <small class="text-muted">Saved meal plans</small>
+
+            </div>
+
+            <div class="meal-summary-card">
+
+                <h4>Food Intake Entries</h4>
+
+                <div class="meal-summary-value" id="dashboardFoodCount">0</div>
+
+                <small class="text-muted">Food log entries</small>
+
+            </div>
+
+            <div class="meal-summary-card">
+
+                <h4>Fluid Intake</h4>
+
+                <div class="meal-summary-value" id="dashboardFluidTotal">0 mL</div>
+
+                <small class="text-muted">Total recorded fluid</small>
+
+            </div>
+
+            <div class="meal-summary-card">
+
+                <h4>Favorite Meals</h4>
+
+                <div class="meal-summary-value" id="dashboardFavoriteCount">0</div>
+
+                <small class="text-muted">Favorite recipes or meals</small>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Meal Plan Calendar and Schedule</h3>
+
+            <div id="dashboardMealCalendar">
+
+                <div class="empty-message">
+                    No meal calendar data available.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Nutrition Summary</h3>
+
+            <p class="section-subtitle">
+                Nutrition information recorded in your planned meals.
+                Values depend on the information entered in the Meal Planner.
+            </p>
+
+            <div id="dashboardNutritionSummary">
+
+                <div class="empty-message">
+                    No nutrition data available.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Grocery List</h3>
+
+            <div id="dashboardGroceryList">
+
+                <div class="empty-message">
+                    No grocery list data available.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Ingredient Inventory</h3>
+
+            <div id="dashboardInventory">
+
+                <div class="empty-message">
+                    No inventory data available.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Favorite Meals</h3>
+
+            <div id="dashboardFavoriteMeals">
+
+                <div class="empty-message">
+                    No favorite meals available.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Meal Templates</h3>
+
+            <div id="dashboardMealTemplates">
+
+                <div class="empty-message">
+                    No meal templates available.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Food Substitution Notes</h3>
+
+            <div id="dashboardSubstitutions">
+
+                <div class="empty-message">
+                    No substitution notes available.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Meal Reminders</h3>
+
+            <div id="dashboardReminders">
+
+                <div class="empty-message">
+                    No meal reminders available.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Meal Budget Tracker</h3>
+
+            <div id="dashboardBudget">
+
+                <div class="empty-message">
+                    No budget information available.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Meal History</h3>
+
+            <div id="dashboardMealHistory">
+
+                <div class="empty-message">
+                    No meal history available.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Doctor's Meal Plan Report</h3>
+
+            <p class="section-subtitle">
+                A view of your saved meal and nutrition records for discussion
+                with your healthcare professional.
+            </p>
+
+            <div id="dashboardMealReport">
+
+                <div class="empty-message">
+                    No meal report data available.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="text-center no-print mt-3">
+
+            <a href="meal-planner.html" class="btn btn-success">
+                Open Full Meal Planner
+            </a>
+
+        </div>
+
+        <p class="small text-muted mt-4">
+            Important: Meal Planner information is for personal tracking and
+            educational purposes. It does not replace an individualized kidney
+            diet plan from a registered dietitian or healthcare professional.
+        </p>
+
+    </section>
+
+    <!-- ACCOUNT SETTINGS -->
+    <section class="dashboard-card no-print" id="accountSettingsSection">
+
+        <h2>Account Settings</h2>
+
+        <div id="accountSettingsMessage" class="small mt-2"></div>
+
+        <div class="row g-4 mt-1">
+
+            <div class="col-md-6">
+
+                <h5>Change Email Address</h5>
+
+                <form id="changeEmailForm">
+
+                    <div class="mb-3">
+
+                        <label class="form-label" for="newEmail">
+                            New Email Address
+                        </label>
+
+                        <input type="email"
+                               class="form-control"
+                               id="newEmail"
+                               required>
+
+                    </div>
+
+                    <button class="btn btn-success" type="submit">
+                        Update Email
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <h5>Change Password</h5>
+
+                <form id="changePasswordForm">
+
+                    <div class="mb-3">
+
+                        <label class="form-label" for="newPassword">
+                            New Password
+                        </label>
+
+                        <input type="password"
+                               class="form-control"
+                               id="newPassword"
+                               minlength="8"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label" for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <input type="password"
+                               class="form-control"
+                               id="confirmPassword"
+                               minlength="8"
+                               required>
+
+                    </div>
+
+                    <button class="btn btn-success" type="submit">
+                        Update Password
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="text-center py-4 text-muted">
+
+    <div class="container">
+
+        <p class="mb-1">Life With Hope</p>
+
+        <small>
+            Supporting better understanding, care, and hope for people living with kidney disease.
+        </small>
+
+    </div>
+
+</footer>
+
+<!-- BOOTSTRAP -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- DASHBOARD JAVASCRIPT -->
+<script type="module" src="../assets/js/dashboard.js"></script>
+
+</body>
+</html>

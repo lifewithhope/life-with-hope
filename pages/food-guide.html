@@ -1,0 +1,806 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CKD & Diabetes Food Guide | Life With Hope</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        .food-guide-section {
+            scroll-margin-top: 90px;
+        }
+
+        .food-guide-card {
+            border: none;
+            border-radius: 12px;
+        }
+
+        .food-guide-card h4 {
+            color: #198754;
+        }
+
+        .food-guide-intro {
+            background: linear-gradient(135deg, #e9f7ef, #ffffff);
+            border-radius: 15px;
+        }
+
+        .food-guide-nav .btn {
+            padding: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="../index.html">
+            💚 Life With Hope
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+            aria-controls="navbarMenu" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="learn.html">Learn</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="food-guide.html">Food Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="recipes.html">Recipes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="portion-guide.html">Portion Guide</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="meal-planner.html">Meal Planner</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="tools.html">Health Tools</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="caregivers.html">Caregiver Center</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="support.html">Hope &amp; Support</a>
+                </li>
+
+                <!-- GUEST NAVIGATION -->
+                <li class="nav-item" id="registerNavItem">
+                    <a class="nav-link" href="register.html">Create Account</a>
+                </li>
+
+                <li class="nav-item" id="loginNavItem">
+                    <a class="nav-link" href="login.html">Login</a>
+                </li>
+
+                <!-- LOGGED-IN NAVIGATION -->
+                <li class="nav-item dropdown" id="accountNavItem" hidden>
+
+                    <a class="nav-link dropdown-toggle fw-semibold text-success"
+                        href="#"
+                        id="accountDropdown"
+                        role="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        My Account
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end"
+                        aria-labelledby="accountDropdown">
+
+                        <li>
+                            <a class="dropdown-item" href="dashboard.html">
+                                <i class="bi bi-speedometer2"></i>
+                                My Health Dashboard
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+                            <button class="dropdown-item text-danger"
+                                type="button"
+                                id="logoutButton">
+                                Log out
+                            </button>
+                        </li>
+
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HEADER -->
+<section class="container py-5 text-center">
+
+    <h1 class="fw-bold">🥗 CKD & Diabetes Food Guide</h1>
+
+    <p class="lead">
+        Eat mindfully. Choose wisely. Nourish your body.
+    </p>
+
+    <p>
+        Learn how different foods affect your kidneys, blood sugar,
+        blood pressure, and overall health.
+    </p>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="container mb-5">
+
+    <div class="card p-4 shadow-sm food-guide-intro">
+
+        <h2>Why Does Food Matter in CKD?</h2>
+
+        <p>
+            When the kidneys are not working properly, the body may have
+            difficulty removing excess waste, fluid, and certain minerals.
+        </p>
+
+        <p>
+            Choosing appropriate foods can help manage blood pressure,
+            blood sugar, and mineral levels.
+        </p>
+
+        <div class="alert alert-info mb-0">
+            <strong>Remember:</strong> There is no single diet that works
+            for every person with CKD. Your food choices should be based
+            on your laboratory results and healthcare professional's advice.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOD GUIDE NAVIGATION -->
+<section class="container mb-5 food-guide-nav">
+
+    <h2 class="mb-3">Explore the Food Guide</h2>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <a href="#vegetables" class="btn btn-outline-success w-100">
+                Vegetables
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="#fruits" class="btn btn-outline-success w-100">
+                Fruits
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="#protein" class="btn btn-outline-success w-100">
+                Protein Sources
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="#carbs" class="btn btn-outline-success w-100">
+                Rice &amp; Carbohydrates
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="#minerals" class="btn btn-outline-success w-100">
+                Important Minerals
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="#label" class="btn btn-outline-success w-100">
+                Food Labels
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- VEGETABLES -->
+<section class="container mb-5 food-guide-section" id="vegetables">
+
+    <h2 class="mb-3">1. Vegetables</h2>
+
+    <p>
+        Vegetables provide fiber, vitamins, and minerals. Potassium
+        content varies, so portions and laboratory results matter.
+    </p>
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+            <div class="card p-3 h-100 shadow-sm food-guide-card">
+
+                <h4>Vegetables Often Lower in Potassium</h4>
+
+                <ul>
+                    <li>Cabbage</li>
+                    <li>Cucumber</li>
+                    <li>Cauliflower</li>
+                    <li>Lettuce</li>
+                    <li>Bell pepper</li>
+                    <li>Green beans</li>
+                    <li>Radish</li>
+                </ul>
+
+                <p class="small text-muted mb-0">
+                    These may be easier to fit into a lower-potassium
+                    meal plan, depending on serving size.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3 h-100 shadow-sm food-guide-card">
+
+                <h4>Vegetables to Check for Potassium</h4>
+
+                <ul>
+                    <li>Potato</li>
+                    <li>Sweet potato</li>
+                    <li>Tomato</li>
+                    <li>Spinach</li>
+                    <li>Malunggay leaves</li>
+                    <li>Squash</li>
+                    <li>Avocado</li>
+                </ul>
+
+                <p class="small text-muted mb-0">
+                    These are nutritious foods, but portions may need
+                    adjustment if potassium is elevated.
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FRUITS -->
+<section class="container mb-5 food-guide-section" id="fruits">
+
+    <h2 class="mb-3">2. Fruits</h2>
+
+    <p>
+        Choose whole fruits more often than fruit juice.
+        Keep portions appropriate for blood sugar and potassium needs.
+    </p>
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+            <div class="card p-3 h-100 shadow-sm food-guide-card">
+
+                <h4>Fruits Often Lower in Potassium</h4>
+
+                <ul>
+                    <li>Apple</li>
+                    <li>Pear</li>
+                    <li>Grapes</li>
+                    <li>Pineapple</li>
+                    <li>Strawberries</li>
+                    <li>Blueberries</li>
+                </ul>
+
+                <p class="small text-muted mb-0">
+                    Portion size still matters, especially for diabetes.
+                </p>
+
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3 h-100 shadow-sm food-guide-card">
+
+                <h4>Fruits to Check for Potassium</h4>
+
+                <ul>
+                    <li>Banana</li>
+                    <li>Orange</li>
+                    <li>Melon</li>
+                    <li>Avocado</li>
+                    <li>Dried fruits</li>
+                    <li>Jackfruit</li>
+                </ul>
+
+                <p class="small text-muted mb-0">
+                    These may need smaller portions or restrictions
+                    depending on potassium results.
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROTEIN -->
+<section class="container mb-5 food-guide-section" id="protein">
+
+    <h2 class="mb-3">3. Protein Sources</h2>
+
+    <p>
+        Protein helps maintain muscles and repair body tissues.
+        However, people with CKD may need a specific amount of protein.
+    </p>
+
+    <div class="card p-4 shadow-sm food-guide-card">
+
+        <h4>Common Protein Sources</h4>
+
+        <ul>
+            <li>Fish such as tilapia</li>
+            <li>Chicken</li>
+            <li>Eggs and egg whites</li>
+            <li>Lean pork</li>
+            <li>Tofu</li>
+        </ul>
+
+        <div class="alert alert-warning mb-0">
+
+            <strong>Important:</strong> Do not automatically increase
+            or severely restrict protein. The recommended amount depends
+            on CKD stage, nutritional condition, and whether the patient
+            is receiving dialysis.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CARBOHYDRATES -->
+<section class="container mb-5 food-guide-section" id="carbs">
+
+    <h2 class="mb-3">4. Rice, Bread &amp; Carbohydrates</h2>
+
+    <p>
+        Carbohydrates affect blood glucose. Portion control is important
+        for people with diabetes.
+    </p>
+
+    <div class="card p-4 shadow-sm food-guide-card">
+
+        <h4>Common Filipino Food Choices</h4>
+
+        <ul>
+            <li>White rice</li>
+            <li>Brown rice</li>
+            <li>White bread</li>
+            <li>Whole wheat bread</li>
+            <li>Oatmeal</li>
+            <li>Corn</li>
+            <li>Sweet potato</li>
+        </ul>
+
+        <p>
+            Whole grains can provide fiber, but some also contain more
+            phosphorus and potassium than refined grains.
+        </p>
+
+        <p class="mb-0">
+            Choose the type and portion that fit your blood sugar,
+            potassium, and phosphorus targets.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- IMPORTANT MINERALS -->
+<section class="container mb-5 food-guide-section" id="minerals">
+
+    <h2 class="mb-3">5. Important Nutrients to Monitor</h2>
+
+    <div class="row g-3">
+
+        <!-- SODIUM -->
+        <div class="col-md-6">
+
+            <div class="card p-4 h-100 shadow-sm food-guide-card">
+
+                <h4>🧂 Sodium</h4>
+
+                <p>
+                    Too much sodium can contribute to high blood pressure
+                    and fluid retention.
+                </p>
+
+                <strong>Watch out for:</strong>
+
+                <ul>
+                    <li>Instant noodles</li>
+                    <li>Processed meats</li>
+                    <li>Salty canned foods</li>
+                    <li>Fish sauce and soy sauce</li>
+                    <li>Seasoning cubes and powdered mixes</li>
+                </ul>
+
+                <p class="small mb-0">
+                    Use herbs, garlic, onion, ginger, and calamansi
+                    for flavor instead of relying on salty seasonings.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- POTASSIUM -->
+        <div class="col-md-6">
+
+            <div class="card p-4 h-100 shadow-sm food-guide-card">
+
+                <h4>🍌 Potassium</h4>
+
+                <p>
+                    Potassium helps muscles and nerves function.
+                    Too much or too little can be dangerous.
+                </p>
+
+                <strong>Check portions of:</strong>
+
+                <ul>
+                    <li>Banana</li>
+                    <li>Potato</li>
+                    <li>Tomato</li>
+                    <li>Avocado</li>
+                    <li>Some leafy vegetables</li>
+                </ul>
+
+                <p class="small mb-0">
+                    Follow your blood potassium results and your
+                    nephrologist's advice.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PHOSPHORUS -->
+        <div class="col-md-6">
+
+            <div class="card p-4 h-100 shadow-sm food-guide-card">
+
+                <h4>🥛 Phosphorus</h4>
+
+                <p>
+                    High phosphorus levels may affect bones and blood
+                    vessels in people with CKD.
+                </p>
+
+                <strong>Watch out for:</strong>
+
+                <ul>
+                    <li>Processed cheese</li>
+                    <li>Cola drinks</li>
+                    <li>Processed meats</li>
+                    <li>Foods with phosphate additives</li>
+                    <li>Some packaged and instant foods</li>
+                </ul>
+
+                <p class="small mb-0">
+                    Phosphorus from additives is often more readily
+                    absorbed than naturally occurring phosphorus.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROTEIN -->
+        <div class="col-md-6">
+
+            <div class="card p-4 h-100 shadow-sm food-guide-card">
+
+                <h4>🍗 Protein</h4>
+
+                <p>
+                    Protein supports muscles, healing, and body functions.
+                    The right amount is important.
+                </p>
+
+                <strong>Common sources:</strong>
+
+                <ul>
+                    <li>Fish</li>
+                    <li>Chicken</li>
+                    <li>Eggs</li>
+                    <li>Tofu</li>
+                    <li>Meat</li>
+                </ul>
+
+                <p class="small mb-0">
+                    Ask your renal dietitian for an appropriate daily
+                    protein target.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOD LABELS -->
+<section class="container mb-5 food-guide-section" id="label">
+
+    <h2 class="mb-3">6. How to Read Food Labels</h2>
+
+    <div class="card p-4 shadow-sm food-guide-card">
+
+        <p>When buying packaged food, check these items:</p>
+
+        <ol>
+            <li>
+                <strong>Serving size:</strong>
+                Know how much one serving contains.
+            </li>
+
+            <li>
+                <strong>Sodium:</strong>
+                Compare sodium per serving.
+            </li>
+
+            <li>
+                <strong>Sugar:</strong>
+                Check total and added sugars.
+            </li>
+
+            <li>
+                <strong>Potassium:</strong>
+                Look for potassium additives if listed.
+            </li>
+
+            <li>
+                <strong>Phosphorus:</strong>
+                Look for ingredients containing "phos".
+            </li>
+        </ol>
+
+        <div class="alert alert-info mb-0">
+
+            Ingredients to watch include words such as
+            "phosphate", "phosphoric acid", and "sodium phosphate".
+            Some potassium additives may also appear in ingredient lists.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COOKING TIPS -->
+<section class="container mb-5">
+
+    <h2 class="mb-3">7. Kidney-Conscious Cooking Tips</h2>
+
+    <div class="card p-4 shadow-sm food-guide-card">
+
+        <ul>
+            <li>Use fresh ingredients when possible.</li>
+            <li>Reduce added salt and salty sauces.</li>
+            <li>Measure rice, meat, and other food portions.</li>
+            <li>Choose steaming, grilling, baking, or boiling.</li>
+            <li>Limit highly processed foods.</li>
+            <li>Avoid potassium-based salt substitutes unless approved by your doctor.</li>
+            <li>Follow food safety and proper cooking practices.</li>
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- REMINDER -->
+<section class="container mb-5">
+
+    <div class="card p-4 text-center shadow-sm food-guide-card">
+
+        <h2>💚 A Healthy Plate Starts With Awareness</h2>
+
+        <p>
+            You do not need to make every food decision alone.
+            Learn your laboratory results, understand your portions,
+            and work with your healthcare team.
+        </p>
+
+        <p class="mb-0">
+            Small, consistent choices can make a meaningful difference.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- DISCLAIMER -->
+<section class="container mb-5">
+
+    <div class="alert alert-warning">
+
+        <strong>Medical Disclaimer:</strong>
+
+        This food guide is for educational purposes only. It is not
+        a personalized diet prescription. Food restrictions and portions
+        should be based on laboratory results, CKD stage, diabetes
+        management, dialysis status, and advice from a nephrologist
+        or registered renal dietitian.
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="text-center p-4 bg-light">
+
+    <p class="mb-0">
+        © 2026 Life With Hope | Learn. Care. Live with Hope. 💚
+    </p>
+
+</footer>
+
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- SUPABASE AUTHENTICATION -->
+<script type="module">
+
+import { supabase } from '../assets/js/supabase-client.js';
+
+const registerNavItem = document.getElementById('registerNavItem');
+const loginNavItem = document.getElementById('loginNavItem');
+const accountNavItem = document.getElementById('accountNavItem');
+const logoutButton = document.getElementById('logoutButton');
+
+
+/* UPDATE NAVIGATION BASED ON LOGIN STATUS */
+function updateNavigation(user) {
+
+    const isLoggedIn = Boolean(user);
+
+    if (registerNavItem) {
+        registerNavItem.hidden = isLoggedIn;
+    }
+
+    if (loginNavItem) {
+        loginNavItem.hidden = isLoggedIn;
+    }
+
+    if (accountNavItem) {
+        accountNavItem.hidden = !isLoggedIn;
+    }
+
+}
+
+
+/* CHECK CURRENT USER SESSION */
+async function initializeNavigation() {
+
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) {
+
+        console.error('Session error:', error);
+
+        updateNavigation(null);
+
+        return;
+    }
+
+    updateNavigation(data.session?.user ?? null);
+
+}
+
+
+/* LOGOUT FUNCTION */
+if (logoutButton) {
+
+    logoutButton.addEventListener('click', async () => {
+
+        logoutButton.disabled = true;
+        logoutButton.textContent = 'Logging out...';
+
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+
+            console.error('Logout error:', error);
+
+            alert('Unable to log out. Please try again.');
+
+            logoutButton.disabled = false;
+            logoutButton.textContent = 'Log out';
+
+            return;
+        }
+
+        updateNavigation(null);
+
+        window.location.href = '../index.html';
+
+    });
+
+}
+
+
+/* LISTEN FOR AUTHENTICATION CHANGES */
+supabase.auth.onAuthStateChange((event, session) => {
+
+    updateNavigation(session?.user ?? null);
+
+});
+
+
+/* INITIALIZE NAVIGATION */
+initializeNavigation();
+
+</script>
+
+</body>
+</html>
