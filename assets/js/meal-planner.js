@@ -1,1804 +1,2319 @@
+/* ============================================================
+   LIFE WITH HOPE - MEAL PLANNER
+   Compatible with meal-planner.html and dashboard.js
 
-import { supabase } from "./supabase-client.js";
+   Storage:
+   plannedRecipes
+   lifeWithHopeFoodIntake
+   lifeWithHopeFluidIntake
+   lifeWithHopeGroceries
+   lifeWithHopeInventory
+   lifeWithHopeSubstitutions
+   lifeWithHopeReminders
+   lifeWithHopeMealTemplates
+   lifeWithHopeRecipes
+   lifeWithHopeWeeklyBudget
 
-// =====================================================
-// LIFE WITH HOPE - MEAL PLANNER
-// Supabase cloud sync + account-specific local cache
-// =====================================================
+   NOTE:
+   This version uses localStorage on the same browser/device.
+   It dispatches lifeWithHope:mealPlannerUpdated so dashboard.js
+   can refresh its Meal Planner records.
+============================================================ */
 
-document.addEventListener("DOMContentLoaded", async () => {
-    const STORAGE_KEY = "plannedRecipes";
-    const RECIPE_KEY = "lifeWithHopeRecipes";
+"use strict";
 
-    const KEYS = {
-        groceries: "lifeWithHopeGroceries",
-        food: "lifeWithHopeFoodIntake",
-        fluid: "lifeWithHopeFluidIntake",
-        substitutions: "lifeWithHopeSubstitutions",
-        reminders: "lifeWithHopeReminders",
-        templates: "lifeWithHopeMealTemplates",
-        inventory: "lifeWithHopeInventory"
-    };
+/* ============================================================
+   1. STORAGE KEYS
+============================================================ */
 
-    const ALL_KEYS = [STORAGE_KEY, RECIPE_KEY, ...Object.values(KEYS)];
-    const $ = id => document.getElementById(id);
+const STORAGE_KEYS = {
+    meals: "plannedRecipes",
+    food: "lifeWithHopeFoodIntake",
+    fluids: "lifeWithHopeFluidIntake",
+    groceries: "lifeWithHopeGroceries",
+    inventory: "lifeWithHopeInventory",
+    substitutions: "lifeWithHopeSubstitutions",
+    reminders: "lifeWithHopeReminders",
+    templates: "lifeWithHopeMealTemplates",
+    recipes: "lifeWithHopeRecipes",
+    budget: "lifeWithHopeWeeklyBudget"
+};
 
-    const today = () => {
-        const d = new Date();
-        return [
-            d.getFullYear(),
-            String(d.getMonth() + 1).padStart(2, "0"),
-            String(d.getDate()).padStart(2, "0")
-        ].join("-");
-    };
+/* ============================================================
+   2. GENERAL HELPERS
+============================================================ */
 
-    const makeId = () =>
-        crypto.randomUUID
-            ? crypto.randomUUID()
-            : "id_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+const $ = (id) => document.getElementById(id);
 
-    const money = value =>
-        "₱" + Number(value || 0).toLocaleString("en-PH", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
+const today = () => {
+    const date = new Date();
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
 
-    const addText = (parent, tag, cls, text) => {
-        const el = document.createElement(tag);
-        if (cls) el.className = cls;
-        el.textContent = text ?? "";
-        parent.appendChild(el);
-        return el;
-    };
+    return `${year}-${month}-${day}`;
+};
 
-    const button = (label, cls, fn) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = cls;
-        b.textContent = label;
-        b.addEventListener("click", fn);
-        return b;
-    };
+const currentTime = () => {
+    const date = new Date();
 
-    const escapeHTML = value =>
-        String(value ?? "").replace(/[&<>"']/g, c => ({
+    return `${String(date.getHours()).padStart(2, "0")}:${String(
+        date.getMinutes()
+    ).padStart(2, "0")}`;
+};
+
+function generateId() {
+    return (
+        Date.now().toString(36) +
+        Math.random().toString(36).substring(2, 9)
+    );
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (character) => {
+        const characters = {
             "&": "&amp;",
             "<": "&lt;",
             ">": "&gt;",
             '"': "&quot;",
             "'": "&#039;"
-        }[c]));
-
-    // -----------------------------------------------------
-    // ACCOUNT AND STORAGE
-    // -----------------------------------------------------
-
-    let currentUser = null;
-    let guestMode = true;
-    let cloudReady = false;
-    let cloudTimer = null;
-    let cloudQueue = Promise.resolve();
-    let memoryStorage = {};
-
-    const cachePrefix = () =>
-        currentUser ? `lwh_meal_${currentUser.id}_` : "lwh_meal_guest_";
-
-    function getStorage(key) {
-        const fullKey = cachePrefix() + key;
-
-        try {
-            const value = localStorage.getItem(fullKey);
-            if (value !== null) return value;
-        } catch (error) {
-            console.warn("Local cache read error:", error);
-        }
-
-        return memoryStorage[key] ?? null;
-    }
-
-    function setStorage(key, value) {
-        memoryStorage[key] = String(value);
-
-        if (!guestMode && currentUser) {
-            try {
-                localStorage.setItem(cachePrefix() + key, String(value));
-            } catch (error) {
-                console.warn("Local cache write error:", error);
-            }
-
-            scheduleCloudSave();
-        }
-    }
-
-    function removeStorage(key) {
-        delete memoryStorage[key];
-
-        if (!guestMode && currentUser) {
-            localStorage.removeItem(cachePrefix() + key);
-            scheduleCloudSave();
-        }
-    }
-
-    function load(key) {
-        try {
-            const value = JSON.parse(getStorage(key) || "[]");
-            return Array.isArray(value) ? value : [];
-        } catch {
-            return [];
-        }
-    }
-
-    function save(key, data) {
-        setStorage(key, JSON.stringify(data));
-    }
-
-    function getMeals() {
-        return load(STORAGE_KEY);
-    }
-
-    function saveMeals(data) {
-        save(STORAGE_KEY, data);
-    }
-
-    function showAccountMessage(message, type = "info") {
-        let banner = $("mealAccountMessage");
-
-        if (!banner) {
-            banner = document.createElement("div");
-            banner.id = "mealAccountMessage";
-            banner.className = "alert no-print mb-4";
-            const main = document.querySelector("main");
-            main.prepend(banner);
-        }
-
-        banner.className = `alert alert-${type} no-print mb-4`;
-        banner.textContent = message;
-    }
-
-    function requireLogin() {
-        if (guestMode || !currentUser) {
-            alert("Please log in to save your personal Meal Planner records.");
-            return false;
-        }
-        return true;
-    }
-
-    function collectCloudData() {
-        const data = {};
-
-        ALL_KEYS.forEach(key => {
-            const value = getStorage(key);
-            if (value !== null) {
-                try {
-                    data[key] = JSON.parse(value);
-                } catch {
-                    data[key] = value;
-                }
-            }
-        });
-
-        data.updatedAt = new Date().toISOString();
-        return data;
-    }
-
-    async function saveCloudData() {
-        if (guestMode || !currentUser || !cloudReady) return;
-
-        const payload = {
-            user_id: currentUser.id,
-            data: collectCloudData(),
-            updated_at: new Date().toISOString()
         };
 
-        cloudQueue = cloudQueue.then(async () => {
-            const { error } = await supabase
-                .from("meal_planner_data")
-                .upsert(payload, { onConflict: "user_id" });
+        return characters[character];
+    });
+}
 
-            if (error) {
-                console.error("Meal Planner cloud save error:", error);
-                showAccountMessage(
-                    "Your changes could not be synchronized. Please check your internet connection and try again.",
-                    "warning"
-                );
-            }
-        });
+function numberValue(value) {
+    const number = Number(value);
 
-        await cloudQueue;
+    return Number.isFinite(number) ? number : 0;
+}
+
+function formatCurrency(value) {
+    return new Intl.NumberFormat("en-PH", {
+        style: "currency",
+        currency: "PHP"
+    }).format(numberValue(value));
+}
+
+function formatDate(value) {
+    if (!value) return "No date";
+
+    const date = new Date(`${value}T00:00:00`);
+
+    if (Number.isNaN(date.getTime())) return value;
+
+    return date.toLocaleDateString("en-PH", {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+    });
+}
+
+function getStorage(key, fallback = []) {
+    try {
+        const value = localStorage.getItem(key);
+
+        if (value === null) return fallback;
+
+        const parsed = JSON.parse(value);
+
+        return parsed ?? fallback;
+    } catch (error) {
+        console.error(`Unable to read ${key}:`, error);
+
+        return fallback;
     }
+}
 
-    function scheduleCloudSave() {
-        if (guestMode || !currentUser || !cloudReady) return;
+function saveStorage(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
 
-        clearTimeout(cloudTimer);
-        cloudTimer = setTimeout(saveCloudData, 800);
-    }
-
-    async function initializeAccount() {
-        const { data, error } = await supabase.auth.getSession();
-
-        if (error) {
-            console.error("Session error:", error);
-        }
-
-        currentUser = data?.session?.user || null;
-        guestMode = !currentUser;
-
-        if (!currentUser) {
-            cloudReady = true;
-            memoryStorage = {};
-            showAccountMessage(
-                "Guest mode: You can explore the Meal Planner, but personal records cannot be saved. Log in to save and synchronize your records.",
-                "warning"
-            );
-            return;
-        }
-
-        showAccountMessage("Loading your personal Meal Planner records...", "info");
-
-        const { data: cloudRecord, error: cloudError } = await supabase
-            .from("meal_planner_data")
-            .select("data")
-            .eq("user_id", currentUser.id)
-            .maybeSingle();
-
-        if (cloudError) {
-            console.error("Meal Planner loading error:", cloudError);
-            showAccountMessage(
-                "Unable to load your cloud records. Please refresh the page or check your connection.",
-                "danger"
-            );
-            cloudReady = false;
-            return;
-        }
-
-        const cloudData = cloudRecord?.data || {};
-
-        ALL_KEYS.forEach(key => {
-            if (Object.prototype.hasOwnProperty.call(cloudData, key)) {
-                const value = JSON.stringify(cloudData[key]);
-                memoryStorage[key] = value;
-                localStorage.setItem(cachePrefix() + key, value);
-            } else {
-                memoryStorage[key] = null;
-            }
-        });
-
-        cloudReady = true;
-
-        showAccountMessage(
-            "Logged in: Your Meal Planner is connected to your personal account and cloud synchronization is enabled.",
-            "success"
+        window.dispatchEvent(
+            new CustomEvent("lifeWithHope:mealPlannerUpdated", {
+                detail: { key }
+            })
         );
+
+        return true;
+    } catch (error) {
+        console.error(`Unable to save ${key}:`, error);
+
+        alert(
+            "Unable to save your data. Your browser storage may be full."
+        );
+
+        return false;
     }
+}
 
-    // Wait for the account and cloud data before displaying records.
-    await initializeAccount();
+function getMeals() {
+    return getStorage(STORAGE_KEYS.meals);
+}
 
-    // -----------------------------------------------------
-    // NAVIGATION
-    // -----------------------------------------------------
+function getFoodLogs() {
+    return getStorage(STORAGE_KEYS.food);
+}
 
-    function showSection(id) {
-        document.querySelectorAll(".feature-section").forEach(section => {
-            section.classList.toggle("active", section.id === id);
-        });
+function getFluidLogs() {
+    return getStorage(STORAGE_KEYS.fluids);
+}
 
-        document.querySelectorAll("[data-section]").forEach(b => {
-            const active = b.dataset.section === id;
-            b.classList.toggle("btn-success", active);
-            b.classList.toggle("btn-outline-success", !active);
-        });
+function getGroceries() {
+    return getStorage(STORAGE_KEYS.groceries);
+}
+
+function getInventory() {
+    return getStorage(STORAGE_KEYS.inventory);
+}
+
+function getSubstitutions() {
+    return getStorage(STORAGE_KEYS.substitutions);
+}
+
+function getReminders() {
+    return getStorage(STORAGE_KEYS.reminders);
+}
+
+function getTemplates() {
+    return getStorage(STORAGE_KEYS.templates);
+}
+
+function getRecipes() {
+    return getStorage(STORAGE_KEYS.recipes);
+}
+
+function getBudget() {
+    return numberValue(
+        getStorage(STORAGE_KEYS.budget, 0)
+    );
+}
+
+function setButtonLoading(button, loading, text) {
+    if (!button) return;
+
+    button.disabled = loading;
+
+    if (text) {
+        button.textContent = text;
     }
+}
 
-    document.querySelectorAll("[data-section]").forEach(b => {
-        b.addEventListener("click", () => showSection(b.dataset.section));
+function showEmpty(container, message) {
+    if (!container) return;
+
+    container.innerHTML = `
+        <div class="empty-message">
+            ${escapeHTML(message)}
+        </div>
+    `;
+}
+
+/* ============================================================
+   3. INITIALIZE DEFAULT VALUES
+============================================================ */
+
+function initializeDefaults() {
+    const defaults = [
+        STORAGE_KEYS.meals,
+        STORAGE_KEYS.food,
+        STORAGE_KEYS.fluids,
+        STORAGE_KEYS.groceries,
+        STORAGE_KEYS.inventory,
+        STORAGE_KEYS.substitutions,
+        STORAGE_KEYS.reminders,
+        STORAGE_KEYS.templates,
+        STORAGE_KEYS.recipes
+    ];
+
+    defaults.forEach((key) => {
+        if (localStorage.getItem(key) === null) {
+            localStorage.setItem(key, JSON.stringify([]));
+        }
     });
 
-    // -----------------------------------------------------
-    // MEAL FORM
-    // -----------------------------------------------------
+    if (localStorage.getItem(STORAGE_KEYS.budget) === null) {
+        localStorage.setItem(STORAGE_KEYS.budget, "0");
+    }
 
-    function resetForm() {
-        $("mealForm").reset();
-        $("mealId").value = "";
-        $("mealRecipeId").value = "";
-        $("mealDate").value = today();
+    if ($("mealDate")) $("mealDate").value = today();
+    if ($("filterDate")) $("filterDate").value = today();
+
+    if ($("foodLogDate")) $("foodLogDate").value = today();
+    if ($("foodLogTime")) $("foodLogTime").value = currentTime();
+
+    if ($("fluidDate")) $("fluidDate").value = today();
+    if ($("fluidTime")) $("fluidTime").value = currentTime();
+
+    if ($("weekStart")) {
+        const date = new Date();
+
+        const day = date.getDay();
+        const difference = day === 0 ? -6 : 1 - day;
+
+        date.setDate(date.getDate() + difference);
+
+        $("weekStart").value = date.toISOString().slice(0, 10);
+    }
+
+    if ($("weekEnd")) {
+        const date = new Date();
+
+        const day = date.getDay();
+        const difference = day === 0 ? 0 : 7 - day;
+
+        date.setDate(date.getDate() + difference);
+
+        $("weekEnd").value = date.toISOString().slice(0, 10);
+    }
+
+    if ($("nutritionStart")) {
+        $("nutritionStart").value = today();
+    }
+
+    if ($("nutritionEnd")) {
+        $("nutritionEnd").value = today();
+    }
+
+    if ($("reportStart")) {
+        $("reportStart").value = today();
+    }
+
+    if ($("reportEnd")) {
+        $("reportEnd").value = today();
+    }
+
+    if ($("weeklyBudget")) {
+        $("weeklyBudget").value = getBudget();
+    }
+}
+
+/* ============================================================
+   4. MEAL FORM
+============================================================ */
+
+function getNutritionFromForm() {
+    return {
+        calories: numberValue($("calories")?.value),
+        protein: numberValue($("protein")?.value),
+        carbs: numberValue($("carbs")?.value),
+        fat: numberValue($("fat")?.value),
+        sodium: numberValue($("sodium")?.value),
+        potassium: numberValue($("potassium")?.value),
+        phosphorus: numberValue($("phosphorus")?.value),
+        fiber: numberValue($("fiber")?.value)
+    };
+}
+
+function clearMealForm() {
+    const form = $("mealForm");
+
+    if (form) form.reset();
+
+    if ($("mealId")) $("mealId").value = "";
+    if ($("mealRecipeId")) $("mealRecipeId").value = "";
+
+    if ($("mealDate")) $("mealDate").value = today();
+
+    if ($("formHeading")) {
         $("formHeading").textContent = "Add a Meal";
     }
 
-    function recipeLibrary() {
-        return load(RECIPE_KEY);
+    if ($("cancelEdit")) {
+        $("cancelEdit").style.display = "none";
     }
+}
 
-    function syncMealToRecipe(meal) {
-        const recipes = recipeLibrary();
+function fillMealForm(meal) {
+    if (!meal) return;
 
-        let recipe =
-            recipes.find(r => r.id === meal.recipeId) ||
-            recipes.find(r => r.sourceMealId === meal.id);
+    $("mealId").value = meal.id ?? "";
+    $("mealRecipeId").value = meal.recipeId ?? "";
 
-        const ingredients = (meal.ingredients || meal.actualIngredients || "")
-            .split("\n")
-            .map(x => x.trim())
-            .filter(Boolean);
+    $("mealName").value = meal.name ?? "";
+    $("mealCategory").value = meal.meal ?? meal.category ?? "";
 
-        const data = {
-            name: meal.name,
-            category: meal.meal || meal.category || "Other",
-            ingredients,
-            instructions: meal.cookingNotes || "",
-            serving: meal.servingSize || "",
-            icon: "🍽️",
-            source: "meal-planner",
-            sourceMealId: meal.id,
-            updatedAt: new Date().toISOString()
-        };
+    $("mealDate").value = meal.date ?? today();
+    $("mealTime").value = meal.time ?? "";
 
-        if (recipe) {
-            Object.assign(recipe, data);
-        } else {
-            recipe = {
-                id: "meal-recipe-" + meal.id,
-                ...data,
-                createdAt: new Date().toISOString()
-            };
-            recipes.push(recipe);
-        }
+    $("servingSize").value = meal.servingSize ?? "";
+    $("mealCost").value = meal.cost ?? "";
 
-        meal.recipeId = recipe.id;
-        save(RECIPE_KEY, recipes);
-        return meal;
-    }
+    $("mealIngredients").value = meal.ingredients ?? "";
+    $("actualIngredients").value = meal.actualIngredients ?? "";
+    $("additionalIngredients").value = meal.additionalIngredients ?? "";
 
-    function renderMealCard(meal) {
-        const card = document.createElement("div");
-        card.className = "meal-card";
+    $("cookingNotes").value = meal.cookingNotes ?? "";
 
-        addText(card, "h5", "", meal.name || "Untitled Recipe");
+    const nutrition = meal.nutrition ?? {};
 
-        const status = (meal.status || "Planned").toLowerCase();
+    $("calories").value = nutrition.calories ?? "";
+    $("protein").value = nutrition.protein ?? "";
+    $("carbs").value = nutrition.carbs ?? "";
+    $("fat").value = nutrition.fat ?? "";
+    $("sodium").value = nutrition.sodium ?? "";
+    $("potassium").value = nutrition.potassium ?? "";
+    $("phosphorus").value = nutrition.phosphorus ?? "";
+    $("fiber").value = nutrition.fiber ?? "";
 
-        addText(
-            card,
-            "span",
-            "badge status-badge " +
-                (status === "completed" ? "bg-success" : "bg-primary"),
-            status === "completed" ? "Completed" : "Planned"
-        );
+    $("mealFavorite").checked = Boolean(meal.favorite);
 
-        addText(card, "div", "mb-1", "Meal: " + (meal.meal || meal.category || "Not specified"));
+    $("formHeading").textContent = "Edit Meal";
 
-        addText(
-            card,
-            "div",
-            "small text-muted mb-2",
-            "Date: " + (meal.date || "Not specified") +
-                (meal.time ? " | Time: " + meal.time : "")
-        );
+    $("cancelEdit").style.display = "inline-block";
 
-        if (meal.servingSize) {
-            addText(card, "div", "mb-2", "Serving: " + meal.servingSize);
-        }
-
-        if (meal.favorite) {
-            addText(card, "span", "badge bg-warning text-dark mb-2", "★ Favorite");
-        }
-
-        [
-            ["Original Ingredients", meal.ingredients],
-            ["Actual Ingredients Used", meal.actualIngredients],
-            ["Additional Ingredients", meal.additionalIngredients],
-            ["Cooking Notes", meal.cookingNotes]
-        ].forEach(([label, value]) => {
-            if (!value) return;
-            const wrapper = document.createElement("div");
-            wrapper.className = "mb-2";
-            addText(wrapper, "div", "meal-label", label);
-            addText(wrapper, "div", "meal-content", value);
-            card.appendChild(wrapper);
-        });
-
-        if (meal.cost) {
-            addText(card, "div", "mb-2", "Estimated Cost: " + money(meal.cost));
-        }
-
-        const nutrition = meal.nutrition || {};
-        const labels = {
-            calories: "Calories (kcal)",
-            protein: "Protein (g)",
-            carbs: "Carbs (g)",
-            fat: "Fat (g)",
-            sodium: "Sodium (mg)",
-            potassium: "Potassium (mg)",
-            phosphorus: "Phosphorus (mg)",
-            fiber: "Fiber (g)"
-        };
-
-        const entered = Object.keys(labels).filter(
-            key => nutrition[key] !== "" &&
-                nutrition[key] !== undefined &&
-                nutrition[key] !== null
-        );
-
-        if (entered.length) {
-            addText(card, "div", "meal-label mt-2", "Nutritional Information");
-            entered.forEach(key => {
-                addText(card, "div", "small-muted", labels[key] + ": " + nutrition[key]);
-            });
-        }
-
-        const actions = document.createElement("div");
-        actions.className = "d-flex gap-2 mt-3 no-print flex-wrap";
-
-        actions.append(
-            button(
-                status === "completed" ? "Mark as Planned" : "Mark Completed",
-                "btn btn-outline-success btn-sm",
-                () => toggleMealStatus(meal.id)
-            ),
-            button("Edit", "btn btn-outline-primary btn-sm", () => editMeal(meal.id)),
-            button("Delete", "btn btn-outline-danger btn-sm", () => deleteMeal(meal.id)),
-            button(
-                meal.favorite ? "★ Unfavorite" : "☆ Favorite",
-                "btn btn-outline-warning btn-sm",
-                () => toggleFavorite(meal.id)
-            ),
-            button("Use as Template", "btn btn-outline-secondary btn-sm", () => useTemplate(meal))
-        );
-
-        card.appendChild(actions);
-        return card;
-    }
-
-    function renderMeals() {
-        const meals = getMeals();
-        const date = $("filterDate").value;
-        const search = $("searchMeal").value.toLowerCase().trim();
-        const category = $("filterCategory").value;
-        const favoritesOnly = $("showFavorites").dataset.active === "true";
-
-        const filtered = meals.filter(m =>
-            (!date || m.date === date) &&
-            (!category || (m.meal || m.category) === category) &&
-            (!search || (m.name || "").toLowerCase().includes(search)) &&
-            (!favoritesOnly || m.favorite)
-        );
-
-        filtered.sort((a, b) =>
-            (a.date || "").localeCompare(b.date || "") ||
-            (a.time || "").localeCompare(b.time || "")
-        );
-
-        $("mealResults").replaceChildren();
-        $("plannedMealResults").replaceChildren();
-
-        const planned = filtered.filter(
-            m => (m.status || "Planned").toLowerCase() !== "completed"
-        );
-
-        if (!planned.length) {
-            addText(
-                $("plannedMealResults"),
-                "div",
-                "empty-message",
-                "No planned meals found for the selected filters."
-            );
-        }
-
-        planned.forEach(m => {
-            $("plannedMealResults").appendChild(renderMealCard(m));
-        });
-
-        if (!filtered.length) {
-            addText(
-                $("mealResults"),
-                "div",
-                "empty-message",
-                "No meal entries found for the selected filters."
-            );
-        }
-
-        filtered.forEach(m => {
-            $("mealResults").appendChild(renderMealCard(m));
-        });
-
-        updateDashboard();
-    }
-
-    function editMeal(id) {
-        if (!requireLogin()) return;
-
-        const meal = getMeals().find(x => x.id === id);
-        if (!meal) return;
-
-        if (meal.ingredientsDeducted) {
-            alert("This meal has already been deducted from inventory. Its ingredient quantities cannot be edited.");
-            return;
-        }
-
-        $("mealId").value = meal.id;
-        $("mealRecipeId").value = meal.recipeId || "";
-        $("mealName").value = meal.name || "";
-        $("mealCategory").value = meal.meal || meal.category || "";
-        $("mealDate").value = meal.date || "";
-        $("mealTime").value = meal.time || "";
-        $("servingSize").value = meal.servingSize || "";
-        $("mealCost").value = meal.cost || "";
-        $("mealIngredients").value = meal.ingredients || "";
-        $("actualIngredients").value = meal.actualIngredients || "";
-        $("additionalIngredients").value = meal.additionalIngredients || "";
-        $("cookingNotes").value = meal.cookingNotes || "";
-        $("mealFavorite").checked = !!meal.favorite;
-
-        const n = meal.nutrition || {};
-        ["calories", "protein", "carbs", "fat", "sodium", "potassium", "phosphorus", "fiber"]
-            .forEach(k => $(k).value = n[k] ?? "");
-
-        $("formHeading").textContent = "Edit Meal";
-        showSection("plannerSection");
-        $("mealForm").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function deleteMeal(id) {
-        if (!requireLogin()) return;
-
-        const meal = getMeals().find(x => x.id === id);
-
-        if (meal?.ingredientsDeducted) {
-            alert("This meal has already been deducted from inventory. It cannot be deleted.");
-            return;
-        }
-
-        if (!confirm("Are you sure you want to delete this meal?")) return;
-
-        saveMeals(getMeals().filter(x => x.id !== id));
-        renderAll();
-    }
-
-    function toggleFavorite(id) {
-        if (!requireLogin()) return;
-
-        const meals = getMeals();
-        const meal = meals.find(x => x.id === id);
-
-        if (meal) meal.favorite = !meal.favorite;
-
-        saveMeals(meals);
-        renderAll();
-    }
-
-    function useTemplate(meal) {
-        if (!requireLogin()) return;
-
-        $("mealId").value = "";
-        $("mealRecipeId").value = meal.recipeId || "";
-        $("mealName").value = meal.name || "";
-        $("mealCategory").value = meal.meal || meal.category || "";
-        $("mealDate").value = today();
-        $("mealTime").value = meal.time || "";
-        $("servingSize").value = meal.servingSize || "";
-        $("mealCost").value = meal.cost || "";
-        $("mealIngredients").value = meal.ingredients || "";
-        $("actualIngredients").value = meal.actualIngredients || "";
-        $("additionalIngredients").value = meal.additionalIngredients || "";
-        $("cookingNotes").value = meal.cookingNotes || "";
-        $("mealFavorite").checked = !!meal.favorite;
-
-        const n = meal.nutrition || {};
-        ["calories", "protein", "carbs", "fat", "sodium", "potassium", "phosphorus", "fiber"]
-            .forEach(k => $(k).value = n[k] ?? "");
-
-        $("formHeading").textContent = "Create Meal from Existing Plan";
-        showSection("plannerSection");
-        $("mealForm").scrollIntoView({ behavior: "smooth" });
-    }
-
-    $("mealForm").addEventListener("submit", e => {
-        e.preventDefault();
-        if (!requireLogin()) return;
-
-        const meals = getMeals();
-        const id = $("mealId").value;
-        const index = meals.findIndex(m => m.id === id);
-        const old = index >= 0 ? meals[index] : {};
-
-        if (old.ingredientsDeducted) {
-            alert("This meal was already deducted from inventory and cannot be edited.");
-            return;
-        }
-
-        const nutrition = {};
-        ["calories", "protein", "carbs", "fat", "sodium", "potassium", "phosphorus", "fiber"]
-            .forEach(k => nutrition[k] = $(k).value);
-
-        let meal = {
-            ...old,
-            id: id || makeId(),
-            recipeId: $("mealRecipeId").value || old.recipeId || "",
-            name: $("mealName").value.trim(),
-            category: $("mealCategory").value,
-            meal: $("mealCategory").value,
-            date: $("mealDate").value,
-            time: $("mealTime").value,
-            servingSize: $("servingSize").value.trim(),
-            cost: $("mealCost").value,
-            ingredients: $("mealIngredients").value.trim(),
-            actualIngredients: $("actualIngredients").value.trim(),
-            additionalIngredients: $("additionalIngredients").value.trim(),
-            cookingNotes: $("cookingNotes").value.trim(),
-            nutrition,
-            favorite: $("mealFavorite").checked,
-            status: old.status || "Planned",
-            updatedAt: new Date().toISOString()
-        };
-
-        if (index >= 0) {
-            meals[index] = meal;
-        } else {
-            meal.createdAt = new Date().toISOString();
-            meals.unshift(meal);
-        }
-
-        try {
-            meal = syncMealToRecipe(meal);
-            const position = meals.findIndex(x => x.id === meal.id);
-            meals[position] = meal;
-            saveMeals(meals);
-            resetForm();
-            renderAll();
-            alert("Meal saved. Its recipe is also available in your account's recipe library.");
-        } catch (error) {
-            alert("Unable to save meal: " + error.message);
-        }
+    $("plannerSection").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
     });
+}
 
-    $("cancelEdit").addEventListener("click", resetForm);
+function handleMealSubmit(event) {
+    event.preventDefault();
 
-    // -----------------------------------------------------
-    // INVENTORY AND INGREDIENTS
-    // -----------------------------------------------------
+    const meals = getMeals();
 
-    function parseIngredients(text) {
-        return String(text || "").split("\n").map(line => {
-            const parts = line.split("|").map(x => x.trim());
+    const id = $("mealId").value || generateId();
 
-            if (
-                parts.length < 3 ||
-                !parts[0] ||
-                !parts[1] ||
-                !parts[2] ||
-                !Number.isFinite(Number(parts[1])) ||
-                Number(parts[1]) <= 0
-            ) return null;
+    const existing = meals.find((meal) => meal.id === id);
+
+    const meal = {
+        id,
+        recipeId: $("mealRecipeId").value || null,
+
+        name: $("mealName").value.trim(),
+
+        meal: $("mealCategory").value,
+        category: $("mealCategory").value,
+
+        date: $("mealDate").value,
+        time: $("mealTime").value,
+
+        servingSize: $("servingSize").value.trim(),
+
+        cost: numberValue($("mealCost").value),
+
+        ingredients: $("mealIngredients").value.trim(),
+
+        actualIngredients: $("actualIngredients").value.trim(),
+
+        additionalIngredients: $("additionalIngredients").value.trim(),
+
+        cookingNotes: $("cookingNotes").value.trim(),
+
+        nutrition: getNutritionFromForm(),
+
+        favorite: $("mealFavorite").checked,
+
+        status: existing?.status ?? "Planned",
+
+        inventoryDeducted: existing?.inventoryDeducted ?? false,
+
+        createdAt: existing?.createdAt ?? new Date().toISOString(),
+
+        updatedAt: new Date().toISOString()
+    };
+
+    if (!meal.name || !meal.date || !meal.meal) {
+        alert("Please complete the required meal information.");
+        return;
+    }
+
+    const index = meals.findIndex((item) => item.id === id);
+
+    if (index >= 0) {
+        meals[index] = meal;
+    } else {
+        meals.push(meal);
+    }
+
+    if (saveStorage(STORAGE_KEYS.meals, meals)) {
+        clearMealForm();
+        renderAll();
+    }
+}
+
+/* ============================================================
+   5. MEAL EDIT / DELETE / COMPLETE
+============================================================ */
+
+function editMeal(id) {
+    const meal = getMeals().find((item) => item.id === id);
+
+    if (meal) fillMealForm(meal);
+}
+
+function deleteMeal(id) {
+    if (!confirm("Delete this meal?")) return;
+
+    const meals = getMeals().filter((meal) => meal.id !== id);
+
+    saveStorage(STORAGE_KEYS.meals, meals);
+
+    renderAll();
+}
+
+function toggleFavorite(id) {
+    const meals = getMeals();
+
+    const meal = meals.find((item) => item.id === id);
+
+    if (!meal) return;
+
+    meal.favorite = !meal.favorite;
+
+    saveStorage(STORAGE_KEYS.meals, meals);
+
+    renderAll();
+}
+
+function completeMeal(id) {
+    const meals = getMeals();
+
+    const meal = meals.find((item) => item.id === id);
+
+    if (!meal) return;
+
+    if (meal.status === "Completed") {
+        alert("This meal is already marked as completed.");
+        return;
+    }
+
+    meal.status = "Completed";
+    meal.completedAt = new Date().toISOString();
+
+    if (meal.date && meal.date < today()) {
+        deductInventoryForMeal(meal);
+    }
+
+    saveStorage(STORAGE_KEYS.meals, meals);
+
+    renderAll();
+}
+
+/* ============================================================
+   6. INVENTORY DEDUCTION
+============================================================ */
+
+function parseIngredients(text) {
+    if (!text) return [];
+
+    return text
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((line) => {
+            const parts = line.split("|").map((part) => part.trim());
+
+            if (parts.length < 3) return null;
+
+            const name = parts[0];
+            const quantity = numberValue(parts[1]);
+            const unit = parts[2];
+
+            if (!name || quantity <= 0 || !unit) return null;
 
             return {
-                name: parts[0],
-                quantity: Number(parts[1]),
-                unit: parts[2]
+                name,
+                quantity,
+                unit
             };
-        }).filter(Boolean);
-    }
+        })
+        .filter(Boolean);
+}
 
-    function processInventoryDeduction(meal) {
-        if (meal.ingredientsDeducted) {
-            return { deducted: 0, shortages: [] };
-        }
+function deductInventoryForMeal(meal) {
+    if (meal.inventoryDeducted) return;
 
-        const parsed = parseIngredients(meal.actualIngredients || "");
+    const ingredients = parseIngredients(meal.actualIngredients);
 
-        if (!parsed.length) {
-            return { deducted: 0, shortages: [], invalid: true };
-        }
+    if (!ingredients.length) return;
 
-        const inventory = load(KEYS.inventory);
-        const groceries = load(KEYS.groceries);
-        let deducted = 0;
-        const shortages = [];
+    const inventory = getInventory();
 
-        parsed.forEach(used => {
-            const item = inventory.find(x =>
-                x.name.toLowerCase() === used.name.toLowerCase() &&
-                x.unit.toLowerCase() === used.unit.toLowerCase()
-            );
+    ingredients.forEach((ingredient) => {
+        const item = inventory.find((entry) => {
+            const sameName =
+                String(entry.name ?? entry.item ?? "")
+                    .toLowerCase() === ingredient.name.toLowerCase();
 
-            if (!item || Number(item.quantity) < used.quantity) {
-                const missing = used.quantity - (item ? Number(item.quantity) : 0);
+            const sameUnit =
+                String(entry.unit ?? "").toLowerCase() ===
+                ingredient.unit.toLowerCase();
 
-                shortages.push({ ...used, missing });
-
-                if (item) {
-                    item.quantity = Math.max(0, Number(item.quantity) - used.quantity);
-                }
-
-                groceries.push({
-                    id: makeId(),
-                    name: used.name,
-                    quantity: missing + " " + used.unit + " (shortage)",
-                    cost: "",
-                    purchased: false,
-                    sourceMealId: meal.id
-                });
-            } else {
-                item.quantity = Number(item.quantity) - used.quantity;
-                deducted++;
-            }
+            return sameName && sameUnit;
         });
 
-        save(KEYS.inventory, inventory);
-        save(KEYS.groceries, groceries);
+        if (item) {
+            item.quantity = Math.max(
+                0,
+                numberValue(item.quantity) - ingredient.quantity
+            );
 
-        meal.ingredientsDeducted = true;
-        meal.deductedAt = new Date().toISOString();
-        meal.deductionNote = shortages.length
-            ? "Some ingredients were insufficient; shortages were added to the shopping list."
-            : "Inventory deduction completed.";
-
-        return { deducted, shortages };
-    }
-
-    function toggleMealStatus(id) {
-        if (!requireLogin()) return;
-
-        const meals = getMeals();
-        const meal = meals.find(x => x.id === id);
-        if (!meal) return;
-
-        if ((meal.status || "Planned").toLowerCase() !== "completed") {
-            if (meal.date >= today()) {
-                if (!confirm("Mark this meal as Completed? Inventory will only be deducted after its scheduled date has passed.")) return;
-                meal.status = "Completed";
-            } else {
-                if (!confirm("Mark this past meal as Completed and deduct the recorded actual ingredients from inventory?")) return;
-
-                meal.status = "Completed";
-                const result = processInventoryDeduction(meal);
-
-                if (result.invalid) {
-                    meal.status = "Planned";
-                    alert("Please enter actual ingredients using this format first: Ingredient | quantity | unit.");
-                    return;
-                }
-
-                if (result.shortages.length) {
-                    alert("Meal completed. Some ingredients were insufficient and have been added to your shopping list.");
-                } else {
-                    alert("Meal completed and inventory updated.");
-                }
-            }
+            item.updatedAt = new Date().toISOString();
         } else {
-            if (meal.ingredientsDeducted) {
-                alert("This meal has already been deducted from inventory and cannot be changed back to Planned.");
-                return;
-            }
-            meal.status = "Planned";
-        }
-
-        meal.updatedAt = new Date().toISOString();
-        saveMeals(meals);
-        renderAll();
-    }
-
-    $("inventoryForm").addEventListener("submit", e => {
-        e.preventDefault();
-        if (!requireLogin()) return;
-
-        const items = load(KEYS.inventory);
-        const name = $("inventoryName").value.trim();
-        const unit = $("inventoryUnit").value.trim();
-        const quantity = Number($("inventoryQuantity").value);
-
-        const existing = items.find(x =>
-            x.name.toLowerCase() === name.toLowerCase() &&
-            x.unit.toLowerCase() === unit.toLowerCase()
-        );
-
-        if (existing) {
-            existing.quantity = quantity;
-        } else {
-            items.push({ id: makeId(), name, quantity, unit });
-        }
-
-        save(KEYS.inventory, items);
-        $("inventoryForm").reset();
-        renderAll();
-    });
-
-    function renderInventory() {
-        const items = load(KEYS.inventory);
-        const root = $("inventoryResults");
-        root.replaceChildren();
-
-        if (!items.length) {
-            addText(root, "div", "empty-message", "No inventory items recorded yet.");
-            return;
-        }
-
-        items.forEach(item => {
-            const row = document.createElement("div");
-            row.className = "inventory-row";
-
-            addText(row, "div", "inventory-name fw-semibold", item.name);
-            addText(row, "div", "", Number(item.quantity).toLocaleString() + " " + item.unit);
-            addText(row, "div", "small-muted", "Remaining");
-
-            row.appendChild(button("Delete", "btn btn-outline-danger btn-sm", () => {
-                if (!requireLogin()) return;
-
-                if (confirm("Delete this inventory item?")) {
-                    save(KEYS.inventory, items.filter(x => x.id !== item.id));
-                    renderAll();
-                }
-            }));
-
-            root.appendChild(row);
-        });
-    }
-
-    function renderGroceries() {
-        const items = load(KEYS.groceries);
-        $("groceryResults").replaceChildren();
-
-        if (!items.length) {
-            addText($("groceryResults"), "div", "empty-message", "Your grocery list is empty.");
-            return;
-        }
-
-        items.forEach(item => {
-            const row = document.createElement("div");
-            row.className = "d-flex justify-content-between align-items-center border-bottom py-2 gap-2";
-
-            const left = document.createElement("div");
-            const check = document.createElement("input");
-
-            check.type = "checkbox";
-            check.checked = !!item.purchased;
-            check.className = "form-check-input me-2";
-
-            check.addEventListener("change", () => {
-                if (!requireLogin()) {
-                    check.checked = !!item.purchased;
-                    return;
-                }
-
-                item.purchased = check.checked;
-                save(KEYS.groceries, items);
-                renderAll();
+            addGroceryItem({
+                name: ingredient.name,
+                quantity: `${ingredient.quantity} ${ingredient.unit}`,
+                notes: "Added automatically because inventory was insufficient."
             });
-
-            left.appendChild(check);
-
-            const label = document.createElement("span");
-            label.textContent =
-                item.name + " " + (item.quantity || "") +
-                (item.cost ? " — " + money(item.cost) : "");
-
-            if (item.purchased) label.style.textDecoration = "line-through";
-
-            left.appendChild(label);
-            row.appendChild(left);
-
-            row.appendChild(button("Delete", "btn btn-outline-danger btn-sm", () => {
-                if (!requireLogin()) return;
-                save(KEYS.groceries, items.filter(x => x.id !== item.id));
-                renderAll();
-            }));
-
-            $("groceryResults").appendChild(row);
-        });
-    }
-
-    $("groceryForm").addEventListener("submit", e => {
-        e.preventDefault();
-        if (!requireLogin()) return;
-
-        const items = load(KEYS.groceries);
-
-        items.push({
-            id: makeId(),
-            name: $("groceryName").value.trim(),
-            quantity: $("groceryQuantity").value.trim(),
-            cost: $("groceryCost").value,
-            purchased: false
-        });
-
-        save(KEYS.groceries, items);
-        $("groceryForm").reset();
-        renderAll();
-    });
-
-    $("clearPurchased").addEventListener("click", () => {
-        if (!requireLogin()) return;
-        save(KEYS.groceries, load(KEYS.groceries).filter(x => !x.purchased));
-        renderAll();
-    });
-
-    $("addGroceriesFromMeals").addEventListener("click", () => {
-        if (!requireLogin()) return;
-
-        const date = $("filterDate").value;
-        const meals = getMeals().filter(m => !date || m.date === date);
-        const items = load(KEYS.groceries);
-
-        meals.forEach(meal => {
-            parseIngredients(
-                [meal.actualIngredients, meal.additionalIngredients]
-                    .filter(Boolean)
-                    .join("\n")
-            ).forEach(item => {
-                items.push({
-                    id: makeId(),
-                    name: item.name,
-                    quantity: item.quantity + " " + item.unit,
-                    cost: "",
-                    purchased: false
-                });
-            });
-        });
-
-        save(KEYS.groceries, items);
-        renderAll();
-        alert("Actual ingredient entries added to your shopping list. Please review for duplicates.");
-    });
-
-    // -----------------------------------------------------
-    // FILTERS AND FAVORITES
-    // -----------------------------------------------------
-
-    $("filterDate").addEventListener("change", renderMeals);
-    $("searchMeal").addEventListener("input", renderMeals);
-    $("filterCategory").addEventListener("change", renderMeals);
-
-    $("showAllMeals").addEventListener("click", () => {
-        $("filterDate").value = "";
-        $("filterCategory").value = "";
-        $("searchMeal").value = "";
-        $("showFavorites").dataset.active = "false";
-        $("showFavorites").textContent = "Show Favorites";
-        renderMeals();
-    });
-
-    $("showFavorites").addEventListener("click", () => {
-        const active = $("showFavorites").dataset.active !== "true";
-        $("showFavorites").dataset.active = String(active);
-        $("showFavorites").textContent = active ? "Show All Meals" : "Show Favorites";
-        renderMeals();
-    });
-
-    // -----------------------------------------------------
-    // WEEKLY CALENDAR
-    // -----------------------------------------------------
-
-    function dateRange(start, end) {
-        if (start && end && start > end) {
-            alert("End date must not be earlier than start date.");
-            return false;
         }
-        return true;
-    }
+    });
 
-    function renderWeekly() {
-        const start = $("weekStart").value || today();
-        const end = $("weekEnd").value || start;
+    saveStorage(STORAGE_KEYS.inventory, inventory);
 
-        if (!dateRange(start, end)) return;
+    meal.inventoryDeducted = true;
+}
 
-        const root = $("weeklyCalendar");
-        root.replaceChildren();
+/* ============================================================
+   7. MEAL DISPLAY
+============================================================ */
 
-        const meals = getMeals()
-            .filter(m => m.date >= start && m.date <= end)
-            .sort((a, b) =>
-                (a.date || "").localeCompare(b.date || "") ||
-                (a.time || "").localeCompare(b.time || "")
-            );
+function mealCard(meal) {
+    const nutrition = meal.nutrition ?? {};
 
-        let cursor = new Date(start + "T12:00:00");
-        const last = new Date(end + "T12:00:00");
-        let count = 0;
+    const status = meal.status ?? "Planned";
 
-        while (cursor <= last && count < 93) {
-            const iso = [
-                cursor.getFullYear(),
-                String(cursor.getMonth() + 1).padStart(2, "0"),
-                String(cursor.getDate()).padStart(2, "0")
-            ].join("-");
+    const statusClass =
+        status === "Completed"
+            ? "bg-success"
+            : "bg-secondary";
 
-            const col = document.createElement("div");
-            col.className = "col-xl-3 col-md-4 col-sm-6";
+    return `
+        <div class="meal-card">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
 
-            const box = document.createElement("div");
-            box.className = "week-day";
+                <div>
+                    <h5>${escapeHTML(meal.name)}</h5>
 
-            addText(
-                box,
-                "strong",
-                "",
-                cursor.toLocaleDateString("en-US", {
-                    weekday: "short",
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric"
-                })
-            );
+                    <div class="small-muted">
+                        ${escapeHTML(meal.meal ?? meal.category ?? "Meal")}
+                        · ${formatDate(meal.date)}
+                        ${meal.time ? " · " + escapeHTML(meal.time) : ""}
+                    </div>
+                </div>
 
-            const dayMeals = meals.filter(m => m.date === iso);
+                <span class="badge ${statusClass} status-badge">
+                    ${escapeHTML(status)}
+                </span>
 
-            if (!dayMeals.length) {
-                addText(box, "div", "small-muted mt-2", "No meals planned");
+            </div>
+
+            <hr>
+
+            <p>
+                <strong>Serving:</strong>
+                ${escapeHTML(meal.servingSize || "Not specified")}
+            </p>
+
+            <p>
+                <strong>Estimated Cost:</strong>
+                ${formatCurrency(meal.cost)}
+            </p>
+
+            ${
+                meal.ingredients
+                    ? `<p><strong>Original Ingredients:</strong><br>
+                        <span class="meal-content">${escapeHTML(meal.ingredients)}</span></p>`
+                    : ""
             }
 
-            dayMeals.forEach(m => {
-                addText(
-                    box,
-                    "div",
-                    "week-meal",
-                    (m.time ? m.time + " · " : "") +
-                    (m.meal || m.category) + ": " +
-                    m.name + " (" + (m.status || "Planned") + ")"
-                );
-            });
+            ${
+                meal.actualIngredients
+                    ? `<p><strong>Actual Ingredients Used:</strong><br>
+                        <span class="meal-content">${escapeHTML(meal.actualIngredients)}</span></p>`
+                    : ""
+            }
 
-            col.appendChild(box);
-            root.appendChild(col);
+            ${
+                meal.additionalIngredients
+                    ? `<p><strong>Additional Ingredients:</strong><br>
+                        <span class="meal-content">${escapeHTML(meal.additionalIngredients)}</span></p>`
+                    : ""
+            }
 
-            cursor.setDate(cursor.getDate() + 1);
-            count++;
-        }
+            ${
+                meal.cookingNotes
+                    ? `<p><strong>Cooking Notes:</strong><br>
+                        <span class="meal-content">${escapeHTML(meal.cookingNotes)}</span></p>`
+                    : ""
+            }
 
-        if (count >= 93) {
-            addText(root, "p", "text-warning", "Showing the first 93 days only.");
-        }
+            <div class="row g-2 small mb-3">
+                <div class="col-6 col-md-3">Calories: ${numberValue(nutrition.calories)} kcal</div>
+                <div class="col-6 col-md-3">Protein: ${numberValue(nutrition.protein)} g</div>
+                <div class="col-6 col-md-3">Carbs: ${numberValue(nutrition.carbs)} g</div>
+                <div class="col-6 col-md-3">Fat: ${numberValue(nutrition.fat)} g</div>
+                <div class="col-6 col-md-3">Sodium: ${numberValue(nutrition.sodium)} mg</div>
+                <div class="col-6 col-md-3">Potassium: ${numberValue(nutrition.potassium)} mg</div>
+                <div class="col-6 col-md-3">Phosphorus: ${numberValue(nutrition.phosphorus)} mg</div>
+                <div class="col-6 col-md-3">Fiber: ${numberValue(nutrition.fiber)} g</div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 no-print">
+
+                <button class="btn btn-sm btn-outline-primary"
+                    data-action="edit-meal"
+                    data-id="${escapeHTML(meal.id)}">
+                    Edit
+                </button>
+
+                <button class="btn btn-sm btn-outline-danger"
+                    data-action="delete-meal"
+                    data-id="${escapeHTML(meal.id)}">
+                    Delete
+                </button>
+
+                <button class="btn btn-sm btn-outline-warning"
+                    data-action="favorite-meal"
+                    data-id="${escapeHTML(meal.id)}">
+                    ${meal.favorite ? "★ Remove Favorite" : "☆ Favorite"}
+                </button>
+
+                ${
+                    status !== "Completed"
+                        ? `<button class="btn btn-sm btn-success"
+                            data-action="complete-meal"
+                            data-id="${escapeHTML(meal.id)}">
+                            Mark Completed
+                        </button>`
+                        : ""
+                }
+
+                <button class="btn btn-sm btn-outline-success"
+                    data-action="template-meal"
+                    data-id="${escapeHTML(meal.id)}">
+                    Save Template
+                </button>
+
+            </div>
+        </div>
+    `;
+}
+
+function renderMeals() {
+    const meals = getMeals();
+
+    const plannedContainer = $("plannedMealResults");
+    const allContainer = $("mealResults");
+
+    if (!plannedContainer || !allContainer) return;
+
+    const filterDate = $("filterDate")?.value ?? "";
+    const search = ($("searchMeal")?.value ?? "").toLowerCase();
+    const category = $("filterCategory")?.value ?? "";
+
+    let filtered = [...meals];
+
+    if (filterDate) {
+        filtered = filtered.filter((meal) => meal.date === filterDate);
     }
 
-    $("weekStart").addEventListener("change", renderWeekly);
-    $("weekEnd").addEventListener("change", renderWeekly);
-
-    $("printWeekly").addEventListener("click", () => {
-        const start = $("weekStart").value;
-        const end = $("weekEnd").value;
-
-        if (!dateRange(start, end)) return;
-
-        const meals = getMeals()
-            .filter(m => m.date >= start && m.date <= end)
-            .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-
-        const grouped = {};
-        meals.forEach(m => (grouped[m.date] ??= []).push(m));
-
-        const days = Object.keys(grouped).sort().map(date =>
-            `<div class="weekly-print-day"><strong>${escapeHTML(date)}</strong>` +
-            grouped[date].map(m =>
-                `<div>${escapeHTML(m.time || "")} ${m.time ? "— " : ""}` +
-                `${escapeHTML(m.meal || m.category || "Meal")}: ` +
-                `${escapeHTML(m.name || "")} (${escapeHTML(m.status || "Planned")})</div>`
-            ).join("") +
-            "</div>"
-        ).join("");
-
-        $("weeklyPrint").innerHTML =
-            patientPrintHeader() +
-            `<div class="weekly-print-period">${escapeHTML(start)} to ${escapeHTML(end)}</div>` +
-            (days || "<p>No meals planned for this period.</p>");
-
-        printElement("weeklyPrint", "weeklySection");
-    });
-
-    // -----------------------------------------------------
-    // NUTRITION SUMMARY
-    // -----------------------------------------------------
-
-    function renderNutrition() {
-        const start = $("nutritionStart").value;
-        const end = $("nutritionEnd").value;
-
-        if (!dateRange(start, end)) return;
-
-        const meals = getMeals().filter(m =>
-            (!start || m.date >= start) &&
-            (!end || m.date <= end)
+    if (search) {
+        filtered = filtered.filter((meal) =>
+            String(meal.name ?? "").toLowerCase().includes(search)
         );
-
-        const labels = {
-            calories: "Calories (kcal)",
-            protein: "Protein (g)",
-            carbs: "Carbohydrates (g)",
-            fat: "Fat (g)",
-            sodium: "Sodium (mg)",
-            potassium: "Potassium (mg)",
-            phosphorus: "Phosphorus (mg)",
-            fiber: "Fiber (g)"
-        };
-
-        $("nutritionResults").replaceChildren();
-
-        Object.keys(labels).forEach(key => {
-            const total = meals.reduce(
-                (sum, meal) => sum + Number((meal.nutrition || {})[key] || 0),
-                0
-            );
-
-            const tr = document.createElement("tr");
-            addText(tr, "td", "", labels[key]);
-            addText(
-                tr,
-                "td",
-                "",
-                total.toLocaleString("en-PH", { maximumFractionDigits: 2 })
-            );
-
-            $("nutritionResults").appendChild(tr);
-        });
     }
 
-    $("nutritionStart").addEventListener("change", renderNutrition);
-    $("nutritionEnd").addEventListener("change", renderNutrition);
+    if (category) {
+        filtered = filtered.filter(
+            (meal) => (meal.meal ?? meal.category) === category
+        );
+    }
 
-    $("printNutrition").addEventListener("click", () => {
-        renderNutrition();
+    const planned = filtered.filter(
+        (meal) => meal.status !== "Completed"
+    );
 
-        const rows = [...$("nutritionResults").rows].map(row =>
-            `<tr><td>${escapeHTML(row.cells[0].textContent)}</td>` +
-            `<td>${escapeHTML(row.cells[1].textContent)}</td></tr>`
-        ).join("");
-
-        $("nutritionPrint").innerHTML =
-            patientPrintHeader() +
-            `<p>Period: ${escapeHTML($("nutritionStart").value || "All dates")} to ` +
-            `${escapeHTML($("nutritionEnd").value || "Present")}</p>` +
-            `<table><thead><tr><th>Nutrient</th><th>Total</th></tr></thead>` +
-            `<tbody>${rows}</tbody></table>`;
-
-        printElement("nutritionPrint", "nutritionSection");
-    });
-
-    // -----------------------------------------------------
-    // FOOD INTAKE LOG
-    // -----------------------------------------------------
-
-    function renderFoodLogs() {
-        const items = load(KEYS.food);
-        $("foodLogResults").replaceChildren();
-
-        if (!items.length) {
-            addText($("foodLogResults"), "div", "empty-message", "No food intake recorded.");
-        }
-
-        items.slice()
+    if (planned.length) {
+        plannedContainer.innerHTML = planned
             .sort((a, b) =>
-                (b.date || "").localeCompare(a.date || "") ||
-                (b.time || "").localeCompare(a.time || "")
+                `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`)
             )
-            .forEach(item => {
-                const row = document.createElement("div");
-                row.className = "d-flex justify-content-between border-bottom py-2 gap-2";
-
-                addText(
-                    row,
-                    "div",
-                    "",
-                    "(" + item.date + (item.time ? " " + item.time : "") + ") " +
-                    item.category + ": " + item.name
-                );
-
-                row.appendChild(button("Delete", "btn btn-outline-danger btn-sm", () => {
-                    if (!requireLogin()) return;
-                    save(KEYS.food, items.filter(x => x.id !== item.id));
-                    renderAll();
-                }));
-
-                $("foodLogResults").appendChild(row);
-            });
+            .map(mealCard)
+            .join("");
+    } else {
+        showEmpty(plannedContainer, "No planned meals found.");
     }
 
-    $("foodLogForm").addEventListener("submit", e => {
-        e.preventDefault();
-        if (!requireLogin()) return;
+    if (filtered.length) {
+        allContainer.innerHTML = filtered
+            .sort((a, b) =>
+                `${b.date}${b.time}`.localeCompare(`${a.date}${a.time}`)
+            )
+            .map(mealCard)
+            .join("");
+    } else {
+        showEmpty(allContainer, "No meal entries found.");
+    }
 
-        const items = load(KEYS.food);
+    renderPlannerPrint(filtered);
+}
 
-        items.push({
-            id: makeId(),
-            date: $("foodLogDate").value,
-            time: $("foodLogTime").value,
-            category: $("foodLogCategory").value,
-            name: $("foodLogName").value.trim()
+function renderPlannerPrint(meals) {
+    const container = $("plannerPrint");
+
+    if (!container) return;
+
+    container.innerHTML = `
+        <h2>Life With Hope - Meal Plan</h2>
+        <p class="print-subtitle">Generated on ${formatDate(today())}</p>
+
+        ${meals.map((meal) => `
+            <div class="print-item mb-3">
+                <h3>${escapeHTML(meal.name)}</h3>
+                <p>
+                    ${escapeHTML(meal.meal ?? meal.category ?? "")}
+                    | ${formatDate(meal.date)}
+                    | ${escapeHTML(meal.time ?? "")}
+                </p>
+                <p><strong>Serving:</strong> ${escapeHTML(meal.servingSize ?? "")}</p>
+                <p><strong>Ingredients:</strong><br>${escapeHTML(meal.actualIngredients ?? meal.ingredients ?? "")}</p>
+                <p><strong>Notes:</strong> ${escapeHTML(meal.cookingNotes ?? "")}</p>
+                <p><strong>Status:</strong> ${escapeHTML(meal.status ?? "Planned")}</p>
+            </div>
+        `).join("")}
+    `;
+}
+
+/* ============================================================
+   8. SHOW ALL MEALS / FAVORITES
+============================================================ */
+
+function showAllMeals() {
+    if ($("filterDate")) $("filterDate").value = "";
+    if ($("searchMeal")) $("searchMeal").value = "";
+    if ($("filterCategory")) $("filterCategory").value = "";
+
+    renderMeals();
+}
+
+function showFavorites() {
+    const favorites = getMeals().filter((meal) => meal.favorite);
+
+    if ($("plannedMealResults")) {
+        $("plannedMealResults").innerHTML = favorites.length
+            ? favorites.map(mealCard).join("")
+            : `<div class="empty-message">No favorite meals yet.</div>`;
+    }
+
+    if ($("mealResults")) {
+        showEmpty($("mealResults"), "Showing favorite meals above.");
+    }
+}
+
+/* ============================================================
+   9. WEEKLY CALENDAR
+============================================================ */
+
+function renderWeeklyCalendar() {
+    const container = $("weeklyCalendar");
+
+    if (!container) return;
+
+    const start = $("weekStart")?.value;
+    const end = $("weekEnd")?.value;
+
+    if (!start || !end || start > end) {
+        showEmpty(container, "Please select a valid date range.");
+        return;
+    }
+
+    const meals = getMeals().filter(
+        (meal) => meal.date >= start && meal.date <= end
+    );
+
+    const days = [];
+
+    const current = new Date(`${start}T00:00:00`);
+    const last = new Date(`${end}T00:00:00`);
+
+    while (current <= last) {
+        const date = current.toISOString().slice(0, 10);
+
+        const dayMeals = meals.filter((meal) => meal.date === date);
+
+        days.push({
+            date,
+            meals: dayMeals
         });
 
-        save(KEYS.food, items);
-        $("foodLogName").value = "";
-        renderAll();
+        current.setDate(current.getDate() + 1);
+    }
+
+    container.innerHTML = days.map((day) => `
+        <div class="col-md-4 col-lg-3">
+            <div class="week-day">
+                <strong>${formatDate(day.date)}</strong>
+
+                ${
+                    day.meals.length
+                        ? day.meals
+                            .sort((a, b) => String(a.time).localeCompare(String(b.time)))
+                            .map((meal) => `
+                                <div class="week-meal">
+                                    <strong>${escapeHTML(meal.meal ?? meal.category ?? "")}</strong><br>
+                                    ${escapeHTML(meal.time ?? "")}
+                                    ${escapeHTML(meal.name)}
+                                </div>
+                            `)
+                            .join("")
+                        : `<p class="small-muted mt-2">No meals planned.</p>`
+                }
+            </div>
+        </div>
+    `).join("");
+
+    renderWeeklyPrint(days);
+}
+
+function renderWeeklyPrint(days) {
+    const container = $("weeklyPrint");
+
+    if (!container) return;
+
+    container.innerHTML = `
+        <h2>Weekly Meal Calendar</h2>
+
+        <p class="weekly-print-period">
+            ${formatDate($("weekStart")?.value)}
+            to
+            ${formatDate($("weekEnd")?.value)}
+        </p>
+
+        ${days.map((day) => `
+            <div class="weekly-print-day">
+                <strong>${formatDate(day.date)}</strong>
+
+                ${
+                    day.meals.length
+                        ? day.meals.map((meal) => `
+                            <div>
+                                ${escapeHTML(meal.time ?? "")}
+                                - ${escapeHTML(meal.meal ?? meal.category ?? "")}
+                                - ${escapeHTML(meal.name)}
+                            </div>
+                        `).join("")
+                        : `<div>No meals planned.</div>`
+                }
+            </div>
+        `).join("")}
+    `;
+}
+
+/* ============================================================
+   10. NUTRITION SUMMARY
+============================================================ */
+
+function renderNutrition() {
+    const container = $("nutritionResults");
+
+    if (!container) return;
+
+    const start = $("nutritionStart")?.value ?? "";
+    const end = $("nutritionEnd")?.value ?? "";
+
+    const meals = getMeals().filter((meal) => {
+        if (start && meal.date < start) return false;
+        if (end && meal.date > end) return false;
+
+        return true;
     });
 
-    // -----------------------------------------------------
-    // FLUID LOG
-    // -----------------------------------------------------
+    const nutrients = [
+        ["Calories", "calories", "kcal"],
+        ["Protein", "protein", "g"],
+        ["Carbohydrates", "carbs", "g"],
+        ["Fat", "fat", "g"],
+        ["Sodium", "sodium", "mg"],
+        ["Potassium", "potassium", "mg"],
+        ["Phosphorus", "phosphorus", "mg"],
+        ["Fiber", "fiber", "g"]
+    ];
 
-    function renderFluids() {
-        const items = load(KEYS.fluid);
-        $("fluidResults").replaceChildren();
+    const totals = {};
 
-        const grouped = {};
-
-        items.forEach(x => {
-            grouped[x.date] = (grouped[x.date] || 0) + Number(x.amount || 0);
-        });
-
-        Object.keys(grouped).sort().reverse().forEach(date => {
-            const row = document.createElement("div");
-            row.className = "border-bottom py-2";
-
-            addText(row, "strong", "", date + " — " + grouped[date] + " mL");
-
-            items.filter(x => x.date === date).forEach(x => {
-                const entry = document.createElement("div");
-                entry.className = "d-flex justify-content-between align-items-center";
-                addText(entry, "span", "small-muted", x.amount + " mL");
-
-                entry.appendChild(button("Delete", "btn btn-outline-danger btn-sm", () => {
-                    if (!requireLogin()) return;
-                    save(KEYS.fluid, items.filter(y => y.id !== x.id));
-                    renderAll();
-                }));
-
-                row.appendChild(entry);
-            });
-
-            $("fluidResults").appendChild(row);
-        });
-
-        if (!items.length) {
-            addText($("fluidResults"), "div", "empty-message", "No fluid intake recorded.");
-        }
-    }
-
-    $("fluidForm").addEventListener("submit", e => {
-        e.preventDefault();
-        if (!requireLogin()) return;
-
-        const items = load(KEYS.fluid);
-
-        items.push({
-            id: makeId(),
-            date: $("fluidDate").value,
-            time: $("fluidTime").value,
-            amount: Number($("fluidAmount").value)
-        });
-
-        save(KEYS.fluid, items);
-        $("fluidAmount").value = "";
-        $("fluidTime").value = new Date().toTimeString().slice(0, 5);
-        renderAll();
-    });
-
-    // -----------------------------------------------------
-    // DOCTOR'S REPORT
-    // -----------------------------------------------------
-
-    function inRange(date, start, end) {
-        return (!start || date >= start) && (!end || date <= end);
-    }
-
-    function generateReport() {
-        const start = $("reportStart").value;
-        const end = $("reportEnd").value;
-
-        if (!dateRange(start, end)) return "";
-
-        const meals = getMeals().filter(m => inRange(m.date || "", start, end));
-        const foods = load(KEYS.food).filter(x => inRange(x.date || "", start, end));
-        const fluids = load(KEYS.fluid).filter(x => inRange(x.date || "", start, end));
-
-        const root = $("doctorReport");
-        root.replaceChildren();
-
-        addText(root, "h4", "text-success", "Life With Hope — Meal Plan Report");
-
-        addText(
-            root,
-            "p",
-            "",
-            "Patient: " + ($("patientName").value || "Not specified") +
-            " | Age: " + ($("patientAge").value || "Not specified")
+    nutrients.forEach(([label, key]) => {
+        totals[key] = meals.reduce(
+            (sum, meal) =>
+                sum + numberValue(meal.nutrition?.[key]),
+            0
         );
-
-        addText(
-            root,
-            "p",
-            "",
-            "Healthcare Provider: " + ($("doctorName").value || "Not specified")
-        );
-
-        addText(root, "p", "", "Period: " + (start || "Beginning") + " to " + (end || "Present"));
-        addText(root, "h5", "mt-3", "Meal Plans (" + meals.length + ")");
-
-        meals.forEach(m => {
-            addText(
-                root,
-                "p",
-                "",
-                m.date + " " + (m.time || "") + " | " +
-                (m.meal || m.category) + ": " + m.name +
-                " — " + (m.status || "Planned") +
-                " — Actual ingredients: " + (m.actualIngredients || "Not recorded")
-            );
-        });
-
-        addText(root, "h5", "mt-3", "Actual Food Intake (" + foods.length + ")");
-
-        foods.forEach(x => {
-            addText(root, "p", "", x.date + " " + (x.time || "") + " | " + x.category + ": " + x.name);
-        });
-
-        addText(root, "h5", "mt-3", "Fluid Intake");
-
-        const totals = {};
-        fluids.forEach(x => {
-            totals[x.date] = (totals[x.date] || 0) + Number(x.amount || 0);
-        });
-
-        Object.keys(totals).sort().forEach(date => {
-            addText(root, "p", "", date + ": " + totals[date] + " mL");
-        });
-
-        if (!meals.length && !foods.length && !fluids.length) {
-            addText(root, "p", "text-muted", "No records found for the selected date range.");
-        }
-
-        addText(
-            root,
-            "p",
-            "small-muted mt-4",
-            "This report is a record of entries provided by the user. It is not a medical assessment or a prescribed diet plan."
-        );
-
-        return root.innerHTML;
-    }
-
-    $("generateReport").addEventListener("click", generateReport);
-
-    $("printReport").addEventListener("click", () => {
-        $("reportPrint").innerHTML = patientPrintHeader() + generateReport();
-        printElement("reportPrint", "reportSection");
     });
 
-    // -----------------------------------------------------
-    // FAVORITES AND TEMPLATES
-    // -----------------------------------------------------
+    container.innerHTML = nutrients.map(([label, key, unit]) => `
+        <tr>
+            <td>${label}</td>
+            <td>${Number(totals[key].toFixed(2))} ${unit}</td>
+        </tr>
+    `).join("");
 
-    function renderFavorites() {
-        const root = $("favoriteResults");
-        root.replaceChildren();
+    if ($("nutritionPrint")) {
+        $("nutritionPrint").innerHTML = `
+            <h2>Nutritional Summary</h2>
+            <p class="print-subtitle">
+                ${formatDate(start)} to ${formatDate(end)}
+            </p>
+            <table>
+                <thead>
+                    <tr><th>Nutrient</th><th>Total</th></tr>
+                </thead>
+                <tbody>
+                    ${nutrients.map(([label, key, unit]) => `
+                        <tr>
+                            <td>${label}</td>
+                            <td>${Number(totals[key].toFixed(2))} ${unit}</td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        `;
+    }
+}
 
-        const favorites = getMeals().filter(m => m.favorite);
+/* ============================================================
+   11. INVENTORY
+============================================================ */
 
-        if (!favorites.length) {
-            addText(root, "div", "empty-message", "No favorite meals yet.");
-        }
+function addInventory(event) {
+    event.preventDefault();
 
-        favorites.forEach(meal => {
-            const row = document.createElement("div");
-            row.className = "d-flex justify-content-between border-bottom py-2";
+    const name = $("inventoryName").value.trim();
+    const quantity = numberValue($("inventoryQuantity").value);
+    const unit = $("inventoryUnit").value.trim();
 
-            addText(row, "div", "", "★ " + meal.name);
-            row.appendChild(button("Use", "btn btn-outline-success btn-sm", () => useTemplate(meal)));
+    if (!name || quantity < 0 || !unit) return;
 
-            root.appendChild(row);
+    const inventory = getInventory();
+
+    const existing = inventory.find((item) =>
+        String(item.name ?? item.item ?? "").toLowerCase() ===
+            name.toLowerCase() &&
+        String(item.unit ?? "").toLowerCase() === unit.toLowerCase()
+    );
+
+    if (existing) {
+        existing.quantity = quantity;
+        existing.updatedAt = new Date().toISOString();
+    } else {
+        inventory.push({
+            id: generateId(),
+            name,
+            quantity,
+            unit,
+            createdAt: new Date().toISOString()
         });
     }
 
-    function getFormMeal() {
-        const nutrition = {};
-
-        ["calories", "protein", "carbs", "fat", "sodium", "potassium", "phosphorus", "fiber"]
-            .forEach(k => nutrition[k] = $(k).value);
-
-        return {
-            name: $("mealName").value.trim(),
-            meal: $("mealCategory").value,
-            category: $("mealCategory").value,
-            time: $("mealTime").value,
-            servingSize: $("servingSize").value,
-            cost: $("mealCost").value,
-            ingredients: $("mealIngredients").value,
-            actualIngredients: $("actualIngredients").value,
-            additionalIngredients: $("additionalIngredients").value,
-            cookingNotes: $("cookingNotes").value,
-            nutrition
-        };
-    }
-
-    function renderTemplates() {
-        const root = $("templateResults");
-        const templates = load(KEYS.templates);
-
-        root.replaceChildren();
-
-        if (!templates.length) {
-            addText(root, "div", "empty-message", "No meal templates saved.");
-        }
-
-        templates.forEach(template => {
-            const row = document.createElement("div");
-            row.className = "d-flex justify-content-between border-bottom py-2";
-
-            addText(row, "div", "", template.name);
-
-            const actions = document.createElement("div");
-            actions.className = "d-flex gap-2";
-
-            actions.append(
-                button("Use", "btn btn-outline-success btn-sm", () => useTemplate(template)),
-                button("Delete", "btn btn-outline-danger btn-sm", () => {
-                    if (!requireLogin()) return;
-                    save(KEYS.templates, templates.filter(x => x.id !== template.id));
-                    renderAll();
-                })
-            );
-
-            row.appendChild(actions);
-            root.appendChild(row);
-        });
-    }
-
-    $("saveTemplate").addEventListener("click", () => {
-        if (!requireLogin()) return;
-
-        if (!$("mealName").value.trim()) {
-            alert("Enter a meal name first.");
-            return;
-        }
-
-        const templates = load(KEYS.templates);
-
-        templates.push({
-            ...getFormMeal(),
-            id: makeId(),
-            name: $("mealName").value.trim()
-        });
-
-        save(KEYS.templates, templates);
-        renderAll();
-        alert("Meal template saved.");
-    });
-
-    // -----------------------------------------------------
-    // SUBSTITUTION NOTES
-    // -----------------------------------------------------
-
-    function renderSubstitutions() {
-        const items = load(KEYS.substitutions);
-        $("substitutionResults").replaceChildren();
-
-        if (!items.length) {
-            addText($("substitutionResults"), "div", "empty-message", "No substitution notes saved.");
-        }
-
-        items.forEach(item => {
-            const row = document.createElement("div");
-            row.className = "border-bottom py-2";
-
-            addText(row, "div", "", item.original + " → " + item.alternative);
-
-            row.appendChild(button("Delete", "btn btn-outline-danger btn-sm", () => {
-                if (!requireLogin()) return;
-                save(KEYS.substitutions, items.filter(x => x.id !== item.id));
-                renderAll();
-            }));
-
-            $("substitutionResults").appendChild(row);
-        });
-    }
-
-    $("substitutionForm").addEventListener("submit", e => {
-        e.preventDefault();
-        if (!requireLogin()) return;
-
-        const items = load(KEYS.substitutions);
-
-        items.push({
-            id: makeId(),
-            original: $("subOriginal").value.trim(),
-            alternative: $("subAlternative").value.trim()
-        });
-
-        save(KEYS.substitutions, items);
-        $("substitutionForm").reset();
-        renderAll();
-    });
-
-    // -----------------------------------------------------
-    // REMINDERS
-    // -----------------------------------------------------
-
-    function renderReminders() {
-        const items = load(KEYS.reminders);
-        $("reminderResults").replaceChildren();
-
-        if (!items.length) {
-            addText($("reminderResults"), "div", "empty-message", "No reminders set.");
-        }
-
-        items.forEach(item => {
-            const row = document.createElement("div");
-            row.className = "d-flex justify-content-between border-bottom py-2";
-
-            addText(row, "div", "", item.time + " — " + item.category + ": " + item.name);
-
-            row.appendChild(button("Delete", "btn btn-outline-danger btn-sm", () => {
-                if (!requireLogin()) return;
-                save(KEYS.reminders, items.filter(x => x.id !== item.id));
-                renderAll();
-            }));
-
-            $("reminderResults").appendChild(row);
-        });
-    }
-
-    $("reminderForm").addEventListener("submit", e => {
-        e.preventDefault();
-        if (!requireLogin()) return;
-
-        const items = load(KEYS.reminders);
-
-        items.push({
-            id: makeId(),
-            name: $("reminderName").value.trim(),
-            time: $("reminderTime").value,
-            category: $("reminderCategory").value,
-            notifiedDate: ""
-        });
-
-        save(KEYS.reminders, items);
-        $("reminderForm").reset();
-        renderAll();
-    });
-
-    function checkReminders() {
-        if (guestMode) return;
-
-        const items = load(KEYS.reminders);
-        const now = new Date();
-        const time =
-            String(now.getHours()).padStart(2, "0") + ":" +
-            String(now.getMinutes()).padStart(2, "0");
-
-        let changed = false;
-
-        items.forEach(item => {
-            if (item.time === time && item.notifiedDate !== today()) {
-                alert("Meal Reminder: " + item.category + " — " + item.name);
-                item.notifiedDate = today();
-                changed = true;
-            }
-        });
-
-        if (changed) save(KEYS.reminders, items);
-    }
-
-    // -----------------------------------------------------
-    // BUDGET
-    // -----------------------------------------------------
-
-    function renderBudget() {
-        const total = getMeals().reduce((sum, m) => sum + Number(m.cost || 0), 0);
-
-        $("totalMealCost").value = money(total);
-
-        const budget = Number($("weeklyBudget").value || 0);
-
-        $("budgetMessage").textContent = budget > 0
-            ? total > budget
-                ? "Your planned meal costs are over the entered budget by " + money(total - budget)
-                : "Remaining budget: " + money(budget - total)
-            : "Enter a weekly budget to compare your planned meal costs.";
-    }
-
-    $("weeklyBudget").addEventListener("input", () => {
-        if (!requireLogin()) {
-            $("weeklyBudget").value = getStorage("lifeWithHopeWeeklyBudget") || "";
-            return;
-        }
-
-        setStorage("lifeWithHopeWeeklyBudget", $("weeklyBudget").value);
-        renderBudget();
-    });
-
-    // -----------------------------------------------------
-    // MEAL HISTORY
-    // -----------------------------------------------------
-
-    function renderHistory() {
-        const root = $("historyResults");
-        root.replaceChildren();
-
-        const records = [];
-
-        getMeals().forEach(m => records.push({
-            date: m.date || "",
-            time: m.time || "",
-            category: "Other",
-            description:
-                "Planned Meal — " + (m.meal || m.category || "Meal") +
-                ": " + m.name + " (" + (m.status || "Planned") + ")"
-        }));
-
-        load(KEYS.food).forEach(f => records.push({
-            date: f.date || "",
-            time: f.time || "",
-            category: "Other",
-            description: "Food Log — " + f.name + " (" + (f.category || "Food") + ")"
-        }));
-
-        load(KEYS.fluid).forEach(w => records.push({
-            date: w.date || "",
-            time: w.time || "",
-            category: "Other",
-            description: "Water & Fluid Log — " + Number(w.amount || 0) + " mL"
-        }));
-
-        records.sort((a, b) =>
-            (b.date || "").localeCompare(a.date || "") ||
-            (b.time || "").localeCompare(a.time || "")
-        );
-
-        if (!records.length) {
-            addText(root, "div", "empty-message", "No meal history available.");
-        }
-
-        records.forEach(record => {
-            addText(
-                root,
-                "div",
-                "border-bottom py-2",
-                (record.date || "No date") +
-                (record.time ? " | " + record.time : "") +
-                " — " + record.category + ": " + record.description
-            );
-        });
-    }
-
-    // -----------------------------------------------------
-    // PRINTING
-    // -----------------------------------------------------
-
-    function patientPrintHeader() {
-        return `<div class="print-patient"><strong>Patient:</strong> ` +
-            `${escapeHTML($("patientName").value || "Not specified")} &nbsp; | &nbsp; ` +
-            `<strong>Age:</strong> ${escapeHTML($("patientAge").value || "Not specified")}</div>`;
-    }
-
-    function printElement(id, section) {
-        showSection(section);
-        document.querySelectorAll(".feature-section").forEach(s => s.classList.remove("active"));
-        $(section).classList.add("active");
-        window.print();
-    }
-
-    $("printMeals").addEventListener("click", () => {
-        const meals = getMeals().filter(
-            m => !$("filterDate").value || m.date === $("filterDate").value
-        );
-
-        if (!meals.length) {
-            alert("There are no meals to print.");
-            return;
-        }
-
-        $("plannerPrint").innerHTML =
-            patientPrintHeader() +
-            `<table><thead><tr><th>Date / Time</th><th>Meal</th><th>Food</th>` +
-            `<th>Status</th><th>Ingredients</th></tr></thead><tbody>` +
-            meals.map(m =>
-                `<tr><td>${escapeHTML(m.date || "")} ${escapeHTML(m.time || "")}</td>` +
-                `<td>${escapeHTML(m.meal || m.category || "")}</td>` +
-                `<td>${escapeHTML(m.name || "")}</td>` +
-                `<td>${escapeHTML(m.status || "Planned")}</td>` +
-                `<td>${escapeHTML(m.actualIngredients || m.ingredients || "")}</td></tr>`
-            ).join("") +
-            "</tbody></table>";
-
-        printElement("plannerPrint", "plannerSection");
-    });
-
-    // -----------------------------------------------------
-    // DASHBOARD SUMMARY
-    // -----------------------------------------------------
-
-    function updateDashboard() {
-        $("statMeals").textContent = getMeals().filter(
-            m => (m.status || "Planned").toLowerCase() !== "completed"
-        ).length;
-
-        $("statFood").textContent = load(KEYS.food).length;
-
-        $("statGroceries").textContent = load(KEYS.groceries).filter(
-            x => !x.purchased
-        ).length;
-
-        $("statBudget").textContent = money(
-            getMeals().reduce((sum, m) => sum + Number(m.cost || 0), 0)
-        );
-    }
-
-    // -----------------------------------------------------
-    // RENDER EVERYTHING
-    // -----------------------------------------------------
-
-    function renderAll() {
-        renderMeals();
-        renderWeekly();
-        renderNutrition();
+    if (saveStorage(STORAGE_KEYS.inventory, inventory)) {
+        $("inventoryForm").reset();
         renderInventory();
-        renderGroceries();
-        renderFoodLogs();
-        renderFluids();
-        renderFavorites();
-        renderTemplates();
-        renderSubstitutions();
-        renderReminders();
-        renderBudget();
-        renderHistory();
-        updateDashboard();
+    }
+}
+
+function deleteInventory(id) {
+    if (!confirm("Remove this inventory item?")) return;
+
+    const inventory = getInventory().filter(
+        (item) => item.id !== id
+    );
+
+    saveStorage(STORAGE_KEYS.inventory, inventory);
+
+    renderInventory();
+}
+
+function renderInventory() {
+    const container = $("inventoryResults");
+
+    if (!container) return;
+
+    const inventory = getInventory();
+
+    if (!inventory.length) {
+        showEmpty(container, "No inventory items yet.");
+        return;
     }
 
-    // -----------------------------------------------------
-    // CROSS-PAGE REFRESH
-    // -----------------------------------------------------
+    container.innerHTML = inventory.map((item) => `
+        <div class="inventory-row">
+            <div class="inventory-name">
+                <strong>${escapeHTML(item.name ?? item.item ?? "")}</strong>
+            </div>
 
-    window.addEventListener("storage", event => {
-        const prefix = currentUser
-            ? cachePrefix()
-            : "lwh_meal_guest_";
+            <div>
+                ${numberValue(item.quantity)}
+                ${escapeHTML(item.unit ?? "")}
+            </div>
 
-        if (!event.key || event.key.startsWith(prefix)) {
-            renderAll();
+            <div class="small-muted">
+                Inventory
+            </div>
+
+            <button class="btn btn-sm btn-outline-danger no-print"
+                data-action="delete-inventory"
+                data-id="${escapeHTML(item.id)}">
+                Delete
+            </button>
+        </div>
+    `).join("");
+}
+
+/* ============================================================
+   12. GROCERY LIST
+============================================================ */
+
+function addGroceryItem(item) {
+    const groceries = getGroceries();
+
+    groceries.push({
+        id: generateId(),
+        name: item.name,
+        quantity: item.quantity ?? "",
+        cost: numberValue(item.cost),
+        status: "Pending",
+        notes: item.notes ?? "",
+        createdAt: new Date().toISOString()
+    });
+
+    saveStorage(STORAGE_KEYS.groceries, groceries);
+}
+
+function addGrocery(event) {
+    event.preventDefault();
+
+    const name = $("groceryName").value.trim();
+
+    if (!name) return;
+
+    addGroceryItem({
+        name,
+        quantity: $("groceryQuantity").value.trim(),
+        cost: $("groceryCost").value
+    });
+
+    $("groceryForm").reset();
+
+    renderGroceries();
+    renderStats();
+}
+
+function toggleGrocery(id) {
+    const groceries = getGroceries();
+
+    const item = groceries.find((grocery) => grocery.id === id);
+
+    if (!item) return;
+
+    item.status =
+        item.status === "Purchased"
+            ? "Pending"
+            : "Purchased";
+
+    item.completed = item.status === "Purchased";
+
+    saveStorage(STORAGE_KEYS.groceries, groceries);
+
+    renderGroceries();
+}
+
+function deleteGrocery(id) {
+    if (!confirm("Delete this grocery item?")) return;
+
+    const groceries = getGroceries().filter(
+        (item) => item.id !== id
+    );
+
+    saveStorage(STORAGE_KEYS.groceries, groceries);
+
+    renderGroceries();
+    renderStats();
+}
+
+function clearPurchased() {
+    if (!confirm("Remove all purchased items?")) return;
+
+    const groceries = getGroceries().filter(
+        (item) => item.status !== "Purchased" && !item.completed
+    );
+
+    saveStorage(STORAGE_KEYS.groceries, groceries);
+
+    renderGroceries();
+    renderStats();
+}
+
+function addIngredientsToGroceries() {
+    const meals = getMeals();
+
+    const ingredients = [];
+
+    meals.forEach((meal) => {
+        parseIngredients(meal.actualIngredients || meal.ingredients)
+            .forEach((ingredient) => {
+                ingredients.push(ingredient);
+            });
+    });
+
+    if (!ingredients.length) {
+        alert(
+            "No ingredients found. Enter ingredients using this format:\n\nIngredient | Quantity | Unit"
+        );
+
+        return;
+    }
+
+    const groceries = getGroceries();
+
+    ingredients.forEach((ingredient) => {
+        const exists = groceries.some(
+            (item) =>
+                String(item.name ?? "").toLowerCase() ===
+                ingredient.name.toLowerCase() &&
+                item.status !== "Purchased"
+        );
+
+        if (!exists) {
+            groceries.push({
+                id: generateId(),
+                name: ingredient.name,
+                quantity: `${ingredient.quantity} ${ingredient.unit}`,
+                cost: 0,
+                status: "Pending",
+                notes: "Added from meal ingredients."
+            });
         }
     });
 
-    window.addEventListener("focus", renderAll);
+    saveStorage(STORAGE_KEYS.groceries, groceries);
 
-    document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) renderAll();
+    renderGroceries();
+
+    alert("Ingredients have been added to your grocery list.");
+}
+
+function renderGroceries() {
+    const container = $("groceryResults");
+
+    if (!container) return;
+
+    const groceries = getGroceries();
+
+    if (!groceries.length) {
+        showEmpty(container, "Your grocery list is empty.");
+        return;
+    }
+
+    container.innerHTML = groceries.map((item) => `
+        <div class="d-flex justify-content-between align-items-center border-bottom py-2 gap-2">
+
+            <div>
+                <strong class="${item.status === "Purchased" ? "text-decoration-line-through text-muted" : ""}">
+                    ${escapeHTML(item.name ?? item.item ?? "")}
+                </strong>
+
+                <div class="small-muted">
+                    ${escapeHTML(item.quantity ?? "")}
+                    ${item.cost ? " · " + formatCurrency(item.cost) : ""}
+                    · ${escapeHTML(item.status ?? "Pending")}
+                </div>
+            </div>
+
+            <div class="d-flex gap-1 no-print">
+
+                <button class="btn btn-sm btn-outline-success"
+                    data-action="toggle-grocery"
+                    data-id="${escapeHTML(item.id)}">
+                    ${item.status === "Purchased" ? "Undo" : "Purchased"}
+                </button>
+
+                <button class="btn btn-sm btn-outline-danger"
+                    data-action="delete-grocery"
+                    data-id="${escapeHTML(item.id)}">
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+    `).join("");
+}
+
+/* ============================================================
+   13. FOOD INTAKE LOG
+============================================================ */
+
+function addFoodLog(event) {
+    event.preventDefault();
+
+    const food = {
+        id: generateId(),
+        name: $("foodLogName").value.trim(),
+        category: $("foodLogCategory").value,
+        date: $("foodLogDate").value,
+        time: $("foodLogTime").value,
+        createdAt: new Date().toISOString()
+    };
+
+    if (!food.name || !food.date || !food.time) return;
+
+    const logs = getFoodLogs();
+
+    logs.push(food);
+
+    if (saveStorage(STORAGE_KEYS.food, logs)) {
+        $("foodLogName").value = "";
+
+        renderFoodLogs();
+        renderStats();
+    }
+}
+
+function deleteFoodLog(id) {
+    if (!confirm("Delete this food entry?")) return;
+
+    const logs = getFoodLogs().filter(
+        (item) => item.id !== id
+    );
+
+    saveStorage(STORAGE_KEYS.food, logs);
+
+    renderFoodLogs();
+    renderStats();
+}
+
+function renderFoodLogs() {
+    const container = $("foodLogResults");
+
+    if (!container) return;
+
+    const logs = getFoodLogs().sort((a, b) =>
+        `${b.date}${b.time}`.localeCompare(`${a.date}${a.time}`)
+    );
+
+    if (!logs.length) {
+        showEmpty(container, "No food intake entries yet.");
+        return;
+    }
+
+    container.innerHTML = logs.map((item) => `
+        <div class="border-bottom py-2 d-flex justify-content-between gap-2">
+
+            <div>
+                <strong>${escapeHTML(item.name)}</strong>
+
+                <div class="small-muted">
+                    ${escapeHTML(item.category)}
+                    · ${formatDate(item.date)}
+                    · ${escapeHTML(item.time)}
+                </div>
+            </div>
+
+            <button class="btn btn-sm btn-outline-danger no-print"
+                data-action="delete-food"
+                data-id="${escapeHTML(item.id)}">
+                Delete
+            </button>
+
+        </div>
+    `).join("");
+}
+
+/* ============================================================
+   14. FLUID INTAKE LOG
+============================================================ */
+
+function addFluidLog(event) {
+    event.preventDefault();
+
+    const fluid = {
+        id: generateId(),
+        amount: numberValue($("fluidAmount").value),
+        type: "Water / Fluid",
+        date: $("fluidDate").value,
+        time: $("fluidTime").value,
+        createdAt: new Date().toISOString()
+    };
+
+    if (fluid.amount <= 0 || !fluid.date || !fluid.time) return;
+
+    const logs = getFluidLogs();
+
+    logs.push(fluid);
+
+    if (saveStorage(STORAGE_KEYS.fluids, logs)) {
+        $("fluidAmount").value = "";
+
+        renderFluidLogs();
+    }
+}
+
+function deleteFluidLog(id) {
+    if (!confirm("Delete this fluid entry?")) return;
+
+    const logs = getFluidLogs().filter(
+        (item) => item.id !== id
+    );
+
+    saveStorage(STORAGE_KEYS.fluids, logs);
+
+    renderFluidLogs();
+}
+
+function renderFluidLogs() {
+    const container = $("fluidResults");
+
+    if (!container) return;
+
+    const logs = getFluidLogs().sort((a, b) =>
+        `${b.date}${b.time}`.localeCompare(`${a.date}${a.time}`)
+    );
+
+    if (!logs.length) {
+        showEmpty(container, "No fluid intake entries yet.");
+        return;
+    }
+
+    const total = logs.reduce(
+        (sum, item) => sum + numberValue(item.amount),
+        0
+    );
+
+    container.innerHTML = `
+        <div class="alert alert-success">
+            <strong>Total recorded fluid:</strong>
+            ${total.toLocaleString()} mL
+            <div class="small-muted">
+                Total of all recorded entries, not a recommended daily target.
+            </div>
+        </div>
+
+        ${logs.map((item) => `
+            <div class="border-bottom py-2 d-flex justify-content-between gap-2">
+
+                <div>
+                    <strong>${numberValue(item.amount)} mL</strong>
+
+                    <div class="small-muted">
+                        ${formatDate(item.date)}
+                        · ${escapeHTML(item.time)}
+                    </div>
+                </div>
+
+                <button class="btn btn-sm btn-outline-danger no-print"
+                    data-action="delete-fluid"
+                    data-id="${escapeHTML(item.id)}">
+                    Delete
+                </button>
+
+            </div>
+        `).join("")}
+    `;
+}
+
+/* ============================================================
+   15. DOCTOR'S REPORT
+============================================================ */
+
+function generateDoctorReport() {
+    const start = $("reportStart")?.value ?? "";
+    const end = $("reportEnd")?.value ?? "";
+
+    if (!start || !end || start > end) {
+        alert("Please select a valid report date range.");
+        return;
+    }
+
+    const meals = getMeals().filter(
+        (meal) => meal.date >= start && meal.date <= end
+    );
+
+    const food = getFoodLogs().filter(
+        (item) => item.date >= start && item.date <= end
+    );
+
+    const fluids = getFluidLogs().filter(
+        (item) => item.date >= start && item.date <= end
+    );
+
+    const totalFluid = fluids.reduce(
+        (sum, item) => sum + numberValue(item.amount),
+        0
+    );
+
+    const patient = $("patientName")?.value.trim() || "Not provided";
+    const age = $("patientAge")?.value || "Not provided";
+    const doctor = $("doctorName")?.value.trim() || "Not provided";
+
+    const html = `
+        <h2>Life With Hope - Meal Planner Report</h2>
+
+        <p class="print-patient">
+            <strong>Patient:</strong> ${escapeHTML(patient)}
+            |
+            <strong>Age:</strong> ${escapeHTML(age)}
+        </p>
+
+        <p class="print-patient">
+            <strong>Healthcare Provider:</strong> ${escapeHTML(doctor)}
+        </p>
+
+        <p class="print-patient">
+            <strong>Period:</strong>
+            ${formatDate(start)} to ${formatDate(end)}
+        </p>
+
+        <hr>
+
+        <h3>Planned Meals</h3>
+
+        ${
+            meals.length
+                ? meals.map((meal) => `
+                    <div class="print-item">
+                        <strong>${escapeHTML(meal.name)}</strong>
+                        <p>
+                            ${escapeHTML(meal.meal ?? meal.category ?? "")}
+                            · ${formatDate(meal.date)}
+                            · ${escapeHTML(meal.time ?? "")}
+                        </p>
+                        <p>Serving: ${escapeHTML(meal.servingSize ?? "")}</p>
+                        <p>Status: ${escapeHTML(meal.status ?? "Planned")}</p>
+                        <p>Ingredients: ${escapeHTML(meal.actualIngredients ?? meal.ingredients ?? "")}</p>
+                    </div>
+                `).join("")
+                : "<p>No planned meals for this period.</p>"
+        }
+
+        <hr>
+
+        <h3>Actual Food Intake</h3>
+
+        ${
+            food.length
+                ? food.map((item) => `
+                    <p>
+                        ${formatDate(item.date)}
+                        · ${escapeHTML(item.time)}
+                        · ${escapeHTML(item.category)}
+                        · ${escapeHTML(item.name)}
+                    </p>
+                `).join("")
+                : "<p>No food intake records.</p>"
+        }
+
+        <hr>
+
+        <h3>Fluid Intake</h3>
+
+        <p><strong>Total recorded fluid:</strong> ${totalFluid.toLocaleString()} mL</p>
+
+        ${
+            fluids.length
+                ? fluids.map((item) => `
+                    <p>
+                        ${formatDate(item.date)}
+                        · ${escapeHTML(item.time)}
+                        · ${numberValue(item.amount)} mL
+                    </p>
+                `).join("")
+                : "<p>No fluid intake records.</p>"
+        }
+
+        <hr>
+
+        <p class="small-muted">
+            This report summarizes manually entered information.
+            It is not a medical diagnosis or individualized diet prescription.
+            Please review the information with your healthcare provider.
+        </p>
+    `;
+
+    if ($("doctorReport")) {
+        $("doctorReport").innerHTML = html;
+    }
+
+    if ($("reportPrint")) {
+        $("reportPrint").innerHTML = html;
+    }
+}
+
+/* ============================================================
+   16. FAVORITE MEALS
+============================================================ */
+
+function renderFavorites() {
+    const container = $("favoriteResults");
+
+    if (!container) return;
+
+    const favorites = getMeals().filter(
+        (meal) => meal.favorite
+    );
+
+    if (!favorites.length) {
+        showEmpty(container, "No favorite meals saved yet.");
+        return;
+    }
+
+    container.innerHTML = favorites.map((meal) => `
+        <div class="border-bottom py-3">
+            <strong>${escapeHTML(meal.name)}</strong>
+
+            <div class="small-muted">
+                ${escapeHTML(meal.meal ?? meal.category ?? "")}
+                · ${formatDate(meal.date)}
+            </div>
+
+            <button class="btn btn-sm btn-outline-success mt-2 no-print"
+                data-action="use-favorite"
+                data-id="${escapeHTML(meal.id)}">
+                Use This Meal
+            </button>
+
+            <button class="btn btn-sm btn-outline-warning mt-2 no-print"
+                data-action="favorite-meal"
+                data-id="${escapeHTML(meal.id)}">
+                Remove Favorite
+            </button>
+        </div>
+    `).join("");
+}
+
+function useFavorite(id) {
+    const meal = getMeals().find((item) => item.id === id);
+
+    if (!meal) return;
+
+    fillMealForm({
+        ...meal,
+        id: "",
+        date: today(),
+        status: "Planned",
+        inventoryDeducted: false
     });
 
-    // -----------------------------------------------------
-    // INITIAL VALUES
-    // -----------------------------------------------------
+    $("mealId").value = "";
+}
 
-    $("mealDate").value = today();
-    $("filterDate").value = today();
-    $("weekStart").value = today();
-    $("weekEnd").value = today();
-    $("nutritionStart").value = today();
-    $("nutritionEnd").value = today();
-    $("foodLogDate").value = today();
-    $("foodLogTime").value = new Date().toTimeString().slice(0, 5);
-    $("fluidDate").value = today();
-    $("fluidTime").value = new Date().toTimeString().slice(0, 5);
-    $("reportStart").value = today();
-    $("reportEnd").value = today();
+/* ============================================================
+   17. MEAL TEMPLATES
+============================================================ */
 
-    $("weeklyBudget").value = getStorage("lifeWithHopeWeeklyBudget") || "";
+function saveMealAsTemplate(id) {
+    const meal = getMeals().find((item) => item.id === id);
+
+    if (!meal) return;
+
+    const templates = getTemplates();
+
+    templates.push({
+        id: generateId(),
+        name: meal.name,
+        title: meal.name,
+        category: meal.meal ?? meal.category,
+        meal: meal.meal ?? meal.category,
+        servingSize: meal.servingSize,
+        ingredients: meal.ingredients,
+        actualIngredients: meal.actualIngredients,
+        additionalIngredients: meal.additionalIngredients,
+        cookingNotes: meal.cookingNotes,
+        nutrition: meal.nutrition,
+        createdAt: new Date().toISOString()
+    });
+
+    saveStorage(STORAGE_KEYS.templates, templates);
+
+    renderTemplates();
+
+    alert("Meal template saved.");
+}
+
+function saveCurrentMealAsTemplate() {
+    const name = $("mealName")?.value.trim();
+
+    if (!name) {
+        alert("Enter a meal name first.");
+        return;
+    }
+
+    const templates = getTemplates();
+
+    templates.push({
+        id: generateId(),
+        name,
+        title: name,
+        category: $("mealCategory").value,
+        meal: $("mealCategory").value,
+        servingSize: $("servingSize").value,
+        ingredients: $("mealIngredients").value,
+        actualIngredients: $("actualIngredients").value,
+        additionalIngredients: $("additionalIngredients").value,
+        cookingNotes: $("cookingNotes").value,
+        nutrition: getNutritionFromForm(),
+        createdAt: new Date().toISOString()
+    });
+
+    saveStorage(STORAGE_KEYS.templates, templates);
+
+    renderTemplates();
+
+    alert("Template saved successfully.");
+}
+
+function useTemplate(id) {
+    const template = getTemplates().find(
+        (item) => item.id === id
+    );
+
+    if (!template) return;
+
+    fillMealForm({
+        ...template,
+        id: "",
+        date: today(),
+        time: "",
+        status: "Planned",
+        favorite: false,
+        inventoryDeducted: false
+    });
+
+    $("mealId").value = "";
+}
+
+function deleteTemplate(id) {
+    if (!confirm("Delete this template?")) return;
+
+    const templates = getTemplates().filter(
+        (item) => item.id !== id
+    );
+
+    saveStorage(STORAGE_KEYS.templates, templates);
+
+    renderTemplates();
+}
+
+function renderTemplates() {
+    const container = $("templateResults");
+
+    if (!container) return;
+
+    const templates = getTemplates();
+
+    if (!templates.length) {
+        showEmpty(container, "No meal templates saved yet.");
+        return;
+    }
+
+    container.innerHTML = templates.map((item) => `
+        <div class="border-bottom py-3">
+            <strong>${escapeHTML(item.name ?? item.title ?? "")}</strong>
+
+            <div class="small-muted">
+                ${escapeHTML(item.category ?? item.meal ?? "")}
+                · ${escapeHTML(item.servingSize ?? "")}
+            </div>
+
+            <div class="d-flex gap-2 mt-2 no-print">
+
+                <button class="btn btn-sm btn-success"
+                    data-action="use-template"
+                    data-id="${escapeHTML(item.id)}">
+                    Use Template
+                </button>
+
+                <button class="btn btn-sm btn-outline-danger"
+                    data-action="delete-template"
+                    data-id="${escapeHTML(item.id)}">
+                    Delete
+                </button>
+
+            </div>
+        </div>
+    `).join("");
+}
+
+/* ============================================================
+   18. FOOD SUBSTITUTIONS
+============================================================ */
+
+function addSubstitution(event) {
+    event.preventDefault();
+
+    const original = $("subOriginal").value.trim();
+    const alternative = $("subAlternative").value.trim();
+
+    if (!original || !alternative) return;
+
+    const substitutions = getSubstitutions();
+
+    substitutions.push({
+        id: generateId(),
+        name: original,
+        original,
+        originalFood: original,
+        alternative,
+        substitute: alternative,
+        replacement: alternative,
+        date: today(),
+        createdAt: new Date().toISOString()
+    });
+
+    if (saveStorage(STORAGE_KEYS.substitutions, substitutions)) {
+        $("substitutionForm").reset();
+
+        renderSubstitutions();
+    }
+}
+
+function deleteSubstitution(id) {
+    if (!confirm("Delete this substitution note?")) return;
+
+    const substitutions = getSubstitutions().filter(
+        (item) => item.id !== id
+    );
+
+    saveStorage(STORAGE_KEYS.substitutions, substitutions);
+
+    renderSubstitutions();
+}
+
+function renderSubstitutions() {
+    const container = $("substitutionResults");
+
+    if (!container) return;
+
+    const substitutions = getSubstitutions();
+
+    if (!substitutions.length) {
+        showEmpty(container, "No substitution notes saved.");
+        return;
+    }
+
+    container.innerHTML = substitutions.map((item) => `
+        <div class="border-bottom py-2 d-flex justify-content-between gap-2">
+
+            <div>
+                <strong>${escapeHTML(item.original ?? item.name ?? "")}</strong>
+                <span class="text-success"> → </span>
+                ${escapeHTML(item.alternative ?? item.substitute ?? "")}
+
+                <div class="small-muted">
+                    ${formatDate(item.date)}
+                </div>
+            </div>
+
+            <button class="btn btn-sm btn-outline-danger no-print"
+                data-action="delete-substitution"
+                data-id="${escapeHTML(item.id)}">
+                Delete
+            </button>
+
+        </div>
+    `).join("");
+}
+
+/* ============================================================
+   19. MEAL REMINDERS
+============================================================ */
+
+function addReminder(event) {
+    event.preventDefault();
+
+    const name = $("reminderName").value.trim();
+    const time = $("reminderTime").value;
+    const category = $("reminderCategory").value;
+
+    if (!name || !time) return;
+
+    const reminders = getReminders();
+
+    reminders.push({
+        id: generateId(),
+        name,
+        title: name,
+        message: name,
+        time,
+        category,
+        date: today(),
+        status: "Active",
+        createdAt: new Date().toISOString()
+    });
+
+    if (saveStorage(STORAGE_KEYS.reminders, reminders)) {
+        $("reminderForm").reset();
+
+        renderReminders();
+    }
+}
+
+function deleteReminder(id) {
+    if (!confirm("Delete this reminder?")) return;
+
+    const reminders = getReminders().filter(
+        (item) => item.id !== id
+    );
+
+    saveStorage(STORAGE_KEYS.reminders, reminders);
+
+    renderReminders();
+}
+
+function renderReminders() {
+    const container = $("reminderResults");
+
+    if (!container) return;
+
+    const reminders = getReminders().sort((a, b) =>
+        String(a.time).localeCompare(String(b.time))
+    );
+
+    if (!reminders.length) {
+        showEmpty(container, "No reminders saved.");
+        return;
+    }
+
+    container.innerHTML = reminders.map((item) => `
+        <div class="border-bottom py-2 d-flex justify-content-between gap-2">
+
+            <div>
+                <strong>${escapeHTML(item.name ?? item.title ?? "")}</strong>
+
+                <div class="small-muted">
+                    ${escapeHTML(item.category ?? "")}
+                    · ${escapeHTML(item.time ?? "")}
+                </div>
+            </div>
+
+            <button class="btn btn-sm btn-outline-danger no-print"
+                data-action="delete-reminder"
+                data-id="${escapeHTML(item.id)}">
+                Delete
+            </button>
+
+        </div>
+    `).join("");
+}
+
+function checkReminders() {
+    const now = currentTime();
+    const date = today();
+
+    const reminders = getReminders();
+
+    reminders.forEach((item) => {
+        const reminderDate = item.date ?? date;
+
+        if (
+            reminderDate === date &&
+            item.time === now &&
+            item.lastNotified !== `${date}-${now}`
+        ) {
+            alert(
+                `Meal Reminder\n\n${item.name ?? item.title}\n${item.category ?? ""}`
+            );
+
+            item.lastNotified = `${date}-${now}`;
+        }
+    });
+
+    saveStorage(STORAGE_KEYS.reminders, reminders);
+}
+
+/* ============================================================
+   20. BUDGET TRACKER
+============================================================ */
+
+function updateBudget() {
+    const budget = numberValue($("weeklyBudget")?.value);
+
+    saveStorage(STORAGE_KEYS.budget, budget);
+
+    renderBudget();
+    renderStats();
+}
+
+function renderBudget() {
+    const budget = getBudget();
+
+    const total = getMeals().reduce(
+        (sum, meal) => sum + numberValue(meal.cost),
+        0
+    );
+
+    if ($("weeklyBudget")) {
+        $("weeklyBudget").value = budget;
+    }
+
+    if ($("totalMealCost")) {
+        $("totalMealCost").value = formatCurrency(total);
+    }
+
+    if ($("budgetMessage")) {
+        if (budget <= 0) {
+            $("budgetMessage").textContent =
+                "Enter your weekly budget to monitor estimated meal costs.";
+        } else if (total > budget) {
+            $("budgetMessage").textContent =
+                `You are over your budget by ${formatCurrency(total - budget)}.`;
+        } else {
+            $("budgetMessage").textContent =
+                `Remaining budget: ${formatCurrency(budget - total)}.`;
+        }
+    }
+}
+
+/* ============================================================
+   21. MEAL HISTORY
+============================================================ */
+
+function renderHistory() {
+    const container = $("historyResults");
+
+    if (!container) return;
+
+    const meals = getMeals().map((item) => ({
+        ...item,
+        historyType: "Meal"
+    }));
+
+    const food = getFoodLogs().map((item) => ({
+        ...item,
+        historyType: "Food Intake",
+        name: item.name
+    }));
+
+    const history = [...meals, ...food].sort((a, b) =>
+        `${b.date}${b.time ?? ""}`.localeCompare(
+            `${a.date}${a.time ?? ""}`
+        )
+    );
+
+    if (!history.length) {
+        showEmpty(container, "No meal history available.");
+        return;
+    }
+
+    container.innerHTML = history.map((item) => `
+        <div class="border-bottom py-2">
+            <strong>${escapeHTML(item.name)}</strong>
+
+            <div class="small-muted">
+                ${escapeHTML(item.historyType)}
+                · ${formatDate(item.date)}
+                ${item.time ? " · " + escapeHTML(item.time) : ""}
+                ${item.status ? " · " + escapeHTML(item.status) : ""}
+            </div>
+        </div>
+    `).join("");
+}
+
+/* ============================================================
+   22. DASHBOARD STATISTICS
+============================================================ */
+
+function renderStats() {
+    const meals = getMeals();
+    const food = getFoodLogs();
+    const groceries = getGroceries();
+
+    if ($("statMeals")) {
+        $("statMeals").textContent = meals.length;
+    }
+
+    if ($("statFood")) {
+        $("statFood").textContent = food.length;
+    }
+
+    if ($("statGroceries")) {
+        $("statGroceries").textContent = groceries.filter(
+            (item) => item.status !== "Purchased" && !item.completed
+        ).length;
+    }
+
+    if ($("statBudget")) {
+        $("statBudget").textContent = formatCurrency(getBudget());
+    }
+}
+
+/* ============================================================
+   23. SECTION NAVIGATION
+============================================================ */
+
+function initializeSectionNavigation() {
+    const buttons = document.querySelectorAll("[data-section]");
+
+    buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const targetId = button.dataset.section;
+
+            document.querySelectorAll(".feature-section").forEach(
+                (section) => {
+                    section.classList.remove("active");
+                }
+            );
+
+            const target = $(targetId);
+
+            if (target) {
+                target.classList.add("active");
+            }
+
+            buttons.forEach((item) => {
+                item.classList.remove("btn-success");
+                item.classList.add("btn-outline-success");
+            });
+
+            button.classList.remove("btn-outline-success");
+            button.classList.add("btn-success");
+
+            renderAll();
+        });
+    });
+}
+
+/* ============================================================
+   24. PRINTING
+============================================================ */
+
+function printActiveSection(sectionId) {
+    document.querySelectorAll(".feature-section").forEach(
+        (section) => {
+            section.classList.toggle(
+                "active",
+                section.id === sectionId
+            );
+        }
+    );
+
+    window.print();
+}
+
+function initializePrinting() {
+    $("printMeals")?.addEventListener("click", () => {
+        renderMeals();
+        printActiveSection("plannerSection");
+    });
+
+    $("printWeekly")?.addEventListener("click", () => {
+        renderWeeklyCalendar();
+        printActiveSection("weeklySection");
+    });
+
+    $("printNutrition")?.addEventListener("click", () => {
+        renderNutrition();
+        printActiveSection("nutritionSection");
+    });
+
+    $("printReport")?.addEventListener("click", () => {
+        generateDoctorReport();
+        printActiveSection("reportSection");
+    });
+
+    window.addEventListener("afterprint", () => {
+        renderAll();
+    });
+}
+
+/* ============================================================
+   25. BUTTON ACTION HANDLER
+============================================================ */
+
+document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-action]");
+
+    if (!button) return;
+
+    const action = button.dataset.action;
+    const id = button.dataset.id;
+
+    switch (action) {
+        case "edit-meal":
+            editMeal(id);
+            break;
+
+        case "delete-meal":
+            deleteMeal(id);
+            break;
+
+        case "favorite-meal":
+            toggleFavorite(id);
+            break;
+
+        case "complete-meal":
+            completeMeal(id);
+            break;
+
+        case "template-meal":
+            saveMealAsTemplate(id);
+            break;
+
+        case "delete-inventory":
+            deleteInventory(id);
+            break;
+
+        case "toggle-grocery":
+            toggleGrocery(id);
+            break;
+
+        case "delete-grocery":
+            deleteGrocery(id);
+            break;
+
+        case "delete-food":
+            deleteFoodLog(id);
+            break;
+
+        case "delete-fluid":
+            deleteFluidLog(id);
+            break;
+
+        case "use-favorite":
+            useFavorite(id);
+            break;
+
+        case "use-template":
+            useTemplate(id);
+            break;
+
+        case "delete-template":
+            deleteTemplate(id);
+            break;
+
+        case "delete-substitution":
+            deleteSubstitution(id);
+            break;
+
+        case "delete-reminder":
+            deleteReminder(id);
+            break;
+
+        default:
+            console.warn("Unknown Meal Planner action:", action);
+    }
+});
+
+/* ============================================================
+   26. EVENT LISTENERS
+============================================================ */
+
+function initializeEventListeners() {
+    $("mealForm")?.addEventListener("submit", handleMealSubmit);
+
+    $("cancelEdit")?.addEventListener("click", clearMealForm);
+
+    $("saveTemplate")?.addEventListener(
+        "click",
+        saveCurrentMealAsTemplate
+    );
+
+    $("filterDate")?.addEventListener("change", renderMeals);
+    $("searchMeal")?.addEventListener("input", renderMeals);
+    $("filterCategory")?.addEventListener("change", renderMeals);
+
+    $("showAllMeals")?.addEventListener("click", showAllMeals);
+    $("showFavorites")?.addEventListener("click", showFavorites);
+
+    $("addGroceriesFromMeals")?.addEventListener(
+        "click",
+        addIngredientsToGroceries
+    );
+
+    $("weekStart")?.addEventListener("change", renderWeeklyCalendar);
+    $("weekEnd")?.addEventListener("change", renderWeeklyCalendar);
+
+    $("nutritionStart")?.addEventListener("change", renderNutrition);
+    $("nutritionEnd")?.addEventListener("change", renderNutrition);
+
+    $("inventoryForm")?.addEventListener("submit", addInventory);
+    $("groceryForm")?.addEventListener("submit", addGrocery);
+
+    $("clearPurchased")?.addEventListener("click", clearPurchased);
+
+    $("foodLogForm")?.addEventListener("submit", addFoodLog);
+    $("fluidForm")?.addEventListener("submit", addFluidLog);
+
+    $("generateReport")?.addEventListener(
+        "click",
+        generateDoctorReport
+    );
+
+    $("reportStart")?.addEventListener(
+        "change",
+        generateDoctorReport
+    );
+
+    $("reportEnd")?.addEventListener(
+        "change",
+        generateDoctorReport
+    );
+
+    $("substitutionForm")?.addEventListener(
+        "submit",
+        addSubstitution
+    );
+
+    $("reminderForm")?.addEventListener("submit", addReminder);
+
+    $("weeklyBudget")?.addEventListener("change", updateBudget);
+    $("weeklyBudget")?.addEventListener("input", renderBudget);
+
+    initializePrinting();
+    initializeSectionNavigation();
+}
+
+/* ============================================================
+   27. RENDER EVERYTHING
+============================================================ */
+
+function renderAll() {
+    renderMeals();
+    renderWeeklyCalendar();
+    renderNutrition();
+
+    renderInventory();
+    renderGroceries();
+
+    renderFoodLogs();
+    renderFluidLogs();
+
+    renderFavorites();
+    renderTemplates();
+
+    renderSubstitutions();
+    renderReminders();
+
+    renderBudget();
+    renderHistory();
+
+    renderStats();
+}
+
+/* ============================================================
+   28. INITIALIZE MEAL PLANNER
+============================================================ */
+
+function initializeMealPlanner() {
+    initializeDefaults();
+
+    initializeEventListeners();
 
     renderAll();
 
-    setInterval(checkReminders, 30000);
+    // Check reminders while this page remains open.
+    checkReminders();
 
-    // Save any pending cloud changes when leaving the page.
-    window.addEventListener("beforeunload", () => {
-        if (!guestMode && currentUser && cloudReady) {
-            const payload = {
-                user_id: currentUser.id,
-                data: collectCloudData(),
-                updated_at: new Date().toISOString()
-            };
+    window.setInterval(checkReminders, 30000);
 
-            // Best-effort final save; normal saves use the queued upsert.
-            supabase
-                .from("meal_planner_data")
-                .upsert(payload, { onConflict: "user_id" });
-        }
-    });
-});
+    console.log("Life With Hope Meal Planner initialized successfully.");
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeMealPlanner
+    );
+} else {
+    initializeMealPlanner();
+}

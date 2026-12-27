@@ -2,8 +2,10 @@
 import { supabase } from "./supabase-client.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
+
     let currentUser = null;
     let guestMode = true;
+    let authSubscription = null;
 
     const $ = (id) => document.getElementById(id);
 
@@ -12,19 +14,21 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ==========================================
 
     async function initializeAuth() {
-        const { data, error } = await supabase.auth.getUser();
+
+        const { data, error } = await supabase.auth.getSession();
 
         if (error) {
             console.error("Authentication error:", error.message);
         }
 
-        currentUser = data?.user || null;
+        currentUser = data?.session?.user || null;
         guestMode = !currentUser;
 
         updateAccountInterface();
     }
 
     function updateAccountInterface() {
+
         const guestNotice = $("guestNotice");
 
         if (guestNotice) {
@@ -37,8 +41,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ==========================================
 
     function requireLogin() {
+
         if (guestMode || !currentUser) {
+
             alert("Please log in to save your personal health records.");
+
             return false;
         }
 
@@ -50,6 +57,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ==========================================
 
     async function saveHealthEntry(entry) {
+
         if (!requireLogin()) return false;
 
         const record = {
@@ -66,8 +74,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             .insert(record);
 
         if (error) {
+
             console.error("Save error:", error.message);
+
             alert("Unable to save your record. Please try again.");
+
             return false;
         }
 
@@ -75,11 +86,24 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         await loadHistory();
 
+        notifyDashboard();
+
+        return true;
+    }
+
+    // ==========================================
+    // DASHBOARD UPDATE EVENT
+    // ==========================================
+
+    function notifyDashboard() {
+
         document.dispatchEvent(
             new CustomEvent("healthRecordUpdated")
         );
 
-        return true;
+        window.dispatchEvent(
+            new CustomEvent("lifeWithHope:healthUpdated")
+        );
     }
 
     // ==========================================
@@ -87,58 +111,87 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ==========================================
 
     async function loadHistory() {
+
         const historyContainer = $("historyResults");
 
         if (!historyContainer) return;
 
         if (!currentUser) {
+
             historyContainer.innerHTML =
                 "<p>Please log in to view your saved health records.</p>";
+
             return;
         }
+
+        const userId = currentUser.id;
 
         const { data, error } = await supabase
             .from("health_entries")
             .select("*")
-            .eq("user_id", currentUser.id)
+            .eq("user_id", userId)
             .order("recorded_at", { ascending: false });
 
         if (error) {
+
             console.error("History error:", error.message);
-            historyContainer.innerHTML =
-                "<p>Unable to load your health history.</p>";
+
+            historyContainer.textContent =
+                "Unable to load your health history.";
+
             return;
         }
 
+        // Prevent an old request from rendering after account changes.
+        if (!currentUser || currentUser.id !== userId) return;
+
         if (!data || data.length === 0) {
-            historyContainer.innerHTML =
-                "<p>No saved health records yet.</p>";
+
+            historyContainer.textContent =
+                "No saved health records yet.";
+
             return;
         }
 
         historyContainer.innerHTML = data.map((record) => `
+
             <div class="card mb-2">
+
                 <div class="card-body">
+
                     <h6>${escapeHTML(record.entry_type)}</h6>
+
                     <p class="mb-1">
                         <strong>${escapeHTML(record.value)}</strong>
                         ${escapeHTML(record.unit || "")}
                     </p>
+
                     <small>
-                        ${formatDate(record.recorded_at)}
+                        ${escapeHTML(formatDate(record.recorded_at))}
                     </small>
+
                     ${record.notes ? `
+
                         <p class="mt-2 mb-0">
                             ${escapeHTML(record.notes)}
                         </p>
+
                     ` : ""}
+
                     <button
                         class="btn btn-sm btn-outline-danger mt-2"
+                        type="button"
                         data-delete-id="${escapeHTML(record.id)}">
+
+                        <i class="bi bi-trash"></i>
                         Delete
+
                     </button>
+
                 </div>
+
             </div>
+
         `).join("");
     }
 
@@ -147,21 +200,35 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ==========================================
 
     async function deleteHealthEntry(id) {
+
         if (!requireLogin()) return;
 
         if (!confirm("Are you sure you want to delete this record?")) {
             return;
         }
 
-        const { error } = await supabase
+        const userId = currentUser.id;
+
+        const { data, error } = await supabase
             .from("health_entries")
             .delete()
             .eq("id", id)
-            .eq("user_id", currentUser.id);
+            .eq("user_id", userId)
+            .select("id");
 
         if (error) {
+
             console.error("Delete error:", error.message);
+
             alert("Unable to delete this record.");
+
+            return;
+        }
+
+        if (!data || data.length === 0) {
+
+            alert("Record not found or you do not have permission to delete it.");
+
             return;
         }
 
@@ -169,9 +236,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         await loadHistory();
 
-        document.dispatchEvent(
-            new CustomEvent("healthRecordUpdated")
-        );
+        notifyDashboard();
     }
 
     // ==========================================
@@ -181,31 +246,45 @@ document.addEventListener("DOMContentLoaded", async () => {
     const bpForm = $("bpForm");
 
     if (bpForm) {
+
         bpForm.addEventListener("submit", async (event) => {
+
             event.preventDefault();
 
             const systolic = Number($("systolic")?.value);
             const diastolic = Number($("diastolic")?.value);
-            const notes = $("bpNotes")?.value || "";
+            const notes = $("bpNotes")?.value?.trim() || "";
 
             if (
                 !Number.isFinite(systolic) ||
                 !Number.isFinite(diastolic) ||
+                !Number.isInteger(systolic) ||
+                !Number.isInteger(diastolic) ||
                 systolic <= 0 ||
-                diastolic <= 0
+                diastolic <= 0 ||
+                systolic > 400 ||
+                diastolic > 300 ||
+                systolic <= diastolic
             ) {
-                alert("Please enter valid blood pressure values.");
+
+                alert("Please enter valid systolic and diastolic values.");
+
                 return;
             }
 
-            await saveHealthEntry({
+            const saved = await saveHealthEntry({
+
                 entry_type: "Blood Pressure",
                 value: `${systolic}/${diastolic}`,
                 unit: "mmHg",
                 notes
+
             });
 
-            bpForm.reset();
+            if (saved) {
+                bpForm.reset();
+            }
+
         });
     }
 
@@ -216,26 +295,46 @@ document.addEventListener("DOMContentLoaded", async () => {
     const glucoseForm = $("glucoseForm");
 
     if (glucoseForm) {
+
         glucoseForm.addEventListener("submit", async (event) => {
+
             event.preventDefault();
 
             const value = Number($("glucoseValue")?.value);
             const unit = $("glucoseUnit")?.value || "mg/dL";
-            const notes = $("glucoseNotes")?.value || "";
+            const notes = $("glucoseNotes")?.value?.trim() || "";
 
-            if (!Number.isFinite(value) || value <= 0) {
+            if (
+                !Number.isFinite(value) ||
+                value <= 0 ||
+                value > 2000
+            ) {
+
                 alert("Please enter a valid blood glucose value.");
+
                 return;
             }
 
-            await saveHealthEntry({
+            if (!["mg/dL", "mmol/L"].includes(unit)) {
+
+                alert("Please select a valid glucose unit.");
+
+                return;
+            }
+
+            const saved = await saveHealthEntry({
+
                 entry_type: "Blood Glucose",
                 value,
                 unit,
                 notes
+
             });
 
-            glucoseForm.reset();
+            if (saved) {
+                glucoseForm.reset();
+            }
+
         });
     }
 
@@ -246,25 +345,38 @@ document.addEventListener("DOMContentLoaded", async () => {
     const fluidForm = $("fluidForm");
 
     if (fluidForm) {
+
         fluidForm.addEventListener("submit", async (event) => {
+
             event.preventDefault();
 
             const amount = Number($("fluidAmount")?.value);
-            const notes = $("fluidNotes")?.value || "";
+            const notes = $("fluidNotes")?.value?.trim() || "";
 
-            if (!Number.isFinite(amount) || amount <= 0) {
+            if (
+                !Number.isFinite(amount) ||
+                amount <= 0 ||
+                amount > 20000
+            ) {
+
                 alert("Please enter a valid fluid amount.");
+
                 return;
             }
 
-            await saveHealthEntry({
+            const saved = await saveHealthEntry({
+
                 entry_type: "Fluid Intake",
                 value: amount,
                 unit: "mL",
                 notes
+
             });
 
-            fluidForm.reset();
+            if (saved) {
+                fluidForm.reset();
+            }
+
         });
     }
 
@@ -275,7 +387,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     const bmiForm = $("bmiForm");
 
     if (bmiForm) {
+
         bmiForm.addEventListener("submit", (event) => {
+
             event.preventDefault();
 
             const weight = Number($("bmiWeight")?.value);
@@ -287,35 +401,62 @@ document.addEventListener("DOMContentLoaded", async () => {
                 weight <= 0 ||
                 height <= 0
             ) {
+
                 alert("Please enter valid weight and height.");
+
+                return;
+            }
+
+            if (weight > 500 || height > 300) {
+
+                alert("Please check your weight and height values.");
+
                 return;
             }
 
             const heightMeters = height / 100;
+
             const bmi = weight / (heightMeters * heightMeters);
 
             let category = "";
 
             if (bmi < 18.5) {
+
                 category = "Underweight";
+
             } else if (bmi < 25) {
+
                 category = "Normal weight";
+
             } else if (bmi < 30) {
+
                 category = "Overweight";
+
             } else {
+
                 category = "Obesity";
+
             }
 
             const result = $("bmiResult");
 
             if (result) {
+
                 result.innerHTML = `
+
                     <div class="alert alert-info">
+
                         <h5>BMI: ${bmi.toFixed(1)}</h5>
-                        <p class="mb-0">${category}</p>
+
+                        <p class="mb-0">
+                            ${category}
+                        </p>
+
                     </div>
+
                 `;
             }
+
         });
     }
 
@@ -326,24 +467,33 @@ document.addEventListener("DOMContentLoaded", async () => {
     const notesForm = $("healthNotesForm");
 
     if (notesForm) {
+
         notesForm.addEventListener("submit", async (event) => {
+
             event.preventDefault();
 
             const notes = $("healthNotes")?.value?.trim();
 
             if (!notes) {
+
                 alert("Please enter your health notes.");
+
                 return;
             }
 
-            await saveHealthEntry({
+            const saved = await saveHealthEntry({
+
                 entry_type: "Health Notes",
                 value: notes,
                 unit: "",
                 notes: ""
+
             });
 
-            notesForm.reset();
+            if (saved) {
+                notesForm.reset();
+            }
+
         });
     }
 
@@ -354,12 +504,25 @@ document.addEventListener("DOMContentLoaded", async () => {
     const historyContainer = $("historyResults");
 
     if (historyContainer) {
+
         historyContainer.addEventListener("click", async (event) => {
+
             const button = event.target.closest("[data-delete-id]");
 
             if (!button) return;
 
-            await deleteHealthEntry(button.dataset.deleteId);
+            button.disabled = true;
+
+            try {
+
+                await deleteHealthEntry(button.dataset.deleteId);
+
+            } finally {
+
+                button.disabled = false;
+
+            }
+
         });
     }
 
@@ -368,22 +531,34 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ==========================================
 
     function escapeHTML(value) {
+
         return String(value).replace(/[&<>"']/g, (character) => ({
+
             "&": "&amp;",
             "<": "&lt;",
             ">": "&gt;",
             '"': "&quot;",
             "'": "&#039;"
+
         })[character]);
+
     }
 
     function formatDate(value) {
+
         if (!value) return "";
 
-        return new Date(value).toLocaleString("en-PH", {
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return "";
+
+        return date.toLocaleString("en-PH", {
+
             dateStyle: "medium",
             timeStyle: "short"
+
         });
+
     }
 
     // ==========================================
@@ -391,13 +566,29 @@ document.addEventListener("DOMContentLoaded", async () => {
     // ==========================================
 
     await initializeAuth();
+
     await loadHistory();
 
-    supabase.auth.onAuthStateChange((_event, session) => {
-        currentUser = session?.user || null;
-        guestMode = !currentUser;
+    // ==========================================
+    // AUTH STATE CHANGES
+    // ==========================================
 
-        updateAccountInterface();
-        loadHistory();
-    });
+    const { data: authData } = supabase.auth.onAuthStateChange(
+        (_event, session) => {
+
+            currentUser = session?.user || null;
+            guestMode = !currentUser;
+
+            updateAccountInterface();
+
+            // Defer Supabase queries outside the auth callback.
+            setTimeout(() => {
+                loadHistory();
+            }, 0);
+
+        }
+    );
+
+    authSubscription = authData?.subscription;
+
 });
